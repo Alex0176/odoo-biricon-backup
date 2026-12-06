@@ -195,7 +195,7 @@ unset RESTORE_NEUSTART
 
 unter() { printf '%s%s' "$WURZEL" "$1"; }      # a system path, below the prefix in try-out mode
 
-ZEIT="$(date +%Y%m%d-%H%M%S)"
+ZEIT="$(date -u +%Y%m%d-%H%M%SZ)"
 if [ "$TROCKEN" = 1 ] && [ "$TESTMODUS" = 0 ] && [ "$(id -u)" != 0 ]; then
     # a dry run without root keeps its plan and log away from the system folders
     [ -n "$ARBEIT" ] || ARBEIT="${TMPDIR:-/tmp}/biricon-restore-$(id -u)"
@@ -211,7 +211,8 @@ BERICHT="$ARBEIT/bericht-$ZEIT.txt"
 HINWEISE=()
 SCHRITT_NR=0
 
-log()     { printf '%s %s\n' "$(date +%H:%M:%S)" "$*" | tee -a "$PROTOKOLL"; }
+# times always in UTC: step 7 sets the time zone of the source, local times would jump
+log()     { printf '%s %s\n' "$(date -u +%H:%M:%SZ)" "$*" | tee -a "$PROTOKOLL"; }
 warnung() { log "WARNING: $*"; HINWEISE+=("$*"); }
 hinweis() { HINWEISE+=("$*"); }
 ende()    { log "ABORT: $*"; log "log file: $PROTOKOLL"; exit 1; }
@@ -958,7 +959,7 @@ PRUEF_OK=1
 {
     echo "Biricon Backup - restore of a server"
     echo "===================================="
-    echo "finished:  $(date '+%Y-%m-%d %H:%M:%S %Z')"
+    echo "finished:  $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
     echo "snapshot:  $P_SNAPSHOT (state of $P_STAND)"
     echo "mode:      $NEUTRAL_TEXT"
     echo "machine:   $OS_ID $OS_VERSION, $ARCH"
