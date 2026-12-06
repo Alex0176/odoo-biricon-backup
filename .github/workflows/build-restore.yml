@@ -1,0 +1,229 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Builds the programs "biricon-restore" (Biricon Backup without a Python
+# installation) with PyInstaller, tests every FINISHED program and publishes
+# them:
+#
+#   biricon-restore-linux-x86_64          Linux, Intel/AMD 64 bit
+#   biricon-restore-linux-aarch64         Linux, ARM 64 bit
+#   biricon-restore-windows-x86_64.exe    Windows x64 (data only: list, restore, verify, key)
+#   SHA256SUMS                            checksums of the three files
+#
+# Start: by hand (Actions -> "Build biricon-restore" -> Run workflow), or by
+# pushing a tag "v..." - then the files also become assets of the release of
+# that tag.  No secrets are needed.
+#
+# The Linux programs are built on Ubuntu 22.04 ON PURPOSE: a program built
+# with PyInstaller needs at least the C library of its build machine, and
+# 22.04 has the oldest one (glibc 2.35) of the systems restore_server.sh
+# supports (Debian 12/13, Ubuntu 22.04/24.04).  Do not move to a newer image
+# without dropping the older systems; the container step below shows whether
+# the program still starts on each of them.
+#
+# Versions: Python is pinned here, the packages in
+# packaging/requirements-build.txt, the actions by commit.  What pip resolved
+# beyond the pinned packages is recorded in build-environment-*.txt.
+name: Build biricon-restore
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-restore-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.13.17"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONHASHSEED: "0"
+
+jobs:
+  linux:
+    name: Linux ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-22.04
+          - arch: aarch64
+            runner: ubuntu-22.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Version of the module
+        id: version
+        shell: bash
+        run: |
+          v="$(python -c "import ast; print(ast.literal_eval(open('biricon_backup/__manifest__.py').read())['version'])")"
+          echo "version=$v" >>"$GITHUB_OUTPUT"
+          echo "module version: $v"
+      - name: Build environment
+        run: |
+          python -m pip install -r packaging/requirements-build.txt
+          python -m pip freeze | tee build-environment.txt
+      - name: Tests of the format and of the entry module (source)
+        run: |
+          python -m unittest discover -s biricon_backup/tests -p 'test_lib_format.py'
+          python -m unittest discover -s biricon_backup/tests -p 'test_lib_programm.py' -k TestProgrammEinstieg -k TestSchluesselPruefung
+      - name: Build
+        run: |
+          pyinstaller --noconfirm --clean packaging/biricon-restore.spec
+          mkdir -p out
+          cp dist/biricon-restore "out/biricon-restore-linux-${{ matrix.arch }}"
+          chmod +x "out/biricon-restore-linux-${{ matrix.arch }}"
+          file "out/biricon-restore-linux-${{ matrix.arch }}"
+          ls -l out
+      - name: C library of the build machine
+        run: ldd --version | head -n 1
+      - name: Smoke test of the finished program (without Python on the PATH of its children)
+        shell: bash
+        env:
+          SMOKE_VOLLSTAENDIG: "1"
+          SMOKE_REPO_OUT: ${{ github.workspace }}/test-repository.tar
+        run: |
+          # an empty folder as working directory: nothing of the checkout can help the program
+          mkdir -p "$RUNNER_TEMP/leer" && cd "$RUNNER_TEMP/leer"
+          bash "$GITHUB_WORKSPACE/packaging/smoke_test.sh" "${{ steps.version.outputs.version }}" \
+            "$GITHUB_WORKSPACE/out/biricon-restore-linux-${{ matrix.arch }}"
+      - name: Smoke test from a path with a blank
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/mit leer"
+          cp "out/biricon-restore-linux-${{ matrix.arch }}" "$RUNNER_TEMP/mit leer/biricon-restore"
+          cd "$RUNNER_TEMP/mit leer"
+          bash "$GITHUB_WORKSPACE/packaging/smoke_test.sh" "${{ steps.version.outputs.version }}" \
+            "$RUNNER_TEMP/mit leer/biricon-restore"
+      # The four systems restore_server.sh supports, as bare containers: no Python, nothing
+      # installed. This is the test that the program really runs on an empty machine.
+      - name: Smoke test on Debian 12/13 and Ubuntu 22.04/24.04 (containers without Python)
+        shell: bash
+        run: |
+          for bild in debian:12 debian:13 ubuntu:22.04 ubuntu:24.04; do
+            echo "::group::$bild"
+            docker run --rm -e SMOKE_VOLLSTAENDIG=1 \
+              -v "$GITHUB_WORKSPACE/out:/programm:ro" -v "$GITHUB_WORKSPACE/packaging:/packaging:ro" \
+              "$bild" bash -c 'if command -v python3; then echo "this image has Python" >&2; exit 1; fi; \
+                cd /root && bash /packaging/smoke_test.sh "$0" "/programm/$1"' \
+              "${{ steps.version.outputs.version }}" "biricon-restore-linux-${{ matrix.arch }}"
+            echo "::endgroup::"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: biricon-restore-linux-${{ matrix.arch }}
+          path: |
+            out/biricon-restore-linux-${{ matrix.arch }}
+            build-environment.txt
+          if-no-files-found: error
+      - if: matrix.arch == 'x86_64'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-repository
+          path: test-repository.tar
+          if-no-files-found: error
+          retention-days: 3
+
+  windows:
+    name: Windows x86_64
+    runs-on: windows-latest
+    needs: linux
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          architecture: x64
+      - name: Version of the module
+        id: version
+        shell: bash
+        run: |
+          v="$(python -c "import ast; print(ast.literal_eval(open('biricon_backup/__manifest__.py').read())['version'])")"
+          echo "version=$v" >>"$GITHUB_OUTPUT"
+      - name: Build environment
+        shell: bash
+        run: |
+          python -m pip install -r packaging/requirements-build.txt
+          python -m pip freeze | tee build-environment.txt
+      - name: Build
+        shell: bash
+        run: |
+          pyinstaller --noconfirm --clean packaging/biricon-restore.spec
+          mkdir -p out
+          cp dist/biricon-restore.exe out/biricon-restore-windows-x86_64.exe
+          ls -l out
+      # The repository was written by the Linux program: Windows only has to READ it.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: test-repository
+          path: ${{ runner.temp }}/repo-von-linux
+      - name: Smoke test of the finished program (reads the repository written under Linux)
+        shell: bash
+        env:
+          SMOKE_VOLLSTAENDIG: "1"
+        run: |
+          export SMOKE_REPO_TAR="$(cygpath -u "$RUNNER_TEMP")/repo-von-linux/test-repository.tar"
+          mkdir -p "$(cygpath -u "$RUNNER_TEMP")/leer" && cd "$(cygpath -u "$RUNNER_TEMP")/leer"
+          bash "$GITHUB_WORKSPACE/packaging/smoke_test.sh" "${{ steps.version.outputs.version }}" \
+            "$(cygpath -m "$GITHUB_WORKSPACE")/out/biricon-restore-windows-x86_64.exe"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: biricon-restore-windows-x86_64
+          path: |
+            out/biricon-restore-windows-x86_64.exe
+            build-environment.txt
+          if-no-files-found: error
+
+  veroeffentlichen:
+    name: Checksums and release
+    runs-on: ubuntu-latest
+    needs: [linux, windows]
+    timeout-minutes: 10
+    permissions:
+      contents: write          # only this job, only to attach the files to the release of the tag
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: biricon-restore-*
+          path: alle
+      - name: Checksums
+        shell: bash
+        run: |
+          mkdir -p release
+          for name in biricon-restore-linux-x86_64 biricon-restore-linux-aarch64 biricon-restore-windows-x86_64; do
+            datei="$(find "alle/$name" -type f -name 'biricon-restore-*' | head -n 1)"
+            [ -n "$datei" ] || { echo "missing: $name" >&2; exit 1; }
+            cp "$datei" release/
+            cp "$(find "alle/$name" -name build-environment.txt | head -n 1)" "release/build-environment-$name.txt"
+          done
+          cd release
+          sha256sum biricon-restore-linux-x86_64 biricon-restore-linux-aarch64 biricon-restore-windows-x86_64.exe >SHA256SUMS
+          cat SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: biricon-restore-release
+          path: release/
+          if-no-files-found: error
+      - name: Attach to the release of the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --verify-tag \
+            --notes "Programs biricon-restore built from this tag. Check the files against SHA256SUMS."
+          gh release upload "$TAG" --clobber release/biricon-restore-linux-x86_64 \
+            release/biricon-restore-linux-aarch64 release/biricon-restore-windows-x86_64.exe release/SHA256SUMS
