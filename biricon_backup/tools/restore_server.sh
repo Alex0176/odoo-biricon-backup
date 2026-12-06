@@ -978,8 +978,19 @@ else
     else
         AKTIV=0
         if [ "$OHNE_START" = 0 ]; then
+            HTTP_CODE=000; HTTP_FEHLER=0
             for _ in $(seq 1 60); do
-                if systemctl is-active --quiet "$P_DIENST" && curl -fsS -o /dev/null "http://127.0.0.1:$P_HTTP_PORT/web/login" 2>/dev/null; then AKTIV=1; break; fi
+                # an answer with an error status is a running service with a page that fails:
+                # that is reported as what it is, not as "does not answer"
+                HTTP_CODE=000
+                if systemctl is-active --quiet "$P_DIENST"; then
+                    HTTP_CODE=$(curl -sS -o /dev/null -m 60 -w '%{http_code}' "http://127.0.0.1:$P_HTTP_PORT/web/login" 2>/dev/null) || HTTP_CODE=000
+                fi
+                case "$HTTP_CODE" in
+                    2??|3??) AKTIV=1; break ;;
+                    4??|5??) HTTP_FEHLER=$((HTTP_FEHLER + 1)); [ "$HTTP_FEHLER" -ge 10 ] && break ;;
+                    *) HTTP_FEHLER=0 ;;
+                esac
                 if systemctl is-failed --quiet "$P_DIENST"; then
                     log "   $P_DIENST has failed:"
                     journalctl -u "$P_DIENST" -n 15 --no-pager 2>/dev/null | while IFS= read -r zeile; do log "      $zeile"; done || true
@@ -991,6 +1002,11 @@ else
                 echo "OK      service        $P_DIENST is active and answers on port $P_HTTP_PORT" >>"$BERICHT"
                 PRUEF_ARGS+=(--http "127.0.0.1:$P_HTTP_PORT")
                 DIENST_AKTIV=1
+            elif [ "$HTTP_FEHLER" -gt 0 ]; then
+                URSACHE=$(journalctl -u "$P_DIENST" -n 400 --no-pager -o cat 2>/dev/null | grep -E '^[A-Za-z_.]*(Error|Exception): ' | tail -n 1 | cut -c1-160 || true)
+                echo "OK      service        $P_DIENST is active and answers on port $P_HTTP_PORT" >>"$BERICHT"
+                echo "FAILED  login_page     /web/login answers with HTTP $HTTP_CODE: a module fails while it renders the page${URSACHE:+ ($URSACHE)} (journalctl -u $P_DIENST)" >>"$BERICHT"
+                PRUEF_OK=0
             else
                 echo "FAILED  service        $P_DIENST does not answer on port $P_HTTP_PORT (journalctl -u $P_DIENST)" >>"$BERICHT"
                 PRUEF_OK=0
