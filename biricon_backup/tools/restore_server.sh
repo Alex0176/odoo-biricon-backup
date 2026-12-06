@@ -1003,7 +1003,7 @@ else
                 PRUEF_ARGS+=(--http "127.0.0.1:$P_HTTP_PORT")
                 DIENST_AKTIV=1
             elif [ "$HTTP_FEHLER" -gt 0 ]; then
-                URSACHE=$(journalctl -u "$P_DIENST" -n 400 --no-pager -o cat 2>/dev/null | grep -E '^[A-Za-z_.]*(Error|Exception): ' | tail -n 1 | cut -c1-160 || true)
+                URSACHE=$(journalctl -u "$P_DIENST" -n 400 --no-pager -o cat 2>/dev/null | grep -E '^[A-Za-z_.]*(Error|Exception): ' | tail -n 1 | sed 's/:.*//' | cut -c1-80 || true)   # the class only: the text may quote data
                 echo "OK      service        $P_DIENST is active and answers on port $P_HTTP_PORT" >>"$BERICHT"
                 echo "FAILED  login_page     /web/login answers with HTTP $HTTP_CODE: a module fails while it renders the page${URSACHE:+ ($URSACHE)} (journalctl -u $P_DIENST)" >>"$BERICHT"
                 PRUEF_OK=0
