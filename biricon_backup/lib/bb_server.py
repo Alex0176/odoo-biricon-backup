@@ -95,6 +95,19 @@ def _zahl(wert, vorgabe):
         return vorgabe
 
 
+def _unit_port(dienst):
+    """The HTTP port given on the command line of the stored unit (a drop-in
+    wins over the unit), or None."""
+    port = None
+    for text in [dienst.get("unit")] + [d.get("text") for d in dienst.get("dropins") or []]:
+        for zeile in (text or "").splitlines():
+            if not zeile.strip().startswith("ExecStart="):
+                continue
+            m = re.search(r"(?:--http-port|--xmlrpc-port)[=\s]+(\d+)|\s-p\s+(\d+)", zeile)
+            port = (m.group(1) or m.group(2)) if m else None
+    return port
+
+
 def plan_bauen(repo, m, setze=None):
     """Everything the restore of a server needs to know, from the manifest.
 
@@ -133,7 +146,11 @@ def plan_bauen(repo, m, setze=None):
     data_dir = wahl("data_dir", uk.get("data_dir"), konf.get("data_dir"))
     konfig_pfad = wahl("konfig_pfad", uk.get("pfad"))
     name_dienst = wahl("dienst", dienst.get("name"))
-    http_port = _zahl(wahl("http_port", uk.get("http_port"), konf.get("http_port"), konf.get("xmlrpc_port")),
+    # The restored service reads the stored unit and configuration file, so these decide the
+    # port. The value of the environment manifest is the port of the process that made the
+    # backup, and a run started by hand (a shell with its own --http-port) records another one.
+    http_port = _zahl(wahl("http_port", _unit_port(dienst), konf.get("http_port"), konf.get("xmlrpc_port"),
+                           uk.get("http_port")),
                       VORGABEN["http_port"])
     venv = setze.get("venv") or py.get("venv")
     if not venv:

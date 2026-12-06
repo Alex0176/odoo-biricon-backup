@@ -473,6 +473,20 @@ class TestServerWiederherstellung(ServerFall):
             self.assertTrue(os.path.isfile(os.path.join(ziel, name, "__manifest__.py")), name)
         self.assertFalse(os.path.islink(os.path.join(SV.unter(w, zweiter), "geteilt")))
 
+    def test_port_aus_konfiguration_nicht_aus_dem_sichernden_prozess(self):
+        """A backup started by hand runs in a process with a port of its own;
+        the restored service reads the stored configuration."""
+        erg, m = self.sichern()
+        m["umgebung"]["konfig"]["http_port"] = 9999
+        self.assertEqual(SV.plan_bauen(self.repo(), m)["http_port"], 8170)
+        dienst = m["umgebung"]["dienst"] = dict(m["umgebung"].get("dienst") or {})
+        dienst["unit"] = "[Service]\nExecStart=/usr/bin/odoo -c /etc/odoo.conf --http-port=8171\n"
+        self.assertEqual(SV.plan_bauen(self.repo(), m)["http_port"], 8171)
+        dienst["dropins"] = [{"pfad": "/etc/systemd/system/odoo.service.d/x.conf",
+                              "text": "[Service]\nExecStart=\nExecStart=/usr/bin/odoo -c /etc/odoo.conf -p 8172\n"}]
+        self.assertEqual(SV.plan_bauen(self.repo(), m)["http_port"], 8172)
+        self.assertEqual(SV.plan_bauen(self.repo(), m, {"http_port": 8200})["http_port"], 8200)
+
     def test_stand_ohne_umgebungsmanifest(self):
         """A snapshot of 19.0.2.0.0 has no environment manifest: the plan comes
         from the stored configuration and documented defaults."""
