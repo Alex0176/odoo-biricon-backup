@@ -290,7 +290,10 @@ apt_installieren() {
     if [ "$APT_AKTUELL" = 0 ]; then tu apt-get update; APT_AKTUELL=1; fi
     tu apt-get install -y --no-install-recommends "$@"
 }
-apt_hat() { apt-cache show "$1" >/dev/null 2>&1; }
+apt_hat() {      # a fresh machine may have empty package lists: read them first
+    if [ "$APT_AKTUELL" = 0 ]; then tu apt-get update; APT_AKTUELL=1; fi
+    apt-cache show "$1" >/dev/null 2>&1
+}
 
 # ---------------------------------------------------------------- keys and the tool
 
