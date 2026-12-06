@@ -334,7 +334,8 @@ class TestProgrammEinstieg(unittest.TestCase):
         puffer = io.StringIO()
         self.assertEqual(self.e.selbsttest((), puffer), 0, puffer.getvalue())
         text = puffer.getvalue()
-        self.assertEqual(text.count("\nok      ") + text.startswith("ok      "), len(self.e._vektoren()))
+        # every vector is reported; installed optional libraries add lines of their own
+        self.assertGreaterEqual(text.count("\nok      ") + text.startswith("ok      "), len(self.e._vektoren()))
         self.assertIn("self test passed", text)
         self.assertEqual(self.e.selbsttest(("--unsinn",), io.StringIO()), 64)
         # a vector that does not match is a failure, also for the exit code
