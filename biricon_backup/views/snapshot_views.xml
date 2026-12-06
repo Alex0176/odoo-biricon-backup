@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="snapshot_view_list" model="ir.ui.view">
+        <field name="name">biricon.backup.snapshot.list</field>
+        <field name="model">biricon.backup.snapshot</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-muted="state != 'aktiv'">
+                <field name="stand"/>
+                <field name="repository_id"/>
+                <field name="kind"/>
+                <field name="size_display"/>
+                <field name="new_display"/>
+                <field name="verified_on" optional="show"/>
+                <field name="verify_level" optional="show"/>
+                <field name="immutable_until" optional="hide"/>
+                <field name="verify_result" widget="badge" decoration-success="verify_result == 'ok'"
+                       decoration-danger="verify_result == 'fehler'"/>
+                <field name="state" optional="show"/>
+                <field name="restore_command" optional="hide"/>
+                <button name="action_restore" type="object" string="Restore" icon="fa-undo"
+                        groups="base.group_system" invisible="state != 'aktiv'"/>
+                <button name="action_restore_command" type="object" string="Show Restore Command" icon="fa-terminal"
+                        groups="base.group_system" invisible="state != 'aktiv'"/>
+            </list>
+        </field>
+    </record>
+    <record id="snapshot_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.snapshot.form</field>
+        <field name="model">biricon.backup.snapshot</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_restore" type="object" string="Restore" class="btn-primary"
+                            groups="base.group_system" invisible="state != 'aktiv'"/>
+                    <button name="action_restore_command" type="object" string="Show Restore Command"
+                            groups="base.group_system" invisible="state != 'aktiv'"
+                            help="The complete command that brings this snapshot back onto an empty Linux machine - on request with the key of the repository."/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="snapshot_uid"/>
+                            <field name="stand"/>
+                            <field name="kind"/>
+                            <field name="repository_id"/>
+                            <field name="run_id"/>
+                        </group>
+                        <group>
+                            <field name="size_display"/>
+                            <field name="new_display"/>
+                            <field name="verified_on"/>
+                            <field name="verify_level"/>
+                            <field name="verify_result"/>
+                            <field name="immutable_until" invisible="not immutable_until"/>
+                        </group>
+                    </group>
+                    <group string="Restore on Another Machine" invisible="state != 'aktiv' or not restore_command">
+                        <field name="restore_command" nolabel="1" colspan="2" class="font-monospace"/>
+                        <div class="text-muted" colspan="2">
+                            &lt;SCHLUESSEL&gt; stands for the key of the repository. Administrators get the
+                            command with the key, the variants for the emergency kit and for Windows and a
+                            printable emergency sheet through "Show Restore Command".
+                        </div>
+                    </group>
+                    <group string="Cloud Receipt" invisible="not receipt">
+                        <field name="receipt" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="snapshot_view_search" model="ir.ui.view">
+        <field name="name">biricon.backup.snapshot.search</field>
+        <field name="model">biricon.backup.snapshot</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="snapshot_uid"/>
+                <field name="repository_id"/>
+                <filter name="aktiv" string="Active" domain="[('state', '=', 'aktiv')]"/>
+                <filter name="stand" string="State of" date="stand"/>
+                <filter name="group_repo" string="Repository" context="{'group_by': 'repository_id'}"/>
+                <filter name="group_tag" string="Day" context="{'group_by': 'stand:day'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_snapshot" model="ir.actions.act_window">
+        <field name="name">Snapshots</field>
+        <field name="res_model">biricon.backup.snapshot</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_aktiv': 1}</field>
+    </record>
+</odoo>

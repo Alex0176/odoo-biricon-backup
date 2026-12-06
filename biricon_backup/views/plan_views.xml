@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="plan_view_list" model="ir.ui.view">
+        <field name="name">biricon.backup.plan.list</field>
+        <field name="model">biricon.backup.plan</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="health in ('fehler', 'ueberfaellig')" decoration-warning="health == 'warnung'">
+                <field name="name"/>
+                <field name="repository_id"/>
+                <field name="health" widget="badge" decoration-success="health == 'ok'"
+                       decoration-danger="health in ('fehler', 'ueberfaellig')" decoration-warning="health == 'warnung'"/>
+                <field name="last_finished"/>
+                <field name="last_duration" optional="show"/>
+                <field name="last_size_display"/>
+                <field name="last_dedup_percent" optional="show"/>
+                <field name="success_rate" optional="show"/>
+                <field name="next_run"/>
+                <field name="server_rating" optional="hide"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="plan_view_kanban" model="ir.ui.view">
+        <field name="name">biricon.backup.plan.kanban</field>
+        <field name="model">biricon.backup.plan</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard" sample="1">
+                <field name="health"/>
+                <field name="running"/>
+                <field name="repository_ready"/>
+                <field name="test_booked"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold fs-4"/>
+                            <field name="health" widget="badge" decoration-success="health == 'ok'"
+                                   decoration-danger="health in ('fehler', 'ueberfaellig')"
+                                   decoration-warning="health == 'warnung'" decoration-muted="health == 'unbekannt'"/>
+                        </div>
+                        <div class="text-muted"><field name="repository_id"/></div>
+                        <div>
+                            <field name="rule_state" widget="badge" decoration-success="rule_state == 'erfuellt'"
+                                   decoration-warning="rule_state == 'teilweise'"
+                                   decoration-danger="rule_state == 'nicht'"/>
+                        </div>
+                        <div class="alert alert-danger p-1 mt-1 mb-1" role="alert" t-if="!record.repository_ready.raw_value">
+                            Recovery key not confirmed - this plan does not run.
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6">Last run</div>
+                            <div class="col-6"><field name="last_finished"/></div>
+                            <div class="col-6">Duration (min)</div>
+                            <div class="col-6"><field name="last_duration"/></div>
+                            <div class="col-6">Size</div>
+                            <div class="col-6"><field name="last_size_display"/></div>
+                            <div class="col-6">Deduplicated (%)</div>
+                            <div class="col-6"><field name="last_dedup_percent"/></div>
+                            <div class="col-6">Success rate (%)</div>
+                            <div class="col-6"><field name="success_rate"/></div>
+                            <div class="col-6">Next run</div>
+                            <div class="col-6"><field name="next_run"/></div>
+                        </div>
+                        <div class="mt-2" t-if="record.test_booked.raw_value">
+                            <div class="fw-bold">Restore test in the Biricon Cloud</div>
+                            <div><span>Backup worked</span> <field name="test_works_state" widget="badge" decoration-success="test_works_state == 'ok'" decoration-warning="test_works_state == 'gelb'" decoration-danger="test_works_state == 'rot'"/> <span class="text-muted"><field name="test_works_text"/></span></div>
+                            <div><span>Backup was tested</span> <field name="test_tested_state" widget="badge" decoration-success="test_tested_state == 'ok'" decoration-warning="test_tested_state == 'gelb'" decoration-danger="test_tested_state == 'rot'"/> <span class="text-muted"><field name="test_tested_text"/></span></div>
+                            <div><span>Backup is current</span> <field name="test_current_state" widget="badge" decoration-success="test_current_state == 'ok'" decoration-warning="test_current_state == 'gelb'" decoration-danger="test_current_state == 'rot'"/> <span class="text-muted"><field name="test_current_text"/></span></div>
+                            <div class="row">
+                                <div class="col-6">Test started</div>
+                                <div class="col-6"><field name="test_start"/></div>
+                                <div class="col-6">Test finished</div>
+                                <div class="col-6"><field name="test_end"/></div>
+                                <div class="col-6">Restore time</div>
+                                <div class="col-6"><field name="test_restore_display"/></div>
+                                <div class="col-6">Total duration</div>
+                                <div class="col-6"><field name="test_duration_display"/></div>
+                            </div>
+                        </div>
+                        <footer class="mt-2">
+                            <button name="action_run_now" type="object" class="btn btn-primary btn-sm"
+                                    groups="biricon_backup.group_backup_manager" invisible="running">Back up now</button>
+                            <div class="text-info" invisible="not running">A run is active</div>
+                            <button name="action_open_runs" type="object" class="btn btn-secondary btn-sm ms-auto">Runs</button>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="plan_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.plan.form</field>
+        <field name="model">biricon.backup.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_run_now" type="object" string="Back Up Now" class="btn-primary"
+                            groups="biricon_backup.group_backup_manager" invisible="running or not id"/>
+                    <button name="action_run_full" type="object" string="Full Run Now"
+                            groups="biricon_backup.group_backup_manager" invisible="running or not id"/>
+                    <button name="action_refresh_status" type="object" string="Read Status Now"
+                            invisible="not running"
+                            help="The state of a run is read every few minutes. This reads it now."/>
+                    <button name="action_verify_now" type="object" string="Verify Now"
+                            groups="biricon_backup.group_backup_manager"
+                            invisible="running or not last_ok or mode == 'pitr'"/>
+                    <button name="action_restore_command" type="object" string="Show Restore Command"
+                            groups="base.group_system" invisible="not id or not repository_ready or mode == 'pitr'"
+                            help="The complete command that brings a snapshot of this plan back onto an empty Linux machine - on request with the key of the repository."/>
+                    <button name="action_pitr_check" type="object" string="Check Prerequisites"
+                            groups="biricon_backup.group_backup_manager" invisible="mode != 'pitr'"/>
+                    <button name="action_pitr_drop_slot" type="object" string="Remove Replication Slot"
+                            groups="base.group_system" invisible="mode != 'pitr' or active"
+                            confirm="Without the slot the database server stops keeping WAL for this plan; the chain of WAL backups ends here. Continue?"/>
+                    <button name="action_suspend" type="object" string="Suspend for 2 Hours"
+                            groups="biricon_backup.group_backup_manager" invisible="suspended_until"/>
+                    <button name="action_resume" type="object" string="Resume"
+                            groups="biricon_backup.group_backup_manager" invisible="not suspended_until"/>
+                    <field name="health" widget="statusbar" statusbar_visible="ok"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_runs" type="object" class="oe_stat_button" icon="fa-list" string="Runs"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="running" invisible="1"/>
+                    <div class="alert alert-info" role="alert" invisible="not running">
+                        A run of this plan is active. It is its own process; you can keep working.
+                    </div>
+                    <div class="mb-3" invisible="not test_booked">
+                        <field name="test_booked" invisible="1"/>
+                        <div class="fw-bold">Restore test in the Biricon Cloud</div>
+                        <div><span class="o_bb_drei">Backup worked</span> <field name="test_works_state" widget="badge" nolabel="1" decoration-success="test_works_state == 'ok'" decoration-warning="test_works_state == 'gelb'" decoration-danger="test_works_state == 'rot'"/> <field name="test_works_text" nolabel="1" class="ms-2"/></div>
+                        <div><span class="o_bb_drei">Backup was tested</span> <field name="test_tested_state" widget="badge" nolabel="1" decoration-success="test_tested_state == 'ok'" decoration-warning="test_tested_state == 'gelb'" decoration-danger="test_tested_state == 'rot'"/> <field name="test_tested_text" nolabel="1" class="ms-2"/></div>
+                        <div><span class="o_bb_drei">Backup is current</span> <field name="test_current_state" widget="badge" nolabel="1" decoration-success="test_current_state == 'ok'" decoration-warning="test_current_state == 'gelb'" decoration-danger="test_current_state == 'rot'"/> <field name="test_current_text" nolabel="1" class="ms-2"/></div>
+                        <group col="4" class="mt-1">
+                            <field name="test_start"/>
+                            <field name="test_end"/>
+                            <field name="test_restore_display"/>
+                            <field name="test_duration_display"/>
+                        </group>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="repository_ready or not repository_id">
+                        The repository is not ready or its recovery key is not confirmed. This plan does not run.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not suspended_until">
+                        Starts are suspended until <field name="suspended_until" readonly="1"/>.
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not overdue">
+                        Overdue: no successful backup within the expected time.
+                    </div>
+                    <div class="alert alert-info" role="alert" invisible="not odoo_sh">
+                        Odoo.sh mode: only the Biricon Cloud can be a target, and a run works in short time
+                        slices. A run that is cut off continues with the next slice; nothing is uploaded twice.
+                    </div>
+                    <div class="alert alert-info" role="alert" invisible="mode != 'pitr'">
+                        Point-in-time recovery saves the whole PostgreSQL cluster (all databases): a base
+                        backup, then the write-ahead log at every run. It needs the REPLICATION privilege
+                        for the database user, a free WAL sender and its own repository. The restore is done
+                        with the command line tool ("bbackup pitr restore") into a new folder; see the manual.
+                        Prerequisites: <field name="pitr_check" readonly="1" class="fw-bold"/>
+                    </div>
+                    <field name="overdue" invisible="1"/>
+                    <field name="odoo_sh" invisible="1"/>
+                    <field name="repository_ready" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="mode" readonly="id and last_ok"/>
+                            <field name="repository_id" options="{'no_create': True}"/>
+                            <field name="destination_type"/>
+                            <field name="extra_repository_ids" widget="many2many_tags"
+                                   options="{'no_create': True}" invisible="mode == 'pitr'"/>
+                            <field name="rule_state" widget="badge" decoration-success="rule_state == 'erfuellt'"
+                                   decoration-warning="rule_state == 'teilweise'"
+                                   decoration-danger="rule_state == 'nicht'"/>
+                            <field name="rule_text"/>
+                            <field name="notify_user_ids" widget="many2many_tags"/>
+                            <field name="notify_success"/>
+                        </group>
+                        <group>
+                            <field name="last_finished"/>
+                            <field name="last_state"/>
+                            <field name="last_ok"/>
+                            <field name="last_size_display"/>
+                            <field name="last_dedup_percent"/>
+                            <field name="server_rating" invisible="not server_rating"/>
+                            <field name="server_findings" invisible="not server_findings"/>
+                            <field name="pitr_base_on" invisible="mode != 'pitr'"/>
+                            <field name="pitr_until" invisible="mode != 'pitr'"/>
+                            <field name="pitr_slot" invisible="mode != 'pitr'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="What" name="was" invisible="mode == 'pitr'">
+                            <group>
+                                <group>
+                                    <field name="with_db"/>
+                                    <field name="exclude_table_data" invisible="not with_db"/>
+                                    <field name="with_filestore"/>
+                                    <field name="with_config"/>
+                                    <field name="config_plain" invisible="not with_config" groups="base.group_system"/>
+                                </group>
+                                <group>
+                                    <field name="with_addons"/>
+                                    <field name="addons_auto" invisible="not with_addons"/>
+                                    <field name="edition"/>
+                                    <field name="core_files" invisible="not with_addons"/>
+                                    <field name="addons_paths" invisible="not with_addons" groups="base.group_system"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="When" name="wann">
+                            <group>
+                                <group>
+                                    <label for="interval_number"/>
+                                    <div class="o_row">
+                                        <field name="interval_number" class="oe_inline"/>
+                                        <field name="interval_type" class="oe_inline"/>
+                                    </div>
+                                    <field name="next_run"/>
+                                    <field name="full_every" invisible="mode == 'pitr'"/>
+                                    <field name="pitr_base_days" invisible="mode != 'pitr'"/>
+                                    <field name="force_full"/>
+                                </group>
+                                <group>
+                                    <field name="tz"/>
+                                    <field name="window_start" widget="float_time"/>
+                                    <field name="window_end" widget="float_time"/>
+                                    <field name="overdue_hours"/>
+                                    <field name="monitoring" invisible="destination_type == 'cloud'"/>
+                                </group>
+                            </group>
+                            <div class="text-muted">
+                                The backup never locks tables and gives way to module updates. Do not start a module
+                                update while a backup runs; use "Suspend for 2 Hours" before a planned update.
+                            </div>
+                        </page>
+                        <page string="Limits" name="grenzen">
+                            <group>
+                                <group>
+                                    <field name="max_hours"/>
+                                    <field name="bandwidth_kib_s"/>
+                                    <field name="bandwidth_profile" placeholder="07:00-19:00 512 1-5&#10;19:00-07:00 0"/>
+                                    <field name="read_mib_s"/>
+                                </group>
+                                <group>
+                                    <field name="pause_load"/>
+                                    <field name="pause_mem_mb"/>
+                                    <field name="mem_available_mb"/>
+                                    <div colspan="2" class="alert alert-warning" role="alert"
+                                         invisible="pause_mem_mb == 0 or mem_available_mb == 0 or mem_available_mb &gt;= pause_mem_mb">
+                                        Right now the server has less available memory than this threshold: a
+                                        backup would not start. Lower the threshold only if the server is
+                                        always this tight; 0 switches the check off.
+                                    </div>
+                                    <div colspan="2" class="text-muted">
+                                        Below the memory threshold the backup pauses instead of pushing the
+                                        server into swapping. The time zone of the profile is set under "When".
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Verification and Retention" name="pruefung" invisible="mode == 'pitr'">
+                            <group>
+                                <group>
+                                    <field name="verify_policy"/>
+                                    <field name="verify_percent" invisible="verify_policy != 'inhalt'"/>
+                                    <div colspan="2" class="text-muted">
+                                        Automatic restore test with a report: a service of the Biricon Cloud
+                                        (Backup - Biricon Cloud).
+                                    </div>
+                                </group>
+                                <group invisible="destination_type == 'cloud'">
+                                    <field name="retention"/>
+                                    <field name="keep_last" invisible="not retention"/>
+                                    <field name="keep_daily" invisible="not retention"/>
+                                    <field name="keep_weekly" invisible="not retention"/>
+                                    <field name="keep_monthly" invisible="not retention"/>
+                                    <field name="keep_yearly" invisible="not retention"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="plan_view_search" model="ir.ui.view">
+        <field name="name">biricon.backup.plan.search</field>
+        <field name="model">biricon.backup.plan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="repository_id"/>
+                <filter name="problem" string="Problems" domain="[('health', 'in', ('fehler', 'ueberfaellig', 'warnung'))]"/>
+                <filter name="pitr" string="Point-in-Time" domain="[('mode', '=', 'pitr')]"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_plan" model="ir.actions.act_window">
+        <field name="name">Backup Overview</field>
+        <field name="res_model">biricon.backup.plan</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No backup plan yet</p>
+            <p>Create a target, set up a repository (Configuration / Set Up Repository) and confirm the recovery key. A daily plan is created for you.</p>
+        </field>
+    </record>
+</odoo>

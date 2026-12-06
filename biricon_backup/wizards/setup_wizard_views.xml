@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="setup_wizard_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.setup.wizard.form</field>
+        <field name="model">biricon.backup.setup.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="step" invisible="1"/>
+                <field name="createdb_ok" invisible="1"/>
+                <div invisible="step != 'ziel'">
+                    <group>
+                        <group>
+                            <field name="destination_id"/>
+                            <field name="destination_state"/>
+                            <field name="name"/>
+                            <field name="compression"/>
+                        </group>
+                        <group>
+                            <field name="passphrase" password="True"/>
+                            <field name="passphrase2" password="True"/>
+                            <field name="create_plan"/>
+                            <field name="pg_dump_info"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-danger" role="alert" invisible="not destination_error">
+                        <field name="destination_error"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="createdb_ok">
+                        The database user may not create databases. Backups work, but a restore into a new
+                        database from this screen will not.
+                    </div>
+                    <div class="text-muted">
+                        The repository key is created on this server and never leaves it unencrypted. In the next
+                        step you get a recovery key - once. Have a printer or a password safe ready.
+                    </div>
+                </div>
+                <div invisible="step != 'schluessel'">
+                    <h2>Recovery key - shown only once</h2>
+                    <p>Print it or write it down and keep it away from this server. With this key the backups
+                       can be read even if this server and its key file are lost.</p>
+                    <p class="fw-bold">If key file, recovery key and passphrase are all lost, the backups are lost. Nobody -
+                       not Biricon either - can read them.</p>
+                    <h1 class="text-center font-monospace user-select-all"><field name="recovery_key"/></h1>
+                    <group>
+                        <field name="confirm_input" placeholder="XXXXX-XXXXX"/>
+                    </group>
+                </div>
+                <div invisible="step != 'fertig'">
+                    <div class="alert alert-success" role="alert">
+                        The repository is ready and the recovery key is confirmed. Backups can run now.
+                    </div>
+                </div>
+                <footer>
+                    <button name="action_check" type="object" string="Check Target" invisible="step != 'ziel'"/>
+                    <button name="action_create" type="object" string="Create Repository" class="btn-primary"
+                            invisible="step != 'ziel'"/>
+                    <button name="action_confirm" type="object" string="I Have Stored the Key" class="btn-primary"
+                            invisible="step != 'schluessel'"/>
+                    <button special="cancel" string="Close" invisible="step == 'schluessel'"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_setup_wizard" model="ir.actions.act_window">
+        <field name="name">Set Up a Backup Repository</field>
+        <field name="res_model">biricon.backup.setup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

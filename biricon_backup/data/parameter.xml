@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="param_cloud_url" model="ir.config_parameter">
+        <field name="key">biricon_backup.cloud_url</field>
+        <field name="value">https://www.biricon.eu</field>
+    </record>
+    <record id="param_upload_threads" model="ir.config_parameter">
+        <field name="key">biricon_backup.upload_threads</field>
+        <field name="value">2</field>
+    </record>
+    <record id="param_ddl_wartezeit" model="ir.config_parameter">
+        <field name="key">biricon_backup.ddl_wartezeit_s</field>
+        <field name="value">20</field>
+    </record>
+    <record id="param_max_pause" model="ir.config_parameter">
+        <field name="key">biricon_backup.max_pause_min</field>
+        <field name="value">20</field>
+    </record>
+    <record id="param_stichprobe" model="ir.config_parameter">
+        <field name="key">biricon_backup.pruef_stichprobe_prozent</field>
+        <field name="value">2</field>
+    </record>
+    <record id="param_systemd" model="ir.config_parameter">
+        <field name="key">biricon_backup.systemd_run</field>
+        <field name="value">auto</field>
+    </record>
+    <record id="param_odoo_sh" model="ir.config_parameter">
+        <field name="key">biricon_backup.odoo_sh</field>
+        <field name="value">auto</field>
+    </record>
+    <record id="param_programm_url" model="ir.config_parameter">
+        <field name="key">biricon_backup.programm_url</field>
+        <field name="value">https://github.com/Alex0176/odoo-biricon-backup/releases/latest/download</field>
+    </record>
+</odoo>

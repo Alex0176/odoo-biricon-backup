@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="command_wizard_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.command.wizard.form</field>
+        <field name="model">biricon.backup.command.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="allowed_repository_ids" invisible="1"/>
+                <div class="alert alert-danger" role="alert" invisible="not revealed">
+                    <strong>These commands contain the key of the repository.</strong>
+                    Whoever has them can read every backup of this repository. Keep them in a safe place
+                    (password manager, safe) and never send them by e-mail or chat. Showing the key was
+                    recorded at the repository.
+                </div>
+                <div class="alert alert-info" role="alert" invisible="revealed">
+                    The commands below show <code>&lt;SCHLUESSEL&gt;</code> in place of the key of the
+                    repository. "Show with Key" puts the real key in - whoever has the commands then can read
+                    every backup of this repository. Every time the key is shown, a note is left at the
+                    repository.
+                </div>
+                <group>
+                    <group>
+                        <field name="repository_id" readonly="revealed or not plan_id"
+                               domain="[('id', 'in', allowed_repository_ids)]" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="destination_id" options="{'no_open': True}"/>
+                        <field name="plan_id" readonly="1" invisible="not plan_id" options="{'no_open': True}"/>
+                    </group>
+                    <group>
+                        <field name="snapshot_id" readonly="revealed" options="{'no_create': True, 'no_open': True}"
+                               placeholder="the latest one"/>
+                        <field name="stand" invisible="not snapshot_id"/>
+                        <field name="productive"/>
+                    </group>
+                </group>
+                <separator string="Whole server onto an empty Linux machine"/>
+                <div class="text-muted">
+                    As root on a new Debian 12/13 or Ubuntu 22.04/24.04 machine. The first line fetches the
+                    program (no Python needed), the second restores the server. Add <code>--dry-run</code> to
+                    see the plan first. Without <code>--produktiv</code> the copy is neutralised: no mail,
+                    scheduled actions off, payment providers off.
+                </div>
+                <field name="command_program" readonly="1" class="font-monospace" nolabel="1"/>
+                <field name="command_program" widget="CopyClipboardButton" string="Copy"/>
+                <separator string="The same without network access to the program: emergency kit"/>
+                <div class="text-muted">
+                    Unpack the emergency kit of this repository (button "Emergency Kit") on the new machine
+                    and run this in its folder, as root.
+                </div>
+                <field name="command_kit" readonly="1" class="font-monospace" nolabel="1"/>
+                <field name="command_kit" widget="CopyClipboardButton" string="Copy"/>
+                <separator string="Only the data"/>
+                <div class="text-muted">
+                    Database and files onto a machine you prepared yourself - with the emergency kit (Python
+                    3.10 or newer with the package "cryptography"), or on Windows with the program.
+                </div>
+                <field name="command_data" readonly="1" class="font-monospace" nolabel="1"/>
+                <field name="command_data" widget="CopyClipboardButton" string="Copy"/>
+                <field name="command_windows" readonly="1" class="font-monospace" nolabel="1"/>
+                <field name="command_windows" widget="CopyClipboardButton" string="Copy"/>
+                <separator string="What you have to fill in"/>
+                <field name="hints" readonly="1" nolabel="1"/>
+                <field name="revealed" invisible="1"/>
+                <footer>
+                    <button name="action_reveal" type="object" string="Show with Key" class="btn-primary"
+                            invisible="revealed"
+                            confirm="The key of the repository will be shown on this screen. Whoever has it can read every backup of this repository. This is recorded at the repository. Continue?"/>
+                    <button name="action_print" type="object" string="Print Emergency Sheet" icon="fa-print"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <template id="notfallblatt" name="Biricon Backup: Emergency Sheet">
+<html t-att-lang="lang">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="robots" content="noindex, nofollow"/>
+    <meta name="referrer" content="no-referrer"/>
+    <title>Emergency Sheet - Biricon Backup</title>
+    <style>
+        @page { size: A4; margin: 14mm; }
+        body { font-family: Helvetica, Arial, sans-serif; font-size: 10pt; color: #111; margin: 0 auto; max-width: 182mm; }
+        h1 { font-size: 16pt; margin: 0 0 2mm 0; }
+        h2 { font-size: 10.5pt; margin: 4mm 0 1mm 0; }
+        table { border-collapse: collapse; width: 100%; }
+        td { padding: 0.6mm 2mm 0.6mm 0; vertical-align: top; }
+        td.n { width: 34mm; color: #444; }
+        pre { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 7.6pt; white-space: pre-wrap;
+              word-break: break-all; border: 0.3mm solid #888; padding: 1.5mm; margin: 1mm 0; }
+        .warn { border: 0.5mm solid #000; padding: 2mm; margin: 3mm 0; font-weight: bold; }
+        .klein { font-size: 8.5pt; color: #333; }
+        .schirm { background: #eef; padding: 2mm; margin-bottom: 4mm; }
+        ul { margin: 1mm 0; padding-left: 5mm; }
+        @media print { .schirm { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="schirm">Print this page with your browser (Ctrl+P). It is not stored anywhere.</div>
+    <h1>Emergency Sheet: restoring the backup</h1>
+    <table>
+        <tr><td class="n">Printed</td><td><t t-out="datum"/> (<t t-out="w.env.user.name"/>)</td></tr>
+        <tr><td class="n">Instance</td><td><t t-out="firma"/> - database <t t-out="instanz"/><t t-if="adresse"> - <t t-out="adresse"/></t></td></tr>
+        <tr><td class="n">Repository</td><td><t t-out="repo.name"/> (<t t-out="repo.repo_uid"/>), key fingerprint <t t-out="repo.key_fingerprint"/></td></tr>
+        <tr><td class="n">Target</td><td><t t-out="ziel.name"/> - <t t-out="ziel_art"/><t t-if="ziel.type != 'cloud'">: <t t-out="ziel_adresse"/></t></td></tr>
+        <tr><td class="n">Snapshot</td><td>
+            <t t-if="w.snapshot_id"><t t-out="w.snapshot_id.snapshot_uid"/> (state of <t t-out="stand"/>)</t>
+            <t t-else="">the latest one at the time of the restore</t>
+        </td></tr>
+        <tr><td class="n">Result</td><td>
+            <t t-if="w.productive">PRODUCTIVE restore: mail, scheduled actions and payment providers stay active</t>
+            <t t-else="">neutralised copy: no mail, scheduled actions off, payment providers off (for the real emergency: --produktiv instead of --neutralisieren)</t>
+        </td></tr>
+    </table>
+    <div class="warn" t-if="w.revealed">
+        This sheet contains the key of the repository. Whoever has it can read every backup of this
+        repository. Keep it locked away (safe); never send it by e-mail, never store a photo or scan of
+        it unprotected.
+    </div>
+    <div class="warn" t-else="">
+        This sheet shows &lt;SCHLUESSEL&gt; in place of the key of the repository. Put in the repository
+        key, or use --schluessel with your recovery key instead of --repo-schluessel.
+    </div>
+    <h2>1. Whole server onto an empty Linux machine (Debian 12/13, Ubuntu 22.04/24.04), as root</h2>
+    <pre t-out="w.command_program"/>
+    <div class="klein">First line: fetch the program. Second line: restore. Add --dry-run to see the plan first.</div>
+    <h2>2. The same with the emergency kit (no download needed), as root in its folder</h2>
+    <pre t-out="w.command_kit"/>
+    <h2>3. Only the data, with the emergency kit</h2>
+    <pre t-out="w.command_data"/>
+    <h2>4. Only the data, on Windows (PowerShell)</h2>
+    <pre t-out="w.command_windows"/>
+    <h2>What you have to fill in</h2>
+    <ul class="klein">
+        <li t-foreach="hinweise" t-as="h" t-out="h"/>
+    </ul>
+</body>
+</html>
+    </template>
+</odoo>

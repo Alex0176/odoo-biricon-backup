@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="destination_view_list" model="ir.ui.view">
+        <field name="name">biricon.backup.destination.list</field>
+        <field name="model">biricon.backup.destination</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="path" optional="show"/>
+                <field name="host" optional="show"/>
+                <field name="free_display"/>
+                <field name="last_check"/>
+                <field name="state" widget="badge" decoration-success="state == 'ok'" decoration-danger="state == 'fehler'"/>
+            </list>
+        </field>
+    </record>
+    <record id="destination_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.destination.form</field>
+        <field name="model">biricon.backup.destination</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_check" type="object" string="Check Target" class="btn-primary"/>
+                    <button name="action_fetch_host_key" type="object" string="Fetch Host Key"
+                            invisible="type != 'sftp'" groups="base.group_system"/>
+                    <button name="%(action_setup_wizard)d" type="action" string="Create Repository"
+                            context="{'default_destination_id': id}" groups="base.group_system"
+                            invisible="not id"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="type != 'sftp' or sftp_available">
+                        SFTP is not available on this server: the Python package "paramiko" is not installed.
+                        Install it or mount the share and use a local path.
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not last_error">
+                        <field name="last_error"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="type != 'smb' or smb_available">
+                        Direct SMB is not available on this server: the Python package "smbprotocol" is not
+                        installed. Install it, or mount the share and use a local path (recommended).
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="type != 'ftp' or tls">
+                        Without TLS the user name and password travel in clear text. The backup data itself
+                        stays encrypted.
+                    </div>
+                    <field name="sftp_available" invisible="1"/>
+                    <field name="smb_available" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="type"/>
+                            <field name="path" invisible="type == 'cloud'" required="type not in ('cloud', 'smb')"/>
+                            <field name="allow_same_disk" invisible="type != 'lokal'"/>
+                            <field name="append_only" invisible="type == 'cloud'"/>
+                            <field name="location" invisible="type == 'cloud'"/>
+                        </group>
+                        <group invisible="type not in ('ftp', 'smb')">
+                            <field name="host" required="type in ('ftp', 'smb')"/>
+                            <field name="port"/>
+                            <field name="share" invisible="type != 'smb'" required="type == 'smb'"/>
+                            <field name="tls" invisible="type != 'ftp'"/>
+                            <field name="user"/>
+                            <field name="secret" password="True" groups="base.group_system"/>
+                            <field name="secret_set"/>
+                        </group>
+                        <group invisible="type != 'sftp'">
+                            <field name="host" required="type == 'sftp'"/>
+                            <field name="port"/>
+                            <field name="user" required="type == 'sftp'"/>
+                            <field name="key_auth"/>
+                            <field name="secret" password="True" groups="base.group_system"/>
+                            <field name="secret_set"/>
+                            <field name="host_key" required="type == 'sftp'"/>
+                        </group>
+                        <group invisible="type != 'lokal'">
+                            <div colspan="2" class="text-muted">
+                                For NFS or SMB mount the share (NFS: with the option "hard") and enter the folder
+                                here. The repository contains a marker file; if the share is not mounted, the
+                                backup refuses to write into the empty mount point.
+                            </div>
+                        </group>
+                        <group invisible="type != 'cloud'">
+                            <div colspan="2" class="text-muted">
+                                Storage in the Biricon Cloud. The data is encrypted on this server before it is
+                                sent; Biricon cannot read it. Register and order a package under
+                                Backup / Biricon Cloud.
+                            </div>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="free_display"/>
+                        <field name="last_check"/>
+                    </group>
+                    <field name="repository_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="repo_uid"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_destination" model="ir.actions.act_window">
+        <field name="name">Targets</field>
+        <field name="res_model">biricon.backup.destination</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

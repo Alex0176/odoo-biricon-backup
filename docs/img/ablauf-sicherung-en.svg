@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" width="980" height="440" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" role="img" aria-label="How a backup runs">
+<title>How a backup runs</title>
+<rect x="0" y="0" width="980" height="440" fill="#ffffff"/>
+<rect x="14" y="14" width="668" height="330" rx="12" fill="#fbfcfe" stroke="#256edc" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="30" y="40" font-size="14" fill="#256edc" font-weight="bold" text-anchor="start">Your Odoo server</text>
+<rect x="716" y="14" width="250" height="330" rx="12" fill="#fbfcfe" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="732" y="40" font-size="14" fill="#14203a" font-weight="bold" text-anchor="start">Backup targets</text>
+<rect x="30" y="58" width="172" height="58" rx="8" fill="#f4f6fa" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="116" y="84" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">Database</text>
+<text x="116" y="101" font-size="11.5" fill="#5a6578" text-anchor="middle">pg_dump as a stream</text>
+<line x1="202" y1="87" x2="228.941" y2="161.536" stroke="#256edc" stroke-width="2"/>
+<polygon points="232.0,170.0 224.2,163.2 233.6,159.8" fill="#256edc"/>
+<rect x="30" y="126" width="172" height="58" rx="8" fill="#f4f6fa" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="116" y="152" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">Filestore</text>
+<text x="116" y="169" font-size="11.5" fill="#5a6578" text-anchor="middle">attachments and files</text>
+<line x1="202" y1="155" x2="226.045" y2="182.251" stroke="#256edc" stroke-width="2"/>
+<polygon points="232.0,189.0 222.3,185.6 229.8,178.9" fill="#256edc"/>
+<rect x="30" y="194" width="172" height="58" rx="8" fill="#f4f6fa" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="116" y="220" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">Addons</text>
+<text x="116" y="237" font-size="11.5" fill="#5a6578" text-anchor="middle">chosen paths</text>
+<line x1="202" y1="223" x2="226.045" y2="195.749" stroke="#256edc" stroke-width="2"/>
+<polygon points="232.0,189.0 229.8,199.1 222.3,192.4" fill="#256edc"/>
+<rect x="30" y="262" width="172" height="58" rx="8" fill="#f4f6fa" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="116" y="288" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">Configuration</text>
+<text x="116" y="305" font-size="11.5" fill="#5a6578" text-anchor="middle">without passwords</text>
+<line x1="202" y1="291" x2="228.941" y2="216.464" stroke="#256edc" stroke-width="2"/>
+<polygon points="232.0,208.0 233.6,218.2 224.2,214.8" fill="#256edc"/>
+<rect x="234" y="140" width="132" height="98" rx="8" fill="#eaf1fd" stroke="#256edc" stroke-width="1.5"/>
+<text x="300" y="178" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">1  Cut</text>
+<text x="300" y="195" font-size="11.5" fill="#5a6578" text-anchor="middle">into chunks</text>
+<text x="300" y="212" font-size="11.5" fill="#5a6578" text-anchor="middle"></text>
+<rect x="384" y="140" width="132" height="98" rx="8" fill="#eaf1fd" stroke="#256edc" stroke-width="1.5"/>
+<text x="450" y="178" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">2  Deduplicate</text>
+<text x="450" y="195" font-size="11.5" fill="#5a6578" text-anchor="middle">skip chunks the</text>
+<text x="450" y="212" font-size="11.5" fill="#5a6578" text-anchor="middle">target already has</text>
+<line x1="366" y1="189" x2="375" y2="189" stroke="#256edc" stroke-width="2"/>
+<polygon points="384.0,189.0 375.0,194.0 375.0,184.0" fill="#256edc"/>
+<rect x="534" y="140" width="132" height="98" rx="8" fill="#e8f5ee" stroke="#248c5a" stroke-width="1.5"/>
+<text x="600" y="178" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">3  Encrypt</text>
+<text x="600" y="195" font-size="11.5" fill="#5a6578" text-anchor="middle">compress,</text>
+<text x="600" y="212" font-size="11.5" fill="#5a6578" text-anchor="middle">AES-256-GCM</text>
+<line x1="516" y1="189" x2="525" y2="189" stroke="#256edc" stroke-width="2"/>
+<polygon points="534.0,189.0 525.0,194.0 525.0,184.0" fill="#256edc"/>
+<text x="668" y="272" font-size="12" fill="#248c5a" font-weight="bold" text-anchor="end">The keys stay on your server.</text>
+<line x1="600" y1="238" x2="600" y2="254" stroke="#248c5a" stroke-width="1.5"/>
+<rect x="732" y="56" width="218" height="40" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="841" y="81" font-size="12" fill="#14203a" font-weight="bold" text-anchor="middle">Local path, NFS/SMB mount</text>
+<line x1="666" y1="189" x2="725.565" y2="83.8312" stroke="#256edc" stroke-width="2"/>
+<polygon points="730.0,76.0 729.9,86.3 721.2,81.4" fill="#256edc"/>
+<rect x="732" y="106" width="218" height="40" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="841" y="131" font-size="12" fill="#14203a" font-weight="bold" text-anchor="middle">SFTP</text>
+<line x1="666" y1="189" x2="723.586" y2="132.314" stroke="#256edc" stroke-width="2"/>
+<polygon points="730.0,126.0 727.1,135.9 720.1,128.8" fill="#256edc"/>
+<rect x="732" y="156" width="218" height="40" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="841" y="181" font-size="12" fill="#14203a" font-weight="bold" text-anchor="middle">FTP / FTPS</text>
+<line x1="666" y1="189" x2="721.18" y2="177.792" stroke="#256edc" stroke-width="2"/>
+<polygon points="730.0,176.0 722.2,182.7 720.2,172.9" fill="#256edc"/>
+<rect x="732" y="206" width="218" height="40" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="841" y="231" font-size="12" fill="#14203a" font-weight="bold" text-anchor="middle">SMB direct</text>
+<line x1="666" y1="189" x2="722.208" y2="221.495" stroke="#256edc" stroke-width="2"/>
+<polygon points="730.0,226.0 719.7,225.8 724.7,217.2" fill="#256edc"/>
+<rect x="732" y="256" width="218" height="40" rx="8" fill="#eaf1fd" stroke="#256edc" stroke-width="1.5"/>
+<text x="841" y="281" font-size="12" fill="#14203a" font-weight="bold" text-anchor="middle">Biricon Cloud</text>
+<line x1="666" y1="189" x2="724.667" y2="268.75" stroke="#256edc" stroke-width="2"/>
+<polygon points="730.0,276.0 720.6,271.7 728.7,265.8" fill="#256edc"/>
+<text x="841" y="324" font-size="11.5" fill="#5a6578" text-anchor="middle">receive encrypted chunks only</text>
+<rect x="14" y="362" width="952" height="64" rx="10" fill="#14203a" stroke="#14203a" stroke-width="1.5"/>
+<text x="490" y="388" font-size="13" fill="#ffffff" font-weight="bold" text-anchor="middle">Stand-alone process "bbackup" at lowest priority: pauses under load, gives way to module updates.</text>
+<text x="490" y="410" font-size="12.5" fill="#cfdcf5" text-anchor="middle">Odoo only starts the run and reads its status. No temporary dump on disk.</text>
+</svg>

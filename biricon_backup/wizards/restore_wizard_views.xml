@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="restore_wizard_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.restore.wizard.form</field>
+        <field name="model">biricon.backup.restore.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-info" role="alert">
+                    A restore always creates a NEW database and a new filestore folder. The running database is
+                    never overwritten. Replacing a live database is only possible with the command line tool
+                    while Odoo is stopped (see the manual).
+                </div>
+                <group>
+                    <group>
+                        <field name="repository_id" options="{'no_create': True}"/>
+                        <field name="select_by" widget="radio"/>
+                        <field name="date" invisible="select_by != 'datum'" required="select_by == 'datum'"/>
+                        <field name="snapshot_id" invisible="select_by != 'snapshot'" required="select_by == 'snapshot'"
+                               options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="chosen_id"/>
+                        <field name="chosen_stand"/>
+                        <field name="chosen_size"/>
+                        <field name="space_info"/>
+                        <field name="second_site_state" invisible="1"/>
+                        <field name="from_second_site" invisible="second_site_state in ('keiner', False)"/>
+                    </group>
+                </group>
+                <group>
+                    <group>
+                        <field name="mode" widget="radio"/>
+                        <field name="new_db"/>
+                        <field name="confirm_db" invisible="mode != 'umzug'"/>
+                    </group>
+                    <group>
+                        <field name="with_filestore"/>
+                        <field name="with_addons"/>
+                    </group>
+                </group>
+                <div class="alert alert-success" role="alert" invisible="mode != 'test'">
+                    Test copy: mail servers, scheduled actions, payment providers and the cloud identity of this
+                    module are switched off before any Odoo process can load the copy.
+                </div>
+                <div class="alert alert-danger" role="alert" invisible="mode != 'umzug'">
+                    WITHOUT neutralisation the copy behaves like the original: it sends mails, runs scheduled
+                    actions and talks to payment providers. Use this only for a move to a new server.
+                </div>
+                <footer>
+                    <button name="action_restore" type="object" string="Restore" class="btn-primary"/>
+                    <button name="action_refresh" type="object" string="Read Snapshot List"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_restore_wizard" model="ir.actions.act_window">
+        <field name="name">Restore</field>
+        <field name="res_model">biricon.backup.restore.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

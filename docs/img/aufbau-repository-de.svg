@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" role="img" aria-label="Aufbau eines Repositorys">
+<title>Aufbau eines Repositorys</title>
+<rect x="0" y="0" width="980" height="430" fill="#ffffff"/>
+<rect x="14" y="14" width="440" height="402" rx="12" fill="#fbfcfe" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="30" y="40" font-size="14" fill="#14203a" font-weight="bold" text-anchor="start">Ordner am Ziel</text>
+<rect x="30" y="58" width="408" height="42" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="44" y="77" font-size="13" fill="#14203a" font-weight="bold" text-anchor="start">BIRICON-BACKUP</text>
+<text x="44" y="93" font-size="11.5" fill="#5a6578" text-anchor="start">Markerdatei mit Formatversion</text>
+<rect x="30" y="108" width="408" height="42" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="44" y="127" font-size="13" fill="#14203a" font-weight="bold" text-anchor="start">config</text>
+<text x="44" y="143" font-size="11.5" fill="#5a6578" text-anchor="start">Kennung und Parameter</text>
+<rect x="30" y="158" width="408" height="42" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="44" y="177" font-size="13" fill="#14203a" font-weight="bold" text-anchor="start">keys/</text>
+<text x="44" y="193" font-size="11.5" fill="#5a6578" text-anchor="start">Schlüsselfächer (verpackter Hauptschlüssel)</text>
+<rect x="30" y="208" width="408" height="42" rx="8" fill="#eaf1fd" stroke="#256edc" stroke-width="1.5"/>
+<text x="44" y="227" font-size="13" fill="#14203a" font-weight="bold" text-anchor="start">chunks/</text>
+<text x="44" y="243" font-size="11.5" fill="#5a6578" text-anchor="start">verschlüsselte Blöcke: die eigentlichen Daten</text>
+<rect x="30" y="258" width="408" height="42" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="44" y="277" font-size="13" fill="#14203a" font-weight="bold" text-anchor="start">snapshots/</text>
+<text x="44" y="293" font-size="11.5" fill="#5a6578" text-anchor="start">signierte Stände</text>
+<rect x="30" y="308" width="408" height="42" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="44" y="327" font-size="13" fill="#14203a" font-weight="bold" text-anchor="start">refs/</text>
+<text x="44" y="343" font-size="11.5" fill="#5a6578" text-anchor="start">Blockliste je Stand</text>
+<rect x="30" y="358" width="408" height="42" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="44" y="377" font-size="13" fill="#14203a" font-weight="bold" text-anchor="start">werkzeug/</text>
+<text x="44" y="393" font-size="11.5" fill="#5a6578" text-anchor="start">Wiederherstellungswerkzeug bbackup.pyz</text>
+<rect x="500" y="40" width="142" height="46" rx="8" fill="#f4f6fa" stroke="#14203a" stroke-width="1.5"/>
+<text x="571" y="68" font-size="12.5" fill="#14203a" font-weight="bold" text-anchor="middle">Stand Montag</text>
+<line x1="571" y1="86" x2="526" y2="208" stroke="#256edc" stroke-width="1.6"/>
+<line x1="571" y1="86" x2="583" y2="208" stroke="#256edc" stroke-width="1.6"/>
+<line x1="571" y1="86" x2="640" y2="208" stroke="#256edc" stroke-width="1.6"/>
+<line x1="571" y1="86" x2="697" y2="208" stroke="#256edc" stroke-width="1.6"/>
+<line x1="571" y1="86" x2="754" y2="208" stroke="#256edc" stroke-width="1.6"/>
+<line x1="571" y1="86" x2="811" y2="208" stroke="#256edc" stroke-width="1.6"/>
+<rect x="656" y="40" width="142" height="46" rx="8" fill="#f4f6fa" stroke="#14203a" stroke-width="1.5"/>
+<text x="727" y="68" font-size="12.5" fill="#14203a" font-weight="bold" text-anchor="middle">Stand Dienstag</text>
+<line x1="727" y1="86" x2="526" y2="208" stroke="#c9d2e3" stroke-width="1.2"/>
+<line x1="727" y1="86" x2="583" y2="208" stroke="#c9d2e3" stroke-width="1.2"/>
+<line x1="727" y1="86" x2="640" y2="208" stroke="#c9d2e3" stroke-width="1.2"/>
+<line x1="727" y1="86" x2="697" y2="208" stroke="#c9d2e3" stroke-width="1.2"/>
+<line x1="727" y1="86" x2="754" y2="208" stroke="#c9d2e3" stroke-width="1.2"/>
+<line x1="727" y1="86" x2="868" y2="208" stroke="#256edc" stroke-width="1.6"/>
+<rect x="812" y="40" width="142" height="46" rx="8" fill="#f4f6fa" stroke="#14203a" stroke-width="1.5"/>
+<text x="883" y="68" font-size="12.5" fill="#14203a" font-weight="bold" text-anchor="middle">Stand Mittwoch</text>
+<line x1="883" y1="86" x2="526" y2="208" stroke="#c9d2e3" stroke-width="1.2"/>
+<line x1="883" y1="86" x2="583" y2="208" stroke="#c9d2e3" stroke-width="1.2"/>
+<line x1="883" y1="86" x2="640" y2="208" stroke="#c9d2e3" stroke-width="1.2"/>
+<line x1="883" y1="86" x2="697" y2="208" stroke="#c9d2e3" stroke-width="1.2"/>
+<line x1="883" y1="86" x2="868" y2="208" stroke="#c9d2e3" stroke-width="1.2"/>
+<line x1="883" y1="86" x2="925" y2="208" stroke="#256edc" stroke-width="1.6"/>
+<rect x="504" y="208" width="44" height="44" rx="6" fill="#dfe6f2" stroke="#14203a" stroke-width="1.5"/>
+<text x="526" y="235" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">1</text>
+<rect x="561" y="208" width="44" height="44" rx="6" fill="#dfe6f2" stroke="#14203a" stroke-width="1.5"/>
+<text x="583" y="235" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">2</text>
+<rect x="618" y="208" width="44" height="44" rx="6" fill="#dfe6f2" stroke="#14203a" stroke-width="1.5"/>
+<text x="640" y="235" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">3</text>
+<rect x="675" y="208" width="44" height="44" rx="6" fill="#dfe6f2" stroke="#14203a" stroke-width="1.5"/>
+<text x="697" y="235" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">4</text>
+<rect x="732" y="208" width="44" height="44" rx="6" fill="#dfe6f2" stroke="#14203a" stroke-width="1.5"/>
+<text x="754" y="235" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">5</text>
+<rect x="789" y="208" width="44" height="44" rx="6" fill="#dfe6f2" stroke="#14203a" stroke-width="1.5"/>
+<text x="811" y="235" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">6</text>
+<rect x="846" y="208" width="44" height="44" rx="6" fill="#cfe0fb" stroke="#256edc" stroke-width="1.5"/>
+<text x="868" y="235" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">7</text>
+<rect x="903" y="208" width="44" height="44" rx="6" fill="#cfe0fb" stroke="#256edc" stroke-width="1.5"/>
+<text x="925" y="235" font-size="13" fill="#14203a" font-weight="bold" text-anchor="middle">8</text>
+<text x="730" y="278" font-size="12.5" fill="#14203a" font-weight="bold" text-anchor="middle">Blöcke am Ziel (jeder nur einmal gespeichert)</text>
+<line x1="520" y1="304" x2="556" y2="304" stroke="#c9d2e3" stroke-width="2"/>
+<text x="564" y="308" font-size="11.5" fill="#5a6578" text-anchor="start">schon vorhanden</text>
+<line x1="730" y1="304" x2="766" y2="304" stroke="#256edc" stroke-width="2"/>
+<text x="774" y="308" font-size="11.5" fill="#5a6578" text-anchor="start">an diesem Tag neu</text>
+<rect x="486" y="336" width="480" height="80" rx="10" fill="#e8f5ee" stroke="#248c5a" stroke-width="1.5"/>
+<text x="726" y="368" font-size="13" fill="#1c2536" font-weight="bold" text-anchor="middle">Jeder Stand ist für sich vollständig.</text>
+<text x="726" y="392" font-size="11.5" fill="#1c2536" text-anchor="middle">Gleiche Blöcke liegen nur einmal am Ziel und werden nicht erneut übertragen.</text>
+</svg>

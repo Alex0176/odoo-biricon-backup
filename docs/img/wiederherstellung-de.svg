@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" role="img" aria-label="Wege der Wiederherstellung">
+<title>Wege der Wiederherstellung</title>
+<rect x="0" y="0" width="980" height="430" fill="#ffffff"/>
+<rect x="14" y="70" width="190" height="92" rx="8" fill="#eaf1fd" stroke="#256edc" stroke-width="1.5"/>
+<text x="109" y="113" font-size="14" fill="#14203a" font-weight="bold" text-anchor="middle">Repository</text>
+<text x="109" y="130" font-size="12.5" fill="#5a6578" text-anchor="middle">am Sicherungsziel</text>
+<rect x="14" y="214" width="190" height="104" rx="8" fill="#e8f5ee" stroke="#248c5a" stroke-width="1.5"/>
+<text x="109" y="247" font-size="14" fill="#14203a" font-weight="bold" text-anchor="middle">Schlüssel</text>
+<text x="109" y="264" font-size="12.5" fill="#5a6578" text-anchor="middle">Schlüsseldatei oder</text>
+<text x="109" y="281" font-size="12.5" fill="#5a6578" text-anchor="middle">Wiederherstellungs-</text>
+<text x="109" y="298" font-size="12.5" fill="#5a6578" text-anchor="middle">schlüssel</text>
+<text x="109" y="196" font-size="22" fill="#14203a" font-weight="bold" text-anchor="middle">+</text>
+<rect x="250" y="150" width="150" height="88" rx="10" fill="#f4f6fa" stroke="#14203a" stroke-width="1.5"/>
+<text x="325" y="190" font-size="15" fill="#14203a" font-weight="bold" text-anchor="middle">bbackup</text>
+<text x="325" y="210" font-size="12.5" fill="#5a6578" text-anchor="middle">restore</text>
+<line x1="204" y1="116" x2="244.524" y2="168.858" stroke="#256edc" stroke-width="2"/>
+<polygon points="250.0,176.0 240.6,171.9 248.5,165.8" fill="#256edc"/>
+<line x1="204" y1="266" x2="244.037" y2="220.741" stroke="#256edc" stroke-width="2"/>
+<polygon points="250.0,214.0 247.8,224.1 240.3,217.4" fill="#256edc"/>
+<text x="490" y="36" font-size="12.5" fill="#14203a" font-weight="bold" text-anchor="middle">jüngster Stand  ·  Stand zu einem Datum  ·  bestimmter Stand</text>
+<rect x="452" y="56" width="514" height="64" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="468" y="83" font-size="13.5" fill="#14203a" font-weight="bold" text-anchor="start">Neue Datenbank (Umzug)</text>
+<text x="468" y="103" font-size="12" fill="#5a6578" text-anchor="start">aus Odoo, ohne Neutralisierung</text>
+<line x1="400" y1="194" x2="446.16" y2="96.1399" stroke="#256edc" stroke-width="2"/>
+<polygon points="450.0,88.0 450.7,98.3 441.6,94.0" fill="#256edc"/>
+<rect x="452" y="134" width="514" height="64" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="468" y="161" font-size="13.5" fill="#14203a" font-weight="bold" text-anchor="start">Neutralisierte Testkopie</text>
+<text x="468" y="181" font-size="12" fill="#5a6578" text-anchor="start">aus Odoo: keine Mails, keine geplanten Aktionen</text>
+<line x1="400" y1="194" x2="442.147" y2="170.397" stroke="#256edc" stroke-width="2"/>
+<polygon points="450.0,166.0 444.6,174.8 439.7,166.0" fill="#256edc"/>
+<rect x="452" y="212" width="514" height="64" rx="8" fill="#fff" stroke="#c9d2e3" stroke-width="1.5"/>
+<text x="468" y="239" font-size="13.5" fill="#14203a" font-weight="bold" text-anchor="start">Notfall ohne Odoo</text>
+<text x="468" y="259" font-size="12" fill="#5a6578" text-anchor="start">bbackup.pyz auf der Kommandozeile, z. B. neuer Server</text>
+<line x1="400" y1="194" x2="443.636" y2="237.636" stroke="#256edc" stroke-width="2"/>
+<polygon points="450.0,244.0 440.1,241.2 447.2,234.1" fill="#256edc"/>
+<rect x="452" y="290" width="514" height="64" rx="8" fill="#fff8ea" stroke="#d68c14" stroke-width="1.5"/>
+<text x="468" y="317" font-size="13.5" fill="#14203a" font-weight="bold" text-anchor="start">Zeitpunkt auf die Sekunde (PITR)</text>
+<text x="468" y="337" font-size="12" fill="#5a6578" text-anchor="start">nur Kommandozeile, braucht Replikationsrecht</text>
+<line x1="400" y1="194" x2="446.725" y2="313.617" stroke="#256edc" stroke-width="2"/>
+<polygon points="450.0,322.0 442.1,315.4 451.4,311.8" fill="#256edc"/>
+<rect x="14" y="372" width="952" height="44" rx="10" fill="#14203a" stroke="#14203a" stroke-width="1.5"/>
+<text x="490" y="399" font-size="13" fill="#ffffff" font-weight="bold" text-anchor="middle">Die laufende Datenbank wird nie überschrieben: Ziel ist immer eine neue Datenbank.</text>
+</svg>

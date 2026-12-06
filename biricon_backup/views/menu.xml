@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Backup" sequence="250" groups="group_backup_user"
+              web_icon="biricon_backup,static/description/icon.png"/>
+    <menuitem id="menu_overview" name="Overview" parent="menu_root" sequence="10" action="action_plan"/>
+    <menuitem id="menu_runs" name="Runs" parent="menu_root" sequence="20" action="action_run"/>
+    <menuitem id="menu_snapshots" name="Snapshots" parent="menu_root" sequence="30" action="action_snapshot"/>
+    <menuitem id="menu_restore" name="Restore" parent="menu_root" sequence="40" action="action_restore_wizard"
+              groups="base.group_system"/>
+    <menuitem id="menu_cloud" name="Biricon Cloud" parent="menu_root" sequence="50" action="action_cloud_account"
+              groups="base.group_system"/>
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" sequence="90" groups="group_backup_manager"/>
+    <menuitem id="menu_setup" name="Set Up Repository" parent="menu_config" sequence="5" action="action_setup_wizard"
+              groups="base.group_system"/>
+    <menuitem id="menu_destinations" name="Targets" parent="menu_config" sequence="10" action="action_destination"/>
+    <menuitem id="menu_repositories" name="Repositories" parent="menu_config" sequence="20" action="action_repository"/>
+</odoo>

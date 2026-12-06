@@ -1,0 +1,9 @@
+# Build environment of the programs biricon-restore (see ../.github/workflows/build-restore.yml).
+# Exact versions on purpose; raise them deliberately, build, and read the smoke test.
+# Python itself is pinned in the workflow.
+pyinstaller==6.22.3
+cryptography==50.0.2
+# optional parts of the library that the program brings along:
+paramiko==5.0.1        # SFTP targets
+smbprotocol==1.17.0    # SMB targets
+zstandard==0.25.0      # repositories written with zstd compression

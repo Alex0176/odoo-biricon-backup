@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_biricon_backup" model="ir.module.category">
+        <field name="name">Backup</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="privilege_biricon_backup" model="res.groups.privilege">
+        <field name="name">Backup</field>
+        <field name="category_id" ref="module_category_biricon_backup"/>
+    </record>
+    <record id="group_backup_user" model="res.groups">
+        <field name="name">User: see backup status</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_biricon_backup"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_backup_manager" model="res.groups">
+        <field name="name">Manager: plans, targets, start runs</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="privilege_biricon_backup"/>
+        <field name="implied_ids" eval="[(4, ref('group_backup_user'))]"/>
+    </record>
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_backup_manager'))]"/>
+    </record>
+</odoo>

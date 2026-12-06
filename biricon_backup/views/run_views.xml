@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="run_view_list" model="ir.ui.view">
+        <field name="name">biricon.backup.run.list</field>
+        <field name="model">biricon.backup.run</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="state == 'fehler'" decoration-warning="state in ('warnung', 'abgebrochen')"
+                  decoration-info="state == 'laeuft'">
+                <field name="started"/>
+                <field name="plan_id"/>
+                <field name="repository_id" optional="hide"/>
+                <field name="destination_name" optional="show"/>
+                <field name="kind"/>
+                <field name="state" widget="badge" decoration-success="state == 'fertig'"
+                       decoration-danger="state == 'fehler'" decoration-warning="state in ('warnung', 'abgebrochen')"/>
+                <field name="progress" widget="progressbar" invisible="state != 'laeuft'"/>
+                <field name="duration_min" optional="show"/>
+                <field name="size_display"/>
+                <field name="new_display"/>
+                <field name="dedup_percent" optional="show"/>
+                <field name="error_code" optional="show"/>
+                <field name="report_state" optional="hide"/>
+                <field name="server_rating" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="run_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.run.form</field>
+        <field name="model">biricon.backup.run</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh" invisible="state not in ('wartend', 'laeuft')"/>
+                    <button name="action_abort" type="object" string="Stop" invisible="state not in ('wartend', 'laeuft')"
+                            groups="biricon_backup.group_backup_manager" confirm="Stop this run?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="wartend,laeuft,fertig"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not error_code">
+                        <field name="error_text"/> (<field name="error_code"/>)
+                    </div>
+                    <div class="alert alert-success" role="alert" invisible="kind != 'restore' or state != 'fertig'">
+                        The database <field name="restore_db"/> was restored. It is a separate database; the
+                        running one was not touched.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="plan_id"/>
+                            <field name="repository_id"/>
+                            <field name="kind"/>
+                            <field name="snapshot_id" invisible="not snapshot_id"/>
+                            <field name="destination_name"/>
+                            <field name="restore_db" invisible="kind != 'restore'"/>
+                            <field name="phase"/>
+                            <field name="progress" widget="progressbar"/>
+                        </group>
+                        <group>
+                            <field name="started"/>
+                            <field name="finished"/>
+                            <field name="duration_min"/>
+                            <field name="heartbeat" invisible="state != 'laeuft'"/>
+                            <field name="size_display"/>
+                            <field name="new_display"/>
+                            <field name="dedup_percent"/>
+                            <field name="chunks_new"/>
+                            <field name="chunks_total"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Result">
+                            <field name="verify_result"/>
+                            <field name="warnings"/>
+                            <field name="report_state"/>
+                            <field name="server_rating"/>
+                        </group>
+                        <group string="Resources">
+                            <field name="variant"/>
+                            <field name="pid"/>
+                            <field name="rss_max_mb"/>
+                            <field name="pause_s"/>
+                            <field name="lauf_uid"/>
+                        </group>
+                    </group>
+                    <group string="Log">
+                        <field name="log" nolabel="1" colspan="2" widget="text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="run_view_search" model="ir.ui.view">
+        <field name="name">biricon.backup.run.search</field>
+        <field name="model">biricon.backup.run</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="plan_id"/>
+                <field name="error_code"/>
+                <filter name="problem" string="Problems" domain="[('state', 'in', ('fehler', 'abgebrochen', 'warnung'))]"/>
+                <filter name="laeuft" string="Running" domain="[('state', 'in', ('wartend', 'laeuft'))]"/>
+                <filter name="sicherung" string="Backups" domain="[('kind', 'in', ('voll', 'differenz'))]"/>
+                <filter name="group_plan" string="Plan" context="{'group_by': 'plan_id'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                <filter name="group_tag" string="Day" context="{'group_by': 'started:day'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="run_view_graph" model="ir.ui.view">
+        <field name="name">biricon.backup.run.graph</field>
+        <field name="model">biricon.backup.run</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="1">
+                <field name="started" interval="day"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_run" model="ir.actions.act_window">
+        <field name="name">Runs</field>
+        <field name="res_model">biricon.backup.run</field>
+        <field name="view_mode">list,form,graph</field>
+    </record>
+</odoo>

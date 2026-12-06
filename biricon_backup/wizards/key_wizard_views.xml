@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="key_wizard_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.key.wizard.form</field>
+        <field name="model">biricon.backup.key.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-success" role="alert" invisible="not result">
+                    <field name="result"/>
+                </div>
+                <group>
+                    <field name="repository_id" readonly="1"/>
+                    <field name="mode" widget="radio"/>
+                    <field name="key_input" password="True" invisible="mode != 'pruefen'"/>
+                    <field name="passphrase" password="True" invisible="mode != 'passphrase'"/>
+                    <field name="passphrase2" password="True" invisible="mode != 'passphrase'"/>
+                </group>
+                <div class="text-muted">
+                    Check once a year that your recovery key still opens the repository. The key itself is never
+                    stored by this module.
+                </div>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

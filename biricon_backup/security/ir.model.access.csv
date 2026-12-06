@@ -1,0 +1,24 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_destination_user,destination user,model_biricon_backup_destination,group_backup_user,1,0,0,0
+access_destination_manager,destination manager,model_biricon_backup_destination,group_backup_manager,1,1,1,1
+access_repository_user,repository user,model_biricon_backup_repository,group_backup_user,1,0,0,0
+access_repository_manager,repository manager,model_biricon_backup_repository,group_backup_manager,1,1,0,0
+access_repository_system,repository system,model_biricon_backup_repository,base.group_system,1,1,1,1
+access_plan_user,plan user,model_biricon_backup_plan,group_backup_user,1,0,0,0
+access_plan_manager,plan manager,model_biricon_backup_plan,group_backup_manager,1,1,1,1
+access_run_user,run user,model_biricon_backup_run,group_backup_user,1,0,0,0
+access_run_manager,run manager,model_biricon_backup_run,group_backup_manager,1,1,1,0
+access_run_system,run system,model_biricon_backup_run,base.group_system,1,1,1,1
+access_snapshot_user,snapshot user,model_biricon_backup_snapshot,group_backup_user,1,0,0,0
+access_snapshot_manager,snapshot manager,model_biricon_backup_snapshot,group_backup_manager,1,1,1,1
+access_cloud_account_user,cloud account user,model_biricon_backup_cloud_account,group_backup_user,1,0,0,0
+access_cloud_account_system,cloud account system,model_biricon_backup_cloud_account,base.group_system,1,1,1,1
+access_setup_wizard,setup wizard,model_biricon_backup_setup_wizard,base.group_system,1,1,1,1
+access_restore_wizard,restore wizard,model_biricon_backup_restore_wizard,base.group_system,1,1,1,1
+access_key_wizard,key wizard,model_biricon_backup_key_wizard,base.group_system,1,1,1,1
+access_command_wizard,command wizard,model_biricon_backup_command_wizard,base.group_system,1,1,1,1
+access_cloud_wizard,cloud wizard,model_biricon_backup_cloud_wizard,base.group_system,1,1,1,1
+access_cloud_wizard_package,cloud wizard package,model_biricon_backup_cloud_wizard_package,base.group_system,1,1,1,1
+access_cloud_test_user,cloud test user,model_biricon_backup_cloud_test,group_backup_user,1,0,0,0
+access_cloud_test_system,cloud test system,model_biricon_backup_cloud_test,base.group_system,1,1,1,1
+access_cloud_test_key_wizard,cloud test key wizard,model_biricon_backup_cloud_test_key_wizard,base.group_system,1,1,1,1

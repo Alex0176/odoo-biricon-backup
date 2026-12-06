@@ -1,0 +1,4794 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* biricon_backup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 00:00+0000\n"
+"PO-Revision-Date: 2026-12-05 00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/destination.py:0
+msgid ""
+"%(art)s %(fp)s - compare it with the fingerprint your provider publishes."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid ""
+"%(copies)s copies (with the original), %(media)s storage media, off-site "
+"copy: %(off)s"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/restore_command.py:0
+msgid ""
+"%(p)s: a file with the private key of the SFTP login. It is not shown here."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/restore_command.py:0
+msgid ""
+"%(p)s: a restore code of the Biricon Cloud. It is issued in the customer "
+"portal when it is needed and is valid for a limited time only - it cannot be"
+" kept in stock."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/restore_command.py:0
+msgid ""
+"%(p)s: the name the restored database gets (only for the commands that "
+"restore the data alone; they need the PostgreSQL client programs and access "
+"to a database server)."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/restore_command.py:0
+msgid ""
+"%(p)s: the password of the target. It is not shown here; take it from your "
+"password manager."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "%(used)s of %(quota)s"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_form
+msgid ""
+"&lt;SCHLUESSEL&gt; stands for the key of the repository. Administrators get the\n"
+"                            command with the key, the variants for the emergency kit and for Windows and a\n"
+"                            printable emergency sheet through \"Show Restore Command\"."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "(state of"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "), key fingerprint"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "- database"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__bandwidth_kib_s
+msgid "0 = unlimited"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__pause_load
+msgid ""
+"1-minute load average above which the backup pauses. 0 = 0.8 x number of CPU"
+" cores."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "1. Connection"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid ""
+"1. Whole server onto an empty Linux machine (Debian 12/13, Ubuntu "
+"22.04/24.04), as root"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "2. Link to your customer account"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid ""
+"2. The same with the emergency kit (no download needed), as root in its "
+"folder"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__rule_text
+msgid "3-2-1 Details"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__rule_state
+msgid "3-2-1 Rule"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__rule_state__erfuellt
+msgid "3-2-1 fulfilled"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__rule_state__nicht
+msgid "3-2-1 not fulfilled"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__rule_state__teilweise
+msgid "3-2-1 partly"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "3. Only the data, with the emergency kit"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "3. Packages"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "4. Only the data, on Windows (PowerShell)"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "4. Order and payment"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid "<span class=\"o_bb_drei fw-bold\">Backup is current</span>"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid "<span class=\"o_bb_drei fw-bold\">Backup was tested</span>"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid "<span class=\"o_bb_drei fw-bold\">Backup worked</span>"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "<span class=\"o_bb_drei\">Backup is current</span>"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "<span class=\"o_bb_drei\">Backup was tested</span>"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "<span class=\"o_bb_drei\">Backup worked</span>"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "<span>Backup is current</span>"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "<span>Backup was tested</span>"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "<span>Backup worked</span>"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid ""
+"<strong>These commands contain the key of the repository.</strong>\n"
+"                    Whoever has them can read every backup of this repository. Keep them in a safe place\n"
+"                    (password manager, safe) and never send them by e-mail or chat. Showing the key was\n"
+"                    recorded at the repository."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_destination__allow_same_disk
+msgid ""
+"A backup on the disk of the instance is no backup and eats its space. Tick "
+"only if you know why."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/restore_wizard.py:0
+msgid "A database with this name exists already. A restore never overwrites."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/restore_wizard.py:0
+msgid "A filestore folder for this database name exists already."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/destination.py:0
+msgid "A local target needs an absolute path."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "A module update is in progress; the backup was not started."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "A point-in-time plan writes to exactly one repository."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.restore_wizard_view_form
+msgid ""
+"A restore always creates a NEW database and a new filestore folder. The running database is\n"
+"                    never overwritten. Replacing a live database is only possible with the command line tool\n"
+"                    while Odoo is stopped (see the manual)."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/restore_wizard.py:0
+msgid "A restore from this repository is still running."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/restore_wizard.py:0
+msgid "A restore never overwrites the running database. Choose a new name."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__pitr_base_days
+msgid ""
+"A restore replays the WAL since the last base backup; a fresh base backup "
+"keeps that short."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "A run is active"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid ""
+"A run of this plan is active. It is its own process; you can keep working."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "A run of this plan is still active."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_restore_wizard__select_by__snapshot
+msgid "A specific snapshot"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "A structure change was waiting for the backup; the backup gave way."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__state__abgebrochen
+msgid "Aborted"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_destination__path
+msgid "Absolute path. For a mounted share: the folder inside the mount point."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__account_id
+msgid "Account"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__message_needaction
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__active
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_account__state__aktiv
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_account__subscription_state__aktiv
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_snapshot__state__aktiv
+#: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_search
+msgid "Active"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_key_wizard__mode__passphrase
+msgid "Add a passphrase"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__extra_repository_ids
+msgid "Additional Targets"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__with_addons
+msgid "Addons"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__addons_paths
+msgid "Addons Paths"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__with_addons
+msgid "Addons and Configuration (into a separate folder)"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid ""
+"After a backup the provider restores it completely in a sealed-off test environment,\n"
+"                        starts Odoo neutralised, checks it and sends back a report. This runs only at the\n"
+"                        provider. Without this option the provider cannot read your data."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_wizard_package__test_rhythm__jedes_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__test_rhythm__jedes_backup
+msgid "After every backup"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__extra_repository_ids
+msgid ""
+"After the run to the main target the same backup is written to these "
+"repositories, one after the other (e.g. local disk first, then the cloud). "
+"Every target has its own repository and key."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__addons_auto
+msgid "All Addons Paths of the Configuration"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__verify_policy__vorhanden
+msgid "All chunks present"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__allow_same_disk
+msgid "Allow Same Disk"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__allowed_repository_ids
+msgid "Allowed Repository"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__notify_success
+msgid ""
+"Also tell the users above when a backup finished successfully. Failures are "
+"always reported. Nothing is sent to anybody else."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__core_files__immer
+msgid "Always back up the core as files"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/destination.py:0
+msgid "An SMB target needs the name of the share."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_run__chain_failed
+msgid "An earlier target of the same backup round failed."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_cloud_wizard__test_wanted
+msgid ""
+"An extra of the Biricon Cloud: after a backup the provider restores it "
+"completely in a sealed-off test environment, starts Odoo neutralised, checks"
+" it and sends a report. Without this option the provider cannot read your "
+"data."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__append_only
+msgid "Append Only"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.key_wizard_view_form
+msgid "Apply"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__retention
+msgid "Apply Retention"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "Archive the plan first. An active plan would create the slot again."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid ""
+"As root on a new Debian 12/13 or Ubuntu 22.04/24.04 machine. The first line fetches the\n"
+"                    program (no Python needed), the second restores the server. Add <code>--dry-run</code> to\n"
+"                    see the plan first. Without <code>--produktiv</code> the copy is neutralised: no mail,\n"
+"                    scheduled actions off, payment providers off."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__message_attachment_count
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__core_files__auto
+msgid "Automatic"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid ""
+"Automatic restore test with a report: a service of the Biricon Cloud\n"
+"                                        (Backup - Biricon Cloud)."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__core_files
+msgid ""
+"Automatic: the Odoo core is backed up as files whenever a restore could not "
+"fetch it again from the public repository - with Odoo Enterprise (the "
+"licensed code), without a Git checkout, with a package installation, with "
+"another Git remote or a commit that is not public, or with local changes "
+"that do not fit into a patch. Only a Community core at a public commit is "
+"noted by its commit (plus a patch of local changes). 'Always' backs the core"
+" up as files in every case."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__mem_available_mb
+msgid "Available Memory Now (MiB)"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "Back Up Now"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Back up now"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.module.category,name:biricon_backup.module_category_biricon_backup
+#: model:ir.ui.menu,name:biricon_backup.menu_root
+#: model:res.groups.privilege,name:biricon_backup.privilege_biricon_backup
+msgid "Backup"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "Backup > Biricon Cloud"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__current_state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_current_state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_current_state
+msgid "Backup Is Current"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__current_text
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_current_text
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_current_text
+msgid "Backup Is Current: Evidence"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.actions.act_window,name:biricon_backup.action_plan
+msgid "Backup Overview"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_plan
+msgid "Backup Plan"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_repository
+msgid "Backup Repository"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_run
+msgid "Backup Run"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_snapshot
+msgid "Backup Snapshot"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_destination
+msgid "Backup Target"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__tested_state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_tested_state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_tested_state
+msgid "Backup Was Tested"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__tested_text
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_tested_text
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_tested_text
+msgid "Backup Was Tested: Evidence"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__works_state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_works_state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_works_state
+msgid "Backup Worked"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__works_text
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_works_text
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_works_text
+msgid "Backup Worked: Evidence"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "Backup failed"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid ""
+"Backup of plan '%(plan)s' finished: %(size)s, %(new)s newly stored, "
+"target(s): %(targets)s."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "Backup overdue"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "Backup successful"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "Backup verification failed"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_search
+msgid "Backups"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__bandwidth_profile
+msgid "Bandwidth Profile"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid ""
+"Bandwidth profile, line %(line)s: expected 'HH:MM-HH:MM <KiB/s> [week "
+"days]', e.g. '07:00-19:00 512 1-5'."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__second_site_state__rueckstand
+msgid "Behind"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid ""
+"Below the memory threshold the backup pauses instead of pushing the\n"
+"                                        server into swapping. The time zone of the profile is set under \"When\"."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "Billing address"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.actions.server,name:biricon_backup.cron_cleanup_ir_actions_server
+msgid "Biricon Backup: clean up runs and job files, retention"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.actions.server,name:biricon_backup.cron_cloud_sync_ir_actions_server
+msgid "Biricon Backup: cloud status"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.actions.server,name:biricon_backup.cron_overdue_ir_actions_server
+msgid "Biricon Backup: overdue check"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.actions.server,name:biricon_backup.cron_report_ir_actions_server
+msgid "Biricon Backup: send pending run reports"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.actions.server,name:biricon_backup.cron_tick_ir_actions_server
+msgid "Biricon Backup: start due plans, read run status"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.actions.server,name:biricon_backup.cron_verify_ir_actions_server
+msgid "Biricon Backup: weekly verification"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+#: code:addons/biricon_backup/wizards/cloud_wizard.py:0
+#: model:ir.actions.server,name:biricon_backup.action_cloud_account
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_destination__type__cloud
+#: model:ir.ui.menu,name:biricon_backup.menu_cloud
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid "Biricon Cloud"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_cloud_account
+msgid "Biricon Cloud Connection"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_cloud_wizard
+msgid "Biricon Cloud: Register, Link, Order"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__notify_allowed
+msgid "Biricon may send monitoring mails to this address"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_account__state__gesperrt
+msgid "Blocked"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_snapshot__restore_command
+msgid ""
+"Brings this snapshot back onto an empty Linux machine. <SCHLUESSEL> stands "
+"for the key of the repository: administrators get the command with the key "
+"through 'Show Restore Command'."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__config_plain
+msgid ""
+"By default passwords of odoo.conf are blanked in the backup. The backup is "
+"encrypted; tick this only if you want them back on restore."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_command_wizard__productive
+msgid ""
+"By default the restored copy is neutralised: no mail, scheduled actions off,"
+" payment providers off. Tick this only for the command of the real "
+"emergency, when the restored server shall take over the work of the lost "
+"one."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__bytes_done
+msgid "Bytes Done"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__bytes_total
+msgid "Bytes Total"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_key_wizard_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.restore_wizard_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__catalogue_loaded
+msgid "Catalogue Loaded"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__chain_failed
+msgid "Chain Failed"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_key_wizard
+msgid "Check Keys of a Backup Repository"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "Check Prerequisites"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.destination_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.setup_wizard_view_form
+msgid "Check Target"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.key_wizard_view_form
+msgid ""
+"Check once a year that your recovery key still opens the repository. The key itself is never\n"
+"                    stored by this module."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_key_wizard__mode__pruefen
+msgid "Check the recovery key or passphrase"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__checks
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_form
+msgid "Checks"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/cloud_wizard.py:0
+msgid "Choose a package first."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/cloud_wizard.py:0
+msgid "Choose a restore test option, or a package that includes the test."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__package_id
+msgid "Chosen Package"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__chunk_count
+msgid "Chunk Count"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__chunks_new
+msgid "Chunks New"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__chunks_total
+msgid "Chunks Total"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__b_city
+msgid "City"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.key_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.setup_wizard_view_form
+msgid "Close"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__receipt
+#: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_form
+msgid "Cloud Receipt"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__code
+msgid "Code"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__exclude_table_data
+msgid ""
+"Comma separated table name patterns whose rows are not dumped (structure is "
+"kept)."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__edition__community
+msgid "Community"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__b_company
+msgid "Company"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__compression
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__compression
+msgid "Compression"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__with_config
+#: model:ir.ui.menu,name:biricon_backup.menu_config
+msgid "Configuration"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid ""
+"Confirm the recovery key of the repository first. Without it a lost key file"
+" means lost backups."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_account_view_form
+msgid "Connection"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__test_consent_text
+msgid "Consent"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__b_name
+msgid "Contact"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/cloud_wizard.py:0
+msgid ""
+"Contact, street, ZIP, city, country code and invoice email are required."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_snapshot__verify_level__inhalt
+msgid "Content"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__verify_policy__inhalt
+msgid "Content sample"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__rule_copies
+msgid "Copies"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid "Copy"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__b_country
+msgid "Country Code"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.destination_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.setup_wizard_view_form
+msgid "Create Repository"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__create_plan
+msgid "Create a Daily Plan"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.actions.act_window,help:biricon_backup.action_plan
+msgid ""
+"Create a target, set up a repository (Configuration / Set Up Repository) and"
+" confirm the recovery key. A daily plan is created for you."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test_key_wizard__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test_key_wizard__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__customer_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__customer_name
+msgid "Customer"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_wizard_package__test_rhythm__taeglich
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__test_rhythm__taeglich
+msgid "Daily"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/setup_wizard.py:0
+msgid "Daily backup to %s"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__dpa_url
+msgid "Data Processing Agreement"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__with_db
+msgid "Database"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid ""
+"Database and files onto a machine you prepared yourself - with the emergency kit (Python\n"
+"                    3.10 or newer with the package \"cryptography\"), or on Windows with the program."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__date
+msgid "Date"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_search
+#: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_search
+msgid "Day"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__interval_type__days
+msgid "Days"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__last_dedup_percent
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__dedup_percent
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Deduplicated (%)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__bytes_dedup
+msgid "Deduplicated (bytes)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_snapshot__state__geloescht
+msgid "Deleted"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_test.py:0
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid "Deposit Key for the Restore Test"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_cloud_test_key_wizard
+msgid "Deposit the Recovery Key for the Restore Test of the Biricon Cloud"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__test_key_state__gueltig
+msgid "Deposited"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__description
+msgid "Description"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__state__ausgefallen
+msgid "Did not take place"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__kind__differenz
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_snapshot__kind__differenz
+msgid "Difference"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.destination_view_form
+msgid ""
+"Direct SMB is not available on this server: the Python package \"smbprotocol\" is not\n"
+"                        installed. Install it, or mount the share and use a local path (recommended)."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test_key_wizard__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__state__fertig
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_setup_wizard__step__fertig
+msgid "Done"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__state__warnung
+msgid "Done with Warnings"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__last_duration
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__duration_min
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Duration (min)"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid "Emergency Kit"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "Emergency Sheet: restoring the backup"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_command_wizard__snapshot_id
+msgid ""
+"Empty: the command restores the latest snapshot there is at the time it is "
+"run."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__tls
+msgid "Encrypted Connection (FTPS)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__edition__enterprise
+msgid "Enterprise"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_destination__state__fehler
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__second_site_state__fehler
+msgid "Error"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__error_code
+msgid "Error Code"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__error_text
+msgid "Error Text"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__interval_number
+msgid "Every"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__addons_auto
+msgid ""
+"Every addons path of the running configuration outside the Odoo core is "
+"backed up as files, in addition to the paths listed here - also modules that"
+" were bought or are linked in, with all local changes. A path added to "
+"odoo.conf later is included by itself."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__full_every
+msgid ""
+"Every n-th run reads everything again and checks every chunk on the target "
+"(self-healing). The runs in between only read what changed. Every snapshot "
+"is complete by itself either way."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_account__subscription_state__abgelaufen
+msgid "Expired"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_destination__tls
+msgid ""
+"Explicit TLS with a verified certificate. Without it the login travels in "
+"clear text; the backup data itself is encrypted either way."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_cloud_wizard__notify_allowed
+msgid ""
+"Explicit consent. Without it Biricon sends no mails about your backups."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "Extra: restore test after the backup"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_destination__type__ftp
+msgid "FTP / FTPS"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__state__fehlgeschlagen
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__health__fehler
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__state__fehler
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_snapshot__verify_result__fehler
+msgid "Failed"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.destination_view_form
+msgid "Fetch Host Key"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_restore_wizard__from_second_site
+msgid ""
+"Fetch the data from the second storage site of the Biricon Cloud instead of "
+"the main one, e.g. when the main site is not available. Only snapshots that "
+"are complete there can be restored."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__with_filestore
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__with_filestore
+msgid "Filestore"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__server_findings
+msgid "Findings by Biricon"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_destination__host_key
+msgid ""
+"Fingerprint of the SFTP server (SHA256:...). It is fixed at setup; a changed"
+" key is never accepted automatically."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__finished
+msgid "Finished"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid ""
+"First line: fetch the program. Second line: restore. Add --dry-run to see "
+"the plan first."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__message_follower_ids
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__message_partner_ids
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.destination_view_form
+msgid ""
+"For NFS or SMB mount the share (NFS: with the option \"hard\") and enter the folder\n"
+"                                here. The repository contains a marker file; if the share is not mounted, the\n"
+"                                backup refuses to write into the empty mount point."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__read_mib_s
+msgid "For local targets. 0 = unlimited"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__retention
+msgid ""
+"For self-managed targets. In the Biricon Cloud the server applies the "
+"retention of the package."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_repository__immutable_days
+msgid ""
+"For this long after it was received nobody can delete a snapshot on the "
+"server - not the retention, not a deletion request, not an administrator."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__free_display
+msgid "Free Space"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__free_bytes
+msgid "Free Space (bytes)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_cloud_test__restore_display
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__test_restore_display
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_repository__test_restore_display
+msgid ""
+"From the start of downloading and restoring until Odoo answered on the login"
+" page - the time after which work could go on in an emergency. Measured in "
+"the test environment of the provider; other hardware differs."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__kind__voll
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_snapshot__kind__voll
+msgid "Full"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__full_every
+msgid "Full Run Every"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "Full Run Now"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__grace_until
+msgid "Grace Until"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_account__subscription_state__karenz
+msgid "Grace period (read only)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__has_message
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__health
+msgid "Health"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__heartbeat
+msgid "Heartbeat"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__hints
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__hints
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__hints
+msgid "Hints"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__host
+msgid "Host"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__host_key
+msgid "Host Key Fingerprint"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/destination.py:0
+msgid "Host key stored"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__interval_type__hours
+msgid "Hours"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.setup_wizard_view_form
+msgid "I Have Stored the Key"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__accept_terms
+msgid "I accept the terms and conditions and the data processing agreement"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test_key_wizard__consent
+msgid ""
+"I allow Biricon to keep this recovery key, sealed for its test environment, "
+"and to restore backups of this repository there for testing. I can revoke "
+"this at any time."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__test_consent
+msgid ""
+"I have read the consent above and agree: my backups may be restored in the "
+"test environment of the provider for testing. I can revoke this at any time."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test_key_wizard__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__id
+msgid "ID"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__idempotency
+msgid "Idempotency"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__message_needaction
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_repository__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__message_has_error
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_repository__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.setup_wizard_view_form
+msgid ""
+"If key file, recovery key and passphrase are all lost, the backups are lost. Nobody -\n"
+"                       not Biricon either - can read them."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__immutable_until
+msgid "Immutable Until"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__immutable_days
+msgid "Immutable for (days)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__test_included
+msgid "Included in the Package"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "Instance"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__instance_uid
+msgid "Instance ID"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_command_wizard__stand
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_restore_wizard__chosen_stand
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_snapshot__stand
+msgid "Instant of the database snapshot (UTC in the repository)."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_snapshot__verify_level__unversehrt
+msgid "Intact"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "Internal error."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__interval_type
+msgid "Interval Type"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "Interval and full-run rhythm must be at least 1."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__test_key_state__ungueltig
+msgid "Invalid - deposit again"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__b_email
+msgid "Invoice Email"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__message_is_follower
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__is_offsite
+msgid "Is Offsite"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__is_test_option
+msgid "Is Test Option"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__job_file
+msgid "Job File"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__keep_daily
+msgid "Keep Daily"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__keep_last
+msgid "Keep Last"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__keep_monthly
+msgid "Keep Monthly"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__config_plain
+msgid "Keep Passwords of the Configuration"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__keep_weekly
+msgid "Keep Weekly"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__keep_yearly
+msgid "Keep Yearly"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_key_on
+msgid "Key Deposited On"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__key_fingerprint
+msgid "Key Fingerprint"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__key_id
+msgid "Key ID"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__revealed
+msgid "Key Shown"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_key_state
+msgid "Key for the Test Environment"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__test_runner_key_id
+msgid "Key of the Test Environment"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/repository.py:0
+#: code:addons/biricon_backup/wizards/key_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid "Keys"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__kind
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__kind
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__kind
+msgid "Kind"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__mode
+msgid "Kind of Plan"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__pitr_base_on
+msgid "Last Base Backup"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__last_check
+msgid "Last Check"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__last_error
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__last_error
+msgid "Last Error"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__last_run_id
+msgid "Last Run"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__last_finished
+msgid "Last Run Finished"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__last_state
+msgid "Last Run Status"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__last_snapshot_id
+msgid "Last Snapshot"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__last_ok
+msgid "Last Successful Run"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__last_sync
+msgid "Last Sync"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__confirm_input
+msgid "Last Two Groups"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test_key_wizard__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test_key_wizard__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_account_view_form
+msgid "Last error:"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Last run"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_last_id
+msgid "Latest Restore Test"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_last_state
+msgid "Latest Test"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_restore_wizard__select_by__neueste
+msgid "Latest state"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "Limits"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_destination__type__lokal
+msgid "Local path (also mounted NFS / SMB share)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__location
+msgid "Location"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__state__gesperrt
+msgid "Locked"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__log
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_form
+msgid "Log"
+msgstr ""
+
+#. module: biricon_backup
+#: model:res.groups,name:biricon_backup.group_backup_manager
+msgid "Manager: plans, targets, start runs"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_snapshot__state__loeschung_vorgemerkt
+msgid "Marked for Deletion"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__max_hours
+msgid "Maximum Duration (h)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__createdb_ok
+msgid "May Create Databases"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__medium_key
+msgid "Medium Key"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__message_has_error
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__message_ids
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__interval_type__minutes
+msgid "Minutes"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "Missing permissions."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__mode
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__mode
+msgid "Mode"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__monitoring
+msgid "Monitoring"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__notify_email
+msgid "Monitoring Email"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__monitoring
+msgid "Monitoring Included"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_wizard_package__kind__ueberwachung
+msgid "Monitoring only"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_wizard_package__kind__quota_plus
+msgid "More storage"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__name
+msgid "Name"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__new_db
+msgid "Name of the New Database"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_destination__share
+msgid "Name of the SMB share, without server and slashes."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/restore_wizard.py:0
+msgid ""
+"Needs about %(need)s of free space; %(free)s are free in the data directory."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_wizard_package__kind__neu
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_destination__state__neu
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__state__neu
+msgid "New"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__pitr_base_days
+msgid "New Base Backup Every (days)"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "New Pairing Code"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__passphrase
+msgid "New Passphrase"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_restore_wizard__mode__umzug
+msgid "New database WITHOUT neutralisation (move)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_restore_wizard__mode__test
+msgid "New database as neutralised test copy"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__immutable_until
+msgid "Newest Snapshot Immutable Until"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__new_display
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__new_display
+msgid "Newly Stored"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__bytes_new
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__bytes_new
+msgid "Newly Stored (bytes)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__next_run
+msgid "Next Run"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__force_full
+msgid "Next Run Full"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Next run"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__current_state__rot
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__tested_state__rot
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__works_state__rot
+msgid "No"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.actions.act_window,help:biricon_backup.action_plan
+msgid "No backup plan yet"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__proof_state__keiner
+msgid "No proof"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__suspended_until
+msgid "No run starts before this time (e.g. before a planned module update)."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__health__unbekannt
+msgid "No run yet"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "No successful backup of plan '%(plan)s' for more than %(h)s hours."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_account__subscription_state__keins
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__verify_policy__keine
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__compression__keine
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__second_site_state__keiner
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_setup_wizard__compression__keine
+msgid "None"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__test_key_state__fehlt
+msgid "Not deposited"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "Not enough free space on the target."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "Not enough free working space."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_wizard_package__test_rhythm__aus
+msgid "Not included"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_account__state__neu
+msgid "Not registered"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__report_state__nicht_noetig
+msgid "Not required"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__notify_user_ids
+msgid "Notify"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__notify_success
+msgid "Notify on Success"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__message_needaction_counter
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__message_has_error_counter
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__message_needaction_counter
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_repository__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__message_has_error_counter
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_repository__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__health__ok
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_snapshot__verify_result__ok
+msgid "OK"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__core_files
+msgid "Odoo Core"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__edition
+msgid "Odoo Edition"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__mode__odoo
+msgid "Odoo backup (database, filestore, addons, configuration)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__odoo_sh
+msgid "Odoo.sh Mode"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid ""
+"Odoo.sh mode: only the Biricon Cloud can be a target, and a run works in short time\n"
+"                        slices. A run that is cut off continues with the next slice; nothing is uploaded twice."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_destination__location__ausser_haus
+msgid "Off-site"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__rule_offsite
+msgid "Off-site Copy"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid ""
+"On Odoo.sh only the Biricon Cloud can be used as a target: there is no file "
+"system outside the container and no other host to reach."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__command_windows
+msgid "On Windows: data only"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_wizard__payment_method__rechnung
+msgid "On invoice (bank transfer)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_destination__location__vor_ort
+msgid "On site (same building as the server)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__addons_paths
+msgid ""
+"One path per line. The Odoo core is not backed up by default, only its "
+"version."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__bandwidth_profile
+msgid ""
+"One window per line: HH:MM-HH:MM <KiB/s> [week days]. Example:\n"
+"07:00-19:00 512 1-5\n"
+"19:00-07:00 0\n"
+"Inside a window its limit replaces the upload limit above (0 = unlimited); outside of all windows the upload limit above applies. Week days: 1 = Monday ... 7 = Sunday. Times are in the time zone of the plan. The Biricon Cloud may set a lower limit."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/setup_wizard.py:0
+msgid "Only administrators may create a repository."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/controllers/main.py:0
+msgid "Only administrators may download the emergency kit."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/key_wizard.py:0
+msgid "Only administrators may handle keys."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/cloud_wizard.py:0
+msgid "Only administrators may manage the cloud connection."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_test.py:0
+#: code:addons/biricon_backup/wizards/cloud_test_wizard.py:0
+msgid "Only administrators may manage the key for the restore test."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "Only administrators may remove the replication slot."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/restore_wizard.py:0
+msgid "Only administrators may restore."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/controllers/main.py:0
+#: code:addons/biricon_backup/wizards/command_wizard.py:0
+msgid "Only administrators may see the restore command with the key."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid "Only the data"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__current_state__gelb
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__tested_state__gelb
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__works_state__gelb
+msgid "Open / deviation"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__order_ref
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_account_view_form
+msgid "Open Order"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "Open Pairing Link"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_account_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "Open Payment Link"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid ""
+"Open the link, log in to the Biricon portal and confirm with one click - or simply order\n"
+"                        a package below; the order creates the customer account."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_setup_wizard__passphrase
+msgid "Optional second way to open the repository without the key file."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__order_number
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__order_number
+msgid "Order Number"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__order_state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__order_state
+msgid "Order State"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "Order with Obligation to Pay"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__overdue
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__health__ueberfaellig
+msgid "Overdue"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__overdue_hours
+msgid "Overdue Hours"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "Overdue: no successful backup within the expected time."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.ui.menu,name:biricon_backup.menu_overview
+msgid "Overview"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__kind__pitr_basis
+msgid "PITR Base Backup"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__kind__pitr_wal
+msgid "PITR WAL Backup"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid ""
+"PRODUCTIVE restore: mail, scheduled actions and payment providers stay "
+"active"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__package_code
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__package_code
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_account_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "Package"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_cloud_wizard_package
+msgid "Package Offered by the Biricon Cloud"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__package_ids
+msgid "Packages"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__pairing_code
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__pairing_code
+msgid "Pairing Code"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__pairing_url
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__pairing_url
+msgid "Pairing Url"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__pairing_valid_until
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__pairing_valid_until
+msgid "Pairing Valid Until"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__state__bestanden
+msgid "Passed"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__passphrase
+msgid "Passphrase"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__passphrase_slot
+msgid "Passphrase Set"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__secret
+msgid "Password / Private Key"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__path
+msgid "Path"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__pause_load
+msgid "Pause above Load"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__pause_mem_mb
+msgid "Pause below Free Memory (MiB)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__pause_s
+msgid "Paused (s)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_wizard__payment_method__online
+msgid "Pay online"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__payment_url
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__payment_url
+msgid "Payment Link"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__payment_method
+msgid "Payment Method"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__pdf_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_pdf_name
+msgid "Pdf Name"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__pdf_sha256
+msgid "Pdf Sha256"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__rss_max_mb
+msgid "Peak Memory (MiB)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__report_state__offen
+msgid "Pending"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__phase
+msgid "Phase"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__b_phone
+msgid "Phone"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__plan_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__plan_ids
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__plan_id
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_search
+msgid "Plan"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__plan_uid
+msgid "Plan ID"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+#: code:addons/biricon_backup/wizards/cloud_wizard.py:0
+msgid "Please accept the terms and conditions."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_search
+msgid "Point-in-Time"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "Point-in-time recovery"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__mode__pitr
+msgid "Point-in-time recovery (whole PostgreSQL cluster, WAL)"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid ""
+"Point-in-time recovery is not possible on Odoo.sh (no replication access to "
+"the database server)."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "Point-in-time recovery needs a repository of its own."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid ""
+"Point-in-time recovery saves the whole PostgreSQL cluster (all databases): a base\n"
+"                        backup, then the write-ahead log at every run. It needs the REPLICATION privilege\n"
+"                        for the database user, a free WAL sender and its own repository. The restore is done\n"
+"                        with the command line tool (\"bbackup pitr restore\") into a new folder; see the manual.\n"
+"                        Prerequisites:"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__mode
+msgid ""
+"Point-in-time recovery stores a base backup and then the write-ahead log "
+"continuously, so that the cluster can be restored to any second. It needs "
+"the REPLICATION privilege and its own repository."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__port
+msgid "Port"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__pitr_check
+msgid "Prerequisites"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_snapshot__verify_level__vorhanden
+msgid "Present"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__price
+msgid "Price (net)"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid "Print Emergency Sheet"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.setup_wizard_view_form
+msgid ""
+"Print it or write it down and keep it away from this server. With this key the backups\n"
+"                       can be read even if this server and its key file are lost."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "Print this page with your browser (Ctrl+P). It is not stored anywhere."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "Printed"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__privacy_url
+msgid "Privacy Url"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_search
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_search
+msgid "Problems"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__pid
+msgid "Process ID"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__productive
+msgid "Productive Restore (not neutralised)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__progress
+msgid "Progress"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__proof_state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_proof_state
+msgid "Proof"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_account__subscription_state__uebergang
+msgid "Provisional"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__quota_bytes
+msgid "Quota Bytes"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__server_rating
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__server_rating
+msgid "Rating by Biricon"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_destination__state__ok
+msgid "Reachable"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__read_mib_s
+msgid "Read Limit (MiB/s)"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid "Read Restore Tests"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.restore_wizard_view_form
+msgid "Read Snapshot List"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "Read Status Now"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__from_second_site
+msgid "Read from the Second Site"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid ""
+"Read with \"Read Snapshot List\". While a snapshot is immutable, nobody can delete it\n"
+"                            on the server. A restore can read from the second site (see the restore assistant)."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__state__bereit
+msgid "Ready"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__reason
+msgid "Reason"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test_key_wizard__recovery_key
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__recovery_key
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_setup_wizard__step__schluessel
+msgid "Recovery Key"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__recovery_enc
+msgid "Recovery Key (encrypted)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__recovery_confirmed
+msgid "Recovery Key Confirmed"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__recovery_checked_on
+msgid "Recovery Key Last Checked"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__key_input
+msgid "Recovery Key or Passphrase"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.setup_wizard_view_form
+msgid "Recovery key - shown only once"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Recovery key not confirmed - this plan does not run."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_form
+msgid "Refresh"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_account_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "Refresh Status"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__report_state__endgueltig
+msgid "Refused"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_account_view_form
+msgid "Register / Order"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "Register this Instance"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_account__state__unbestaetigt
+msgid "Registered, not linked"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid ""
+"Registering sends the public key of this instance, the company name, the Odoo version and\n"
+"                    your email address to the server. No data of your database is sent."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_cloud_account__server_id
+msgid ""
+"Remembered at registration. If the server answers with another identity "
+"later, the module stops and warns."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "Remove Replication Slot"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_wizard_package__kind__verlaengerung
+msgid "Renewal"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__passphrase2
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__passphrase2
+msgid "Repeat Passphrase"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_account__state__ersetzt
+msgid "Replaced"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__pitr_slot
+msgid "Replication Slot"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "Replication slot %(slot)s removed: %(ok)s"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__pdf
+msgid "Report (PDF)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__report_deleted
+msgid "Report Deleted by the Provider"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__report_next
+msgid "Report Next"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__report_state
+msgid "Report State"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__report_tries
+msgid "Report Tries"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__proof_state__pdf_abweichend
+msgid "Report differs from the signed checksum"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_pdf
+msgid "Report of the Latest Test"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__monitoring
+msgid "Report to Biricon"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid ""
+"Reports were switched off for this plan: the monitoring is not part of the "
+"booked package."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.actions.act_window,name:biricon_backup.action_repository
+#: model:ir.ui.menu,name:biricon_backup.menu_repositories
+msgid "Repositories"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__repository_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test_key_wizard__repository_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__repository_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__repository_ids
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__repository_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__repository_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__repository_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__repository_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__repository_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__repository_id
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+#: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_search
+msgid "Repository"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__repo_uid
+msgid "Repository ID"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__name
+msgid "Repository Name"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__repository_ready
+msgid "Repository Ready"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_form
+msgid "Resources"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__pitr_until
+msgid "Restorable Until"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/repository.py:0
+#: code:addons/biricon_backup/models/snapshot.py:0
+#: code:addons/biricon_backup/wizards/restore_wizard.py:0
+#: model:ir.actions.act_window,name:biricon_backup.action_restore_wizard
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__kind__restore
+#: model:ir.ui.menu,name:biricon_backup.menu_restore
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.restore_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_list
+msgid "Restore"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/command_wizard.py:0
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__restore_command
+msgid "Restore Command"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_command_wizard
+msgid "Restore Command of a Backup"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__test_rhythm
+msgid "Restore Test"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__test_wanted
+msgid "Restore Test After the Backup"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_booked
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_booked
+msgid "Restore Test Booked"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__test_available
+msgid "Restore Test Offered"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__test_option_id
+msgid "Restore Test Option"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__test_option_ids
+msgid "Restore Test Options"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_cloud_test
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid "Restore Test in the Biricon Cloud"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_ids
+msgid "Restore Tests"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__restore_display
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_restore_display
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_restore_display
+msgid "Restore Time"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__restore_s
+msgid "Restore Time (s)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_restore_wizard
+msgid "Restore a Backup"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/command_wizard.py:0
+msgid ""
+"Restore command with the repository key shown to %(user)s (%(login)s). "
+"Snapshot: %(snapshot)s. The key itself is not recorded."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_form
+msgid "Restore on Another Machine"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid ""
+"Restore on an empty Linux machine (<SCHLUESSEL> stands for the key of the "
+"repository; administrators get the complete command at the snapshot):"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Restore test in the Biricon Cloud"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_test.py:0
+msgid "Restore test in the Biricon Cloud failed"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Restore time"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__restore_db
+msgid "Restored Database"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__result
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_form
+msgid "Result"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "Resume"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__retention
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__kind__prune
+msgid "Retention"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__retry_count
+msgid "Retry Count"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid "Revoke Key for the Restore Test"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid ""
+"Right now the server has less available memory than this threshold: a\n"
+"                                        backup would not start. Lower the threshold only if the server is\n"
+"                                        always this tight; 0 switches the check off."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__run_ids
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__run_id
+msgid "Run"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__run_counter
+msgid "Run Counter"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__lauf_uid
+msgid "Run ID"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid ""
+"Run of plan '%(plan)s' to target '%(target)s' ended with '%(code)s'. "
+"%(text)s"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__running
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__state__laeuft
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__state__laeuft
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_search
+msgid "Running"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+#: model:ir.actions.act_window,name:biricon_backup.action_run
+#: model:ir.ui.menu,name:biricon_backup.menu_runs
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Runs"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__window_start
+msgid ""
+"Runs only start inside this daily window, in the time zone of the plan. 0 to"
+" 24 means no restriction."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_destination__type__sftp
+msgid "SFTP"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.destination_view_form
+msgid ""
+"SFTP is not available on this server: the Python package \"paramiko\" is not installed.\n"
+"                        Install it or mount the share and use a local path."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/destination.py:0
+msgid "SFTP is not available: the Python package 'paramiko' is not installed."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_destination__type__smb
+msgid "SMB share (direct)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__verify_percent
+msgid "Sample (%)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__created_on
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__state__geplant
+msgid "Scheduled"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__photos
+msgid "Screenshots"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_key_wizard_form
+msgid "Seal and Deposit"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__second_site_state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__second_site_state
+msgid "Second Site"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__second_site_synced
+msgid "Second Site Synchronised"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__secret_set
+msgid "Secret Set"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__key_auth
+msgid "Secret is a Private Key"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__select_by
+msgid "Select By"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__monitoring
+msgid ""
+"Send a report of every run (numbers, codes and times only - never file names"
+" or content) to the Biricon monitoring. Always on for the Biricon Cloud "
+"target; for other targets it needs a package with monitoring."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__report_state__gesendet
+msgid "Sent"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__server_url
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__server_url
+msgid "Server Address"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__server_id
+msgid "Server ID"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid "Server Restore Script"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.ui.menu,name:biricon_backup.menu_setup
+msgid "Set Up Repository"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/setup_wizard.py:0
+#: model:ir.actions.act_window,name:biricon_backup.action_setup_wizard
+#: model:ir.model,name:biricon_backup.model_biricon_backup_setup_wizard
+msgid "Set Up a Backup Repository"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__sftp_available
+msgid "Sftp Available"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__share
+msgid "Share"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_run__log
+msgid "Shortened. Never contains file content or secrets."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid "Show Packages"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_list
+msgid "Show Restore Command"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid "Show with Key"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__proof_state__ungueltig
+msgid "Signature INVALID"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__proof_state__gueltig
+msgid "Signature of the server valid"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_snapshot__receipt
+msgid ""
+"Signed confirmation of the Biricon Cloud that the snapshot is complete."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__last_size_display
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__chosen_size
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__size_display
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__size_display
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Size"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__bytes_logical
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__bytes_logical
+msgid "Size (bytes)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__smb_available
+msgid "Smb Available"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__snapshot_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__snapshot_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__snapshot_ids
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__snapshot_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__snapshot_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__snapshot_uid
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "Snapshot"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__snapshot_count
+msgid "Snapshot Count"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.constraint,message:biricon_backup.constraint_biricon_backup_snapshot_snapshot_uniq
+msgid "Snapshot exists already."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/repository.py:0
+#: model:ir.actions.act_window,name:biricon_backup.action_snapshot
+#: model:ir.ui.menu,name:biricon_backup.menu_snapshots
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_list
+msgid "Snapshots"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__second_site_lag
+msgid "Snapshots Not Yet at the Second Site"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__space_info
+msgid "Space Info"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__started
+msgid "Started"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__variant
+msgid "Started with"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "Starts are suspended until"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__state
+msgid "State"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_restore_wizard__select_by__datum
+msgid "State at a date"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__stand
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__stand
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__chosen_stand
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__stand
+#: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_search
+msgid "State of"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_search
+msgid "Status"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__status_checked
+msgid "Status Read"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__step
+msgid "Step"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_form
+msgid "Stop"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_form
+msgid "Stop this run?"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "Stopped by a user."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__quota_display
+msgid "Storage"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__rule_media
+msgid "Storage Media"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.destination_view_form
+msgid ""
+"Storage in the Biricon Cloud. The data is encrypted on this server before it is\n"
+"                                sent; Biricon cannot read it. Register and order a package under\n"
+"                                Backup / Biricon Cloud."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__stored_display
+msgid "Stored"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__stored_bytes
+msgid "Stored (bytes)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__secret_enc
+msgid "Stored Secret"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_destination__secret
+msgid ""
+"Stored encrypted with a key file outside the database. Leave empty to keep "
+"the stored value."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__b_street
+msgid "Street"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__subscription_state
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__subscription_state
+msgid "Subscription"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__success_rate
+msgid "Success Rate (%)"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Success rate (%)"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "Suspend for 2 Hours"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__suspended_until
+msgid "Suspended Until"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__exclude_table_data
+msgid "Tables without Data"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__destination_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__destination_id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__destination_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__destination_id
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_setup_wizard__step__ziel
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "Target"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__destination_error
+msgid "Target Error"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__destination_state
+msgid "Target Status"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__destination_type
+msgid "Target Type"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.actions.act_window,name:biricon_backup.action_destination
+#: model:ir.ui.menu,name:biricon_backup.menu_destinations
+msgid "Targets"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__tax_hint
+msgid "Tax"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__months
+msgid "Term (months)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__terms_url
+msgid "Terms Url"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__terms_version
+msgid "Terms Version"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__test_available
+msgid "Test Available"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__test_consent_url
+msgid "Test Consent Url"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__test_consent_version
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__test_consent_version
+msgid "Test Consent Version"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__test_end
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_end
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_end
+msgid "Test Finished"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__test_uid
+msgid "Test ID"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_rhythm
+msgid "Test Rhythm"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__test_runner_pub
+msgid "Test Runner Pub"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__test_start
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_start
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_start
+msgid "Test Started"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.restore_wizard_view_form
+msgid ""
+"Test copy: mail servers, scheduled actions, payment providers and the cloud identity of this\n"
+"                    module are switched off before any Odoo process can load the copy."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Test finished"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Test started"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_snapshot
+msgid "Tested Snapshot"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/setup_wizard.py:0
+msgid "That does not match the last two groups of the recovery key."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/cloud_test_wizard.py:0
+msgid "That is not a recovery key (11 groups of 5 characters)."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+#: code:addons/biricon_backup/models/cloud_test.py:0
+msgid "The Biricon Cloud has no test environment set up yet. Try again later."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+#: code:addons/biricon_backup/models/cloud_test.py:0
+msgid "The Biricon Cloud is not reachable right now: %s"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/destination.py:0
+msgid "The SFTP server could not be reached: %s"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "The VAT number is not valid."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid ""
+"The backup never locks tables and gives way to module updates. Do not start a module\n"
+"                                update while a backup runs; use \"Suspend for 2 Hours\" before a planned update."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "The backup process died."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__pause_mem_mb
+msgid ""
+"The backup stops reading while the server has less available memory than "
+"this (MemAvailable), and does not start at all below it. After 20 minutes of"
+" pause in total the run gives up and is repeated later. 0 switches the check"
+" off. On a server with little memory a value that is too high means the "
+"backup never runs: compare it with the free memory shown here."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid ""
+"The commands below show <code>&lt;SCHLUESSEL&gt;</code> in place of the key of the\n"
+"                    repository. \"Show with Key\" puts the real key in - whoever has the commands then can read\n"
+"                    every backup of this repository. Every time the key is shown, a note is left at the\n"
+"                    repository."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid ""
+"The complete command that brings a snapshot of this plan back onto an empty "
+"Linux machine - on request with the key of the repository."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid ""
+"The complete command that brings a snapshot of this repository back onto an "
+"empty Linux machine - on request with the key of the repository."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_form
+msgid ""
+"The complete command that brings this snapshot back onto an empty Linux "
+"machine - on request with the key of the repository."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid ""
+"The consent for the restore test is missing or out of date. Load the "
+"catalogue again and confirm it."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_form
+msgid "The database"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/restore_wizard.py:0
+msgid ""
+"The database name may only contain lower-case letters, digits, '_', '-' and "
+"'.'."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "The database structure was being changed; the backup did not wait."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.setup_wizard_view_form
+msgid ""
+"The database user may not create databases. Backups work, but a restore into a new\n"
+"                        database from this screen will not."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "The instance is linked already."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "The key file is missing."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/command_wizard.py:0
+msgid ""
+"The key file of this repository is missing or unreadable on this server. "
+"Without it this instance cannot name the key; use your recovery key or the "
+"passphrase (--schluessel) instead."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/command_wizard.py:0
+msgid "The key is shown with the button of the wizard only."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid ""
+"The key of the repository will be shown on this screen. Whoever has it can "
+"read every backup of this repository. This is recorded at the repository. "
+"Continue?"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "The key of the test environment changed. Please repeat the step."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/key_wizard.py:0
+msgid "The key opens the repository but does not match the key file."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/key_wizard.py:0
+msgid "The key opens the repository."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/command_wizard.py:0
+msgid ""
+"The key was shown for this snapshot. Close the wizard and open it again for "
+"another one."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "The main repository must not be listed again as an additional target."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "The maximum duration was exceeded."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "The memory limit of the backup process was reached."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "The package does not allow another repository."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid ""
+"The package has expired, the cloud is read only. Next step: renew the "
+"package in %(menu)s. Then create the repository."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "The package has expired."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
+msgid ""
+"The package is activated when the payment has arrived. \"Refresh Status\" "
+"asks the server."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/key_wizard.py:0
+#: code:addons/biricon_backup/wizards/setup_wizard.py:0
+msgid "The passphrase must have at least 12 characters."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/key_wizard.py:0
+msgid "The passphrase was added."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid ""
+"The recovery key of this repository was not confirmed. No plan runs until it is.\n"
+"                        If key file, recovery key and passphrase are all lost, the backups cannot be read by\n"
+"                        anybody - not by Biricon either."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_repository__recovery_confirmed
+msgid ""
+"The recovery key was shown once and confirmed by typing it. Without that no "
+"plan runs."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/destination.py:0
+msgid "The remote path must be absolute."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.constraint,message:biricon_backup.constraint_biricon_backup_repository_repo_uid_uniq
+msgid "The repository ID must be unique."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid ""
+"The repository belongs to another database or this is a neutralised copy."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/setup_wizard.py:0
+msgid "The repository could not be created: %s"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/key_wizard.py:0
+msgid "The repository could not be read: %s"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid ""
+"The repository is not ready or its recovery key is not confirmed. This plan "
+"does not run."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+#: code:addons/biricon_backup/tests/test_odoo.py:0
+msgid "The repository is not ready."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.setup_wizard_view_form
+msgid ""
+"The repository is ready and the recovery key is confirmed. Backups can run "
+"now."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.setup_wizard_view_form
+msgid ""
+"The repository key is created on this server and never leaves it unencrypted. In the next\n"
+"                        step you get a recovery key - once. Have a printer or a password safe ready."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "The restore failed."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/cloud_test_wizard.py:0
+msgid ""
+"The restore test is an extra of the Biricon Cloud and is not booked for this"
+" repository."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid ""
+"The restore test is booked, but no valid key is deposited for the test environment:\n"
+"                            no test takes place. Use \"Deposit Key for the Restore Test\"."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "The restore test is not part of the booked package."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/cloud_wizard.py:0
+msgid "The restore test needs your explicit consent."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_test.py:0
+msgid ""
+"The restore test of snapshot %(snap)s of plan '%(plan)s' in the Biricon "
+"Cloud failed (%(reason)s). Read the report at the repository."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_key_wizard_form
+msgid ""
+"The restore test of the Biricon Cloud restores your backups in a sealed-off test environment\n"
+"                    of the provider. For that the test environment needs the recovery key of this repository.\n"
+"                    The key is sealed on this server for the public key of the test environment before it is\n"
+"                    sent: the cloud server and its storage cannot read it. It is not stored in this database.\n"
+"                    You can revoke it at any time at the repository; the seal is then deleted at once."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid "The same without network access to the program: emergency kit"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid ""
+"The sealed key is deleted on the server at once. Restore tests do not take "
+"place until a key is deposited again. Continue?"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "The server address must start with https://"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "The server answered: %(status)s %(code)s"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid ""
+"The server answers with another identity than at registration. Nothing was "
+"sent. Check the server address before you continue."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "The server did not accept the signature of this instance."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "The server refused the data (field: %s)."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "The server was under load for too long."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "The shortest interval is 5 minutes."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/repository.py:0
+msgid "The snapshot list could not be read: %s"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "The state of a run is read every few minutes. This reads it now."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+#: code:addons/biricon_backup/models/run.py:0
+msgid "The storage quota is used up."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_destination__append_only
+msgid ""
+"The target does not allow deleting. Retention is then not applied by this "
+"module."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/restore_command.py:0
+msgid ""
+"The target is a local path: the disk or share must be mounted on the new "
+"machine at the same path, or put the new path after --ziel."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "The target is not reachable."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/setup_wizard.py:0
+msgid "The target is not reachable: %s"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/destination.py:0
+msgid ""
+"The target is on the same disk as the Odoo data directory. A backup on the "
+"same disk is lost together with the instance. Choose another disk or a "
+"mounted share, or tick 'Allow Same Disk' on purpose."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/destination.py:0
+msgid "The target must not be inside an addons path."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/destination.py:0
+msgid "The target must not be inside the Odoo data directory."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "The target refused the login."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.constraint,message:biricon_backup.constraint_biricon_backup_cloud_test_test_uid_uniq
+msgid "The test ID must be unique."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid ""
+"The tests run in the test environment of the provider, as a booked extra of the\n"
+"                            Biricon Cloud. The restore time was measured there; other hardware differs.\n"
+"                            The report contains screenshots with business data. Without this option and\n"
+"                            without the deposited key the provider cannot read your backups."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "The time window must be between 0 and 24 hours."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/key_wizard.py:0
+#: code:addons/biricon_backup/wizards/setup_wizard.py:0
+msgid "The two passphrases differ."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "The verification failed."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid ""
+"The verification of plan '%(plan)s' found errors. The next run is a full "
+"run, which uploads missing chunks again."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "There are already three open orders for this instance."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid ""
+"There is no active package yet. Next step: Backup > Biricon Cloud, order a "
+"package or wait until the order is activated; then repeat this."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "There is no active subscription."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "There is no pairing link."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "There is no payment link."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/restore_wizard.py:0
+msgid "There is no snapshot for this choice."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "This database is a neutralised copy and does not talk to the cloud."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid ""
+"This database is a neutralised copy. It must not write into a repository of "
+"the original."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid ""
+"This instance is blocked or was replaced. Open %(menu)s and read the status;"
+" contact Biricon if it is not expected."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "This instance is blocked. Please contact Biricon."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid ""
+"This instance is not linked to a customer account yet. Next step: Backup > "
+"Biricon Cloud, link it with the pairing code."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid ""
+"This instance is not registered with the Biricon Cloud yet. Next step: open "
+"%(menu)s, register the instance and order a package (or link the instance to"
+" your customer account). Then create the repository."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid ""
+"This instance is registered but has no package yet. Next step: open %(menu)s"
+" and order a package, or link the instance to your customer account with the"
+" pairing code shown there. Then create the repository."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/cloud_test_wizard.py:0
+msgid "This is not the recovery key of this repository. Nothing was sent."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/key_wizard.py:0
+msgid "This key or passphrase does not open the repository."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "This package is not available any more. Reload the catalogue."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "This package needs a linked customer account first."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "This repository ID cannot be used."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/cloud_wizard.py:0
+msgid "This server does not offer the restore test."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid ""
+"This sheet contains the key of the repository. Whoever has it can read every backup of this\n"
+"        repository. Keep it locked away (safe); never send it by e-mail, never store a photo or scan of\n"
+"        it unprotected."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid ""
+"This sheet shows &lt;SCHLUESSEL&gt; in place of the key of the repository. Put in the repository\n"
+"        key, or use --schluessel with your recovery key instead of --repo-schluessel."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/command_wizard.py:0
+msgid "This snapshot does not belong to the repository."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__tz
+msgid "Time Zone"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__tz
+msgid ""
+"Time zone of the time window and of the bandwidth profile of this plan."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/cloud_account.py:0
+msgid "Too many requests. Please try again in a few minutes."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__duration_display
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_duration_display
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_duration_display
+msgid "Total Duration"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__duration_s
+msgid "Total Duration (s)"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Total duration"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__trial
+msgid "Trial"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_destination__medium_key
+msgid "Two targets with the same key count as one storage medium."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__type
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__destination_type
+msgid "Type"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__confirm_db
+msgid "Type the Database Name Again"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_setup_wizard__confirm_input
+msgid "Type the last two groups of the recovery key from your printout."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__second_site_state__unbekannt
+msgid "Unknown"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid ""
+"Unpack the emergency kit of this repository (button \"Emergency Kit\") on the new machine\n"
+"                    and run this in its folder, as root."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_snapshot__immutable_until
+msgid "Until then the Biricon Cloud lets nobody delete this snapshot."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__second_site_state__ok
+msgid "Up to date"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__bandwidth_kib_s
+msgid "Upload Limit (KiB/s)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__usage_display
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__usage_display
+msgid "Usage"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__usage_percent
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__usage_percent
+msgid "Used (%)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__used_bytes
+msgid "Used Bytes"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_destination__location
+msgid ""
+"Used for the 3-2-1 overview of the plans: at least one copy should be off-"
+"site."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__user
+msgid "User Name"
+msgstr ""
+
+#. module: biricon_backup
+#: model:res.groups,name:biricon_backup.group_backup_user
+msgid "User: see backup status"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__b_vat
+msgid "VAT Number"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_account__valid_until
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__valid_until
+msgid "Valid Until"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__verify_result
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__kind__pruefung
+msgid "Verification"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__verify_policy
+msgid "Verification after Run"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "Verification and Retention"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__verified_on
+msgid "Verified On"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__verify_level
+msgid "Verify Level"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "Verify Now"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__verify_result
+msgid "Verify Result"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.restore_wizard_view_form
+msgid ""
+"WITHOUT neutralisation the copy behaves like the original: it sends mails, runs scheduled\n"
+"                    actions and talks to payment providers. Use this only for a move to a new server."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__state__wartend
+msgid "Waiting"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__health__warnung
+msgid "Warning"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__warnings
+msgid "Warnings"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_wizard_package__test_rhythm__woechentlich
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__test_rhythm__woechentlich
+msgid "Weekly"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__interval_type__weeks
+msgid "Weeks"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "What"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "What you have to fill in"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid "When"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid "Whole server onto an empty Linux machine"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__chosen_id
+msgid "Will Restore"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__window_start
+msgid "Window from"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__window_end
+msgid "Window until"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__command_data
+msgid "With the Emergency Kit: data only"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__command_kit
+msgid "With the Emergency Kit: whole server"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__command_program
+msgid "With the Program (empty Linux machine)"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.destination_view_form
+msgid ""
+"Without TLS the user name and password travel in clear text. The backup data itself\n"
+"                        stays encrypted."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/restore_wizard.py:0
+msgid ""
+"Without neutralisation the copy sends mails, runs scheduled actions and "
+"charges payment providers like the original. Type the database name again to"
+" confirm."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
+msgid ""
+"Without the slot the database server stops keeping WAL for this plan; the "
+"chain of WAL backups ends here. Continue?"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/cloud_test_wizard.py:0
+msgid "Without your explicit consent the key is not deposited."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.setup_wizard_view_form
+msgid "XXXXX-XXXXX"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_key_wizard_form
+msgid "XXXXX-XXXXX-..."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__current_state__ok
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__tested_state__ok
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__works_state__ok
+msgid "Yes"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/controllers/main.py:0
+msgid "You are not allowed to see backup runs."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__b_zip
+msgid "ZIP"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid ""
+"bbackup.pyz, restore_server.sh, the description of this repository and "
+"instructions. Never keys."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/cloud_wizard.py:0
+msgid "last %(l)s, daily %(d)s, weekly %(w)s, monthly %(m)s, yearly %(y)s"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/command_wizard.py:0
+msgid "latest at the time of the restore"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "max_replication_slots is 0"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "max_wal_senders is 0"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid ""
+"neutralised copy: no mail, scheduled actions off, payment providers off (for"
+" the real emergency: --produktiv instead of --neutralisieren)"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "no"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "not possible on Odoo.sh"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "not possible: %s"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "pg_basebackup / pg_receivewal are not installed on this server"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__pg_dump_info
+msgid "pg_dump"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "pg_dump failed."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "pg_dump is older than the database server."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/wizards/setup_wizard.py:0
+msgid "pg_dump was not found - database backups will fail."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/run.py:0
+msgid "pg_dump was not found."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "possible"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
+msgid ""
+"restore_server.sh: brings a whole server back onto an empty Debian or Ubuntu"
+" machine. It is also part of the emergency kit."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_run__variant
+msgid ""
+"systemd = own systemd scope with memory limit; popen = detached process."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "the database server could not be asked"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "the database user has no REPLICATION privilege"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
+msgid "the latest one"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
+msgid "the latest one at the time of the restore"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "wal_level must be 'replica' or 'logical'"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_form
+msgid ""
+"was restored. It is a separate database; the\n"
+"                        running one was not touched."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/plan.py:0
+msgid "yes"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__compression__zlib
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_setup_wizard__compression__zlib
+msgid "zlib"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__compression__zstd
+msgid "zstd"
+msgstr ""

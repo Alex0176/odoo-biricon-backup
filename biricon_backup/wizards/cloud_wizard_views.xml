@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cloud_wizard_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.cloud.wizard.form</field>
+        <field name="model">biricon.backup.cloud.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="account_id" invisible="1"/>
+                <field name="catalogue_loaded" invisible="1"/>
+                <field name="idempotency" invisible="1"/>
+                <group>
+                    <group string="1. Connection">
+                        <field name="server_url" readonly="state != 'neu'"/>
+                        <field name="state"/>
+                        <field name="customer_name" invisible="not customer_name"/>
+                    </group>
+                    <group string="Package" invisible="state == 'neu'">
+                        <field name="subscription_state"/>
+                        <field name="package_code" invisible="not package_code"/>
+                        <field name="usage_display" invisible="not usage_display"/>
+                        <field name="usage_percent" widget="progressbar" invisible="not usage_display"/>
+                        <field name="valid_until" invisible="not valid_until"/>
+                    </group>
+                </group>
+                <div invisible="state != 'neu'" class="text-muted">
+                    Registering sends the public key of this instance, the company name, the Odoo version and
+                    your email address to the server. No data of your database is sent.
+                </div>
+                <group string="2. Link to your customer account" invisible="state != 'unbestaetigt'">
+                    <div colspan="2">
+                        Open the link, log in to the Biricon portal and confirm with one click - or simply order
+                        a package below; the order creates the customer account.
+                    </div>
+                    <field name="pairing_code" class="font-monospace"/>
+                    <field name="pairing_url" widget="url"/>
+                    <field name="pairing_valid_until"/>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not hints">
+                    <field name="hints"/>
+                </div>
+                <group string="3. Packages" invisible="state == 'neu' or not catalogue_loaded">
+                    <field name="package_ids" nolabel="1" colspan="2" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="description" optional="show"/>
+                            <field name="kind"/>
+                            <field name="quota_display"/>
+                            <field name="months"/>
+                            <field name="price"/>
+                            <field name="tax_hint"/>
+                            <field name="monitoring"/>
+                            <field name="retention" optional="hide"/>
+                        </list>
+                    </field>
+                    <field name="package_id" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="payment_method" widget="radio"/>
+                </group>
+                <group string="Extra: restore test after the backup"
+                       invisible="state == 'neu' or not catalogue_loaded or not test_available">
+                    <field name="test_available" invisible="1"/>
+                    <div colspan="2" class="text-muted">
+                        After a backup the provider restores it completely in a sealed-off test environment,
+                        starts Odoo neutralised, checks it and sends back a report. This runs only at the
+                        provider. Without this option the provider cannot read your data.
+                    </div>
+                    <field name="test_wanted"/>
+                    <field name="test_included" invisible="not test_wanted or not package_id"/>
+                    <field name="test_option_ids" nolabel="1" colspan="2" readonly="1"
+                           invisible="not test_wanted or not test_option_ids">
+                        <list>
+                            <field name="name"/>
+                            <field name="description" optional="show"/>
+                            <field name="test_rhythm"/>
+                            <field name="months"/>
+                            <field name="price"/>
+                        </list>
+                    </field>
+                    <field name="test_option_id" options="{'no_create': True, 'no_open': True}"
+                           invisible="not test_wanted or test_included != 'aus' and package_id"/>
+                    <field name="test_consent_text" invisible="not test_wanted"/>
+                    <field name="test_consent_url" widget="url" invisible="not test_wanted or not test_consent_url"/>
+                    <field name="test_consent" invisible="not test_wanted"/>
+                </group>
+                <group string="Billing address" invisible="state != 'unbestaetigt' or not catalogue_loaded">
+                    <group>
+                        <field name="b_company"/>
+                        <field name="b_name"/>
+                        <field name="b_street"/>
+                        <field name="b_zip"/>
+                        <field name="b_city"/>
+                    </group>
+                    <group>
+                        <field name="b_country"/>
+                        <field name="b_vat"/>
+                        <field name="b_email"/>
+                        <field name="b_phone"/>
+                    </group>
+                </group>
+                <group invisible="state == 'neu' or not catalogue_loaded">
+                    <field name="terms_url" widget="url" invisible="not terms_url"/>
+                    <field name="privacy_url" widget="url" invisible="not privacy_url"/>
+                    <field name="dpa_url" widget="url" invisible="not dpa_url"/>
+                    <field name="accept_terms"/>
+                    <field name="notify_allowed"/>
+                    <field name="notify_email" invisible="not notify_allowed"/>
+                </group>
+                <group string="4. Order and payment" invisible="not order_number">
+                    <field name="order_number"/>
+                    <field name="order_state"/>
+                    <field name="payment_url" widget="url" invisible="not payment_url"/>
+                    <div colspan="2" class="text-muted">
+                        The package is activated when the payment has arrived. "Refresh Status" asks the server.
+                    </div>
+                </group>
+                <footer>
+                    <button name="action_register" type="object" string="Register this Instance" class="btn-primary"
+                            invisible="state != 'neu'"/>
+                    <button name="action_open_pairing" type="object" string="Open Pairing Link"
+                            invisible="state != 'unbestaetigt' or not pairing_url"/>
+                    <button name="action_new_pairing" type="object" string="New Pairing Code"
+                            invisible="state != 'unbestaetigt'"/>
+                    <button name="action_load_catalogue" type="object" string="Show Packages"
+                            invisible="state == 'neu'"/>
+                    <button name="action_order" type="object" string="Order with Obligation to Pay" class="btn-primary"
+                            invisible="state == 'neu' or not catalogue_loaded"/>
+                    <button name="action_open_payment" type="object" string="Open Payment Link"
+                            invisible="not payment_url"/>
+                    <button name="action_sync" type="object" string="Refresh Status" invisible="state == 'neu'"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

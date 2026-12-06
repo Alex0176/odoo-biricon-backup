@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="repository_view_list" model="ir.ui.view">
+        <field name="name">biricon.backup.repository.list</field>
+        <field name="model">biricon.backup.repository</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name"/>
+                <field name="destination_id"/>
+                <field name="snapshot_count" string="Snapshots"/>
+                <field name="stored_display"/>
+                <field name="last_snapshot_id"/>
+                <field name="recovery_confirmed"/>
+                <field name="state" widget="badge" decoration-success="state == 'bereit'"/>
+            </list>
+        </field>
+    </record>
+    <record id="repository_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.repository.form</field>
+        <field name="model">biricon.backup.repository</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_restore" type="object" string="Restore" class="btn-primary"
+                            groups="base.group_system" invisible="state != 'bereit'"/>
+                    <button name="action_refresh_snapshots" type="object" string="Read Snapshot List"/>
+                    <button name="action_key" type="object" string="Keys" groups="base.group_system"/>
+                    <button name="action_restore_command" type="object" string="Show Restore Command"
+                            groups="base.group_system" invisible="state != 'bereit'"
+                            help="The complete command that brings a snapshot of this repository back onto an empty Linux machine - on request with the key of the repository."/>
+                    <button name="action_emergency_kit" type="object" string="Emergency Kit"
+                            groups="base.group_system"
+                            help="bbackup.pyz, restore_server.sh, the description of this repository and instructions. Never keys."/>
+                    <button name="action_restore_script" type="object" string="Server Restore Script"
+                            groups="base.group_system"
+                            help="restore_server.sh: brings a whole server back onto an empty Debian or Ubuntu machine. It is also part of the emergency kit."/>
+                    <button name="action_test_key" type="object" string="Deposit Key for the Restore Test"
+                            groups="base.group_system" invisible="not test_booked or test_key_state == 'gueltig'"/>
+                    <button name="action_test_key_revoke" type="object" string="Revoke Key for the Restore Test"
+                            groups="base.group_system" invisible="not test_booked or test_key_state == 'fehlt'"
+                            confirm="The sealed key is deleted on the server at once. Restore tests do not take place until a key is deposited again. Continue?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_snapshots" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="snapshot_count" widget="statinfo" string="Snapshots"/>
+                        </button>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="recovery_confirmed">
+                        The recovery key of this repository was not confirmed. No plan runs until it is.
+                        If key file, recovery key and passphrase are all lost, the backups cannot be read by
+                        anybody - not by Biricon either.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="destination_id" readonly="1"/>
+                            <field name="repo_uid"/>
+                            <field name="compression"/>
+                        </group>
+                        <group>
+                            <field name="key_fingerprint"/>
+                            <field name="recovery_confirmed"/>
+                            <field name="recovery_checked_on"/>
+                            <field name="passphrase_slot"/>
+                            <field name="stored_display"/>
+                            <field name="chunk_count"/>
+                        </group>
+                    </group>
+                    <group string="Biricon Cloud" invisible="destination_type != 'cloud'">
+                        <group>
+                            <field name="destination_type" invisible="1"/>
+                            <field name="immutable_days"/>
+                            <field name="immutable_until" invisible="not immutable_until"/>
+                            <field name="status_checked"/>
+                        </group>
+                        <group>
+                            <field name="second_site_state" widget="badge"
+                                   decoration-success="second_site_state == 'ok'"
+                                   decoration-warning="second_site_state == 'rueckstand'"
+                                   decoration-danger="second_site_state == 'fehler'"/>
+                            <field name="second_site_synced" invisible="second_site_state == 'keiner'"/>
+                            <field name="second_site_lag" invisible="second_site_state == 'keiner'"/>
+                        </group>
+                        <div colspan="2" class="text-muted">
+                            Read with "Read Snapshot List". While a snapshot is immutable, nobody can delete it
+                            on the server. A restore can read from the second site (see the restore assistant).
+                        </div>
+                    </group>
+                    <group string="Restore Test in the Biricon Cloud" invisible="not test_booked">
+                        <field name="test_booked" invisible="1"/>
+                        <div colspan="2" class="alert alert-warning" role="alert" invisible="test_key_state == 'gueltig'">
+                            The restore test is booked, but no valid key is deposited for the test environment:
+                            no test takes place. Use "Deposit Key for the Restore Test".
+                        </div>
+                        <div colspan="2" invisible="not test_last_id">
+                            <div class="o_row"><span class="o_bb_drei fw-bold">Backup worked</span> <field name="test_works_state" widget="badge" nolabel="1" decoration-success="test_works_state == 'ok'" decoration-warning="test_works_state == 'gelb'" decoration-danger="test_works_state == 'rot'"/> <field name="test_works_text" nolabel="1" class="ms-2"/></div>
+                            <div class="o_row"><span class="o_bb_drei fw-bold">Backup was tested</span> <field name="test_tested_state" widget="badge" nolabel="1" decoration-success="test_tested_state == 'ok'" decoration-warning="test_tested_state == 'gelb'" decoration-danger="test_tested_state == 'rot'"/> <field name="test_tested_text" nolabel="1" class="ms-2"/></div>
+                            <div class="o_row"><span class="o_bb_drei fw-bold">Backup is current</span> <field name="test_current_state" widget="badge" nolabel="1" decoration-success="test_current_state == 'ok'" decoration-warning="test_current_state == 'gelb'" decoration-danger="test_current_state == 'rot'"/> <field name="test_current_text" nolabel="1" class="ms-2"/></div>
+                        </div>
+                        <group>
+                            <field name="test_last_id" invisible="1"/>
+                            <field name="test_rhythm"/>
+                            <field name="test_key_state" widget="badge" decoration-success="test_key_state == 'gueltig'"
+                                   decoration-danger="test_key_state == 'ungueltig'"
+                                   decoration-warning="test_key_state == 'fehlt'"/>
+                            <field name="test_key_on" invisible="not test_key_on"/>
+                            <field name="test_snapshot" invisible="not test_last_id"/>
+                            <field name="test_last_state" invisible="not test_last_id"/>
+                        </group>
+                        <group invisible="not test_last_id">
+                            <field name="test_start"/>
+                            <field name="test_end"/>
+                            <field name="test_restore_display"/>
+                            <field name="test_duration_display"/>
+                            <field name="test_proof_state" widget="badge" decoration-success="test_proof_state == 'gueltig'"
+                                   decoration-danger="test_proof_state in ('ungueltig', 'pdf_abweichend')"/>
+                            <field name="test_pdf_name" invisible="1"/>
+                            <field name="test_pdf" filename="test_pdf_name" invisible="not test_pdf"
+                                   groups="biricon_backup.group_backup_manager"/>
+                        </group>
+                        <div colspan="2" class="text-muted">
+                            The tests run in the test environment of the provider, as a booked extra of the
+                            Biricon Cloud. The restore time was measured there; other hardware differs.
+                            The report contains screenshots with business data. Without this option and
+                            without the deposited key the provider cannot read your backups.
+                        </div>
+                        <field name="test_ids" nolabel="1" colspan="2" readonly="1"
+                               groups="biricon_backup.group_backup_manager">
+                            <list decoration-danger="state == 'fehlgeschlagen'" decoration-muted="state == 'ausgefallen'">
+                                <field name="snapshot_uid"/>
+                                <field name="stand" optional="show"/>
+                                <field name="state" widget="badge" decoration-success="state == 'bestanden'"
+                                       decoration-danger="state == 'fehlgeschlagen'"
+                                       decoration-warning="state == 'ausgefallen'"/>
+                                <field name="test_start"/>
+                                <field name="test_end"/>
+                                <field name="restore_display"/>
+                                <field name="duration_display"/>
+                                <field name="works_state" optional="show"/>
+                                <field name="tested_state" optional="show"/>
+                                <field name="current_state" optional="show"/>
+                                <field name="proof_state" optional="show"/>
+                                <field name="reason" optional="hide"/>
+                                <field name="pdf_name" column_invisible="1"/>
+                                <field name="pdf" filename="pdf_name" widget="binary"/>
+                            </list>
+                        </field>
+                        <button name="action_test_refresh" type="object" string="Read Restore Tests" colspan="2"
+                                class="btn-link"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="cloud_test_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.cloud.test.form</field>
+        <field name="model">biricon.backup.cloud.test</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <div>
+                            <div class="o_row"><span class="o_bb_drei fw-bold">Backup worked</span> <field name="works_state" widget="badge" nolabel="1" decoration-success="works_state == 'ok'" decoration-warning="works_state == 'gelb'" decoration-danger="works_state == 'rot'"/> <field name="works_text" nolabel="1" class="ms-2"/></div>
+                            <div class="o_row"><span class="o_bb_drei fw-bold">Backup was tested</span> <field name="tested_state" widget="badge" nolabel="1" decoration-success="tested_state == 'ok'" decoration-warning="tested_state == 'gelb'" decoration-danger="tested_state == 'rot'"/> <field name="tested_text" nolabel="1" class="ms-2"/></div>
+                            <div class="o_row"><span class="o_bb_drei fw-bold">Backup is current</span> <field name="current_state" widget="badge" nolabel="1" decoration-success="current_state == 'ok'" decoration-warning="current_state == 'gelb'" decoration-danger="current_state == 'rot'"/> <field name="current_text" nolabel="1" class="ms-2"/></div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="repository_id"/>
+                            <field name="snapshot_uid"/>
+                            <field name="stand"/>
+                            <field name="state"/>
+                            <field name="reason" invisible="not reason"/>
+                            <field name="proof_state"/>
+                        </group>
+                        <group>
+                            <field name="test_start"/>
+                            <field name="test_end"/>
+                            <field name="restore_display"/>
+                            <field name="duration_display"/>
+                            <field name="photos"/>
+                            <field name="pdf_name" invisible="1"/>
+                            <field name="pdf" filename="pdf_name" invisible="not pdf"/>
+                            <field name="report_deleted" invisible="not report_deleted"/>
+                        </group>
+                    </group>
+                    <group string="Checks" invisible="not checks">
+                        <field name="checks" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="cloud_test_key_wizard_form" model="ir.ui.view">
+        <field name="name">biricon.backup.cloud.test.key.wizard.form</field>
+        <field name="model">biricon.backup.cloud.test.key.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-info" role="alert">
+                    The restore test of the Biricon Cloud restores your backups in a sealed-off test environment
+                    of the provider. For that the test environment needs the recovery key of this repository.
+                    The key is sealed on this server for the public key of the test environment before it is
+                    sent: the cloud server and its storage cannot read it. It is not stored in this database.
+                    You can revoke it at any time at the repository; the seal is then deleted at once.
+                </div>
+                <group>
+                    <field name="repository_id"/>
+                    <field name="recovery_key" password="True" placeholder="XXXXX-XXXXX-..."/>
+                    <field name="consent"/>
+                </group>
+                <footer>
+                    <button name="action_deposit" type="object" string="Seal and Deposit" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_repository" model="ir.actions.act_window">
+        <field name="name">Repositories</field>
+        <field name="res_model">biricon.backup.repository</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

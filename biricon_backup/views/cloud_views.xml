@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cloud_account_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.cloud.account.form</field>
+        <field name="model">biricon.backup.cloud.account</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button name="action_wizard" type="object" string="Register / Order" class="btn-primary"
+                            groups="base.group_system"/>
+                    <button name="action_sync" type="object" string="Refresh Status" groups="base.group_system"
+                            invisible="not instance_uid"/>
+                    <button name="action_open_payment" type="object" string="Open Payment Link"
+                            invisible="not payment_url" groups="base.group_system"/>
+                    <field name="state" widget="statusbar" statusbar_visible="neu,unbestaetigt,aktiv"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not last_error">
+                        Last error: <field name="last_error"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not hints">
+                        <field name="hints"/>
+                    </div>
+                    <group>
+                        <group string="Connection">
+                            <field name="server_url" readonly="state != 'neu'" groups="base.group_system"/>
+                            <field name="server_id"/>
+                            <field name="instance_uid"/>
+                            <field name="key_id"/>
+                            <field name="customer_name"/>
+                            <field name="last_sync"/>
+                        </group>
+                        <group string="Package">
+                            <field name="subscription_state"/>
+                            <field name="package_code"/>
+                            <field name="usage_display"/>
+                            <field name="usage_percent" widget="progressbar"/>
+                            <field name="valid_until"/>
+                            <field name="grace_until" invisible="not grace_until"/>
+                            <field name="monitoring"/>
+                        </group>
+                    </group>
+                    <group string="Open Order" invisible="not order_number">
+                        <field name="order_number"/>
+                        <field name="order_state"/>
+                        <field name="payment_url" widget="url"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_cloud_account" model="ir.actions.server">
+        <field name="name">Biricon Cloud</field>
+        <field name="model_id" ref="model_biricon_backup_cloud_account"/>
+        <field name="state">code</field>
+        <field name="code">konto = model.sudo()._konto()
+action = {"type": "ir.actions.act_window", "name": "Biricon Cloud", "res_model": "biricon.backup.cloud.account", "res_id": konto.id, "view_mode": "form"}</field>
+    </record>
+</odoo>
