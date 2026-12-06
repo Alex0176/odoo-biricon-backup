@@ -414,6 +414,7 @@ class TestProgrammEinstieg(unittest.TestCase):
                           and os.path.isfile(os.path.join(self.tmp, n, "restore_server.sh"))])
 
     @unittest.skipUnless(shutil.which("bash"), "bash not available")
+    @unittest.skipIf(os.environ.get("GITHUB_ACTIONS"), "the build tests the program itself in containers")
     def test_server_im_uebungsmodus(self):
         """Try-out mode (RESTORE_ROOT): the script from inside the program
         writes the files of the snapshot below the prefix, reading the
