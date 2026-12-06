@@ -14,7 +14,10 @@ class BackupCloudTestKeyWizard(models.TransientModel):
     recovery_key = fields.Char(string="Recovery Key")
     consent = fields.Boolean(
         string="I allow Biricon to keep this recovery key, sealed for its test environment, and to "
-               "restore backups of this repository there for testing. I can revoke this at any time.")
+               "restore backups of this repository there for testing. The report of a test contains "
+               "screenshots with my business data; technicians of Biricon can read it to help me "
+               "with questions, and I can switch that off in the customer portal. I can revoke "
+               "this consent at any time.")
 
     def action_deposit(self):
         self.ensure_one()

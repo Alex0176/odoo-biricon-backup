@@ -1477,8 +1477,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test_key_wizard__consent
 msgid ""
 "I allow Biricon to keep this recovery key, sealed for its test environment, "
-"and to restore backups of this repository there for testing. I can revoke "
-"this at any time."
+"and to restore backups of this repository there for testing. The report of a "
+"test contains screenshots with my business data; technicians of Biricon can "
+"read it to help me with questions, and I can switch that off in the customer "
+"portal. I can revoke this consent at any time."
 msgstr ""
 
 #. module: biricon_backup

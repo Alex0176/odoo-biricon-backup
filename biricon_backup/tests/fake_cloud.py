@@ -521,7 +521,7 @@ class _Handler(BaseHTTPRequestHandler):
                     "runner_schluessel": {"key_id": P.key_id(c.runner_pub()), "alg": "x25519",
                                           "pub": P.b64u(c.runner_pub())},
                     "einwilligung_version": c.test_einwilligung["version"],
-                    "techniker_duerfen_einsehen": False}}
+                    "techniker_duerfen_einsehen": True}}
                    if "wiederherstellungstest" in c.faehigkeiten else {}),
                 "plaene": [], "hinweise": [],
                 "bestellungen_offen": [{"bestellung_id": b["id"], "status": b["status"]}
