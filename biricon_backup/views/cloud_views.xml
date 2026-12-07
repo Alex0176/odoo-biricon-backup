@@ -12,6 +12,8 @@
                             invisible="not instance_uid"/>
                     <button name="action_open_payment" type="object" string="Open Payment Link"
                             invisible="not payment_url" groups="base.group_system"/>
+                    <button name="%(action_cloud_test)d" type="action" string="Restore Tests and Reports"
+                            invisible="not instance_uid"/>
                     <field name="state" widget="statusbar" statusbar_visible="neu,unbestaetigt,aktiv"/>
                 </header>
                 <sheet>

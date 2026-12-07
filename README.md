@@ -64,6 +64,10 @@ addons and configuration – that do not block the running system.
 * **In operation:** the module backs up five Odoo 19 instances of 0.5 to
   7.5 GB – first full run 2 to 8 minutes, follow-up runs transfer a few MB,
   response times stay in the usual range during the runs.
+* **Dashboard and status symbol.** One card for each plan, a symbol in the
+  title bar of Odoo (running, being transferred, being tested, OK or
+  failed – with a link to the run), and all restore tests with their
+  reports in one list. The views can be added to *My Dashboard* of Odoo.
 * **Open format** with test vectors: [docs/FORMAT.md](docs/FORMAT.md).
 
 ## Supported environments

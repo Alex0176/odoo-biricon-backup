@@ -4,7 +4,7 @@ Encrypted, deduplicated backups of an Odoo 19 instance: database, filestore,
 addons and configuration. The backup runs as its own process, never inside
 an Odoo worker, and gives way to the running instance instead of blocking it.
 
-This manual covers the module `biricon_backup`, version 19.0.2.1.1 (as of
+This manual covers the module `biricon_backup`, version 19.0.2.2.0 (as of
 December 2026). It is also available as a PDF:
 [English](Biricon-Backup-Manual-EN.pdf) · [Deutsch](Biricon-Backup-Handbuch-DE.pdf).
 
@@ -202,8 +202,8 @@ scheduled actions. The expiration date (`database.expiration_date`) is
 3. In Odoo choose *Apps → Update Apps List*, then install **Biricon
    Backup**.
 
-After that there is the menu **Backup** with *Overview*, *Runs*,
-*Snapshots*, *Restore*, *Biricon Cloud* and *Configuration* (*Set Up
+After that there is the menu **Backup** with *Dashboard*, *Runs*,
+*Snapshots*, *Restore Tests*, *Restore*, *Biricon Cloud* and *Configuration* (*Set Up
 Repository*, *Targets*, *Repositories*).
 
 **Installing while Odoo runs.** If the module is installed without
@@ -225,6 +225,12 @@ instead of the process that ran the backup, a login page that answers with
 an error is reported as a check of its own (`login_page`) instead of as a
 service that does not answer, and missing system packages are recognised
 reliably. Nothing changes in the database; `-u` is not needed.
+
+**19.0.2.2.0** brings the dashboard, the menu *Restore Tests* with the
+reports and the status symbol in the title bar (section 10). The result of
+a restore test no longer arrives with the hourly sync only, but within a
+few minutes. Replace the files, `-u biricon_backup`, restart Odoo; there is
+no data migration.
 
 ## 4. Setting up, step by step
 
@@ -887,9 +893,42 @@ the server applies the agreed retention.
 
 ## 10. Monitoring and notification
 
-* **Overview.** *Backup → Overview* shows for each plan the health, the
-  time, duration and size of the last run, the deduplication rate, the
-  success rate, the state of the 3-2-1 rule and the next scheduled run.
+* **Dashboard.** *Backup → Dashboard* shows one card for each plan: the
+  health, the time, duration and size of the last run, the deduplication
+  rate, the success rate, the state of the 3-2-1 rule and the next scheduled
+  run. If the restore test of the Biricon Cloud is booked, the three
+  statements of the latest test and its restore time follow; *Report*
+  downloads the signed PDF report, *Tests* opens the series of tests, *Runs*
+  the runs of the plan.
+
+![Dashboard: card of a plan with the last run, the three statements of the restore test and the buttons Report, Tests and Runs](img/dashboard-en.png)
+
+* **Symbol in the title bar.** Next to the messages and the activities
+  symbol there is a shield with the state of the backups: **Running**,
+  **Being transferred** (with progress), **Being tested**, **OK** – or a red
+  dot after a failure. A click opens the list of plans with their state; a
+  click on a plan leads to the run or test behind it, after a failure
+  straight to the run that failed. Only users with access to the backups see
+  the symbol, and only once a plan has run.
+
+![Symbol in the title bar in three states: being transferred, being tested, OK and tested](img/titelleiste-en.png)
+
+* **Restore tests and reports.** *Backup → Restore Tests* lists every test
+  of the Biricon Cloud with its result, the three statements, the end of the
+  test, the restore time and the number of screenshots; *Report (PDF)* in
+  the row downloads the report. Filters: passed, failed or missed, scheduled
+  or running, with report; the graph view shows the restore time over time.
+  The reports contain screenshots with business data, so only users who may
+  manage backups can open them.
+
+![List of the restore tests with result, the three statements, restore time and the report as PDF](img/wiederherstellungstests-en.png)
+
+* **Put it into your own dashboard.** The dashboard, the list and the graph
+  of the restore tests and the graph of the runs can be added to
+  *Dashboards → My Dashboard* of Odoo: open the view, choose the filters,
+  then *Favorites → Add to my dashboard* in the menu next to the search
+  field. This needs the Odoo app *Dashboards* (`board`); the module itself
+  does not depend on it.
 * **Notify.** On the plan you enter under *Notify* the users who receive
   notices. Notices are internal activities and notes on the plan; the module
   never writes to your customers.
@@ -988,9 +1027,10 @@ with business data. The consent can be revoked.
    place.
 3. **Revoke.** *Revoke Key for the Restore Test* on the repository deletes
    the seal on the server at once.
-4. **Reports.** With the hourly sync (or *Refresh Status*) the module
-   fetches the series of tests. The repository and the overview of the plans
-   show three statements with status and evidence – **backup worked**,
+4. **Reports.** While the result of a test is still to come after a backup,
+   the module asks every five minutes, otherwise with the hourly sync (or
+   *Refresh Status*). All tests with their reports are listed under
+   *Backup → Restore Tests*. The repository and the dashboard show three statements with status and evidence – **backup worked**,
    **backup was tested**, **backup is current** –, the start and end of the
    test, the restore time and the total duration; below them the PDF report
    and the list of all tests. The restore time was measured in the test

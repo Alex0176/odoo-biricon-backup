@@ -198,6 +198,11 @@ msgid "4. Order and payment"
 msgstr "4. Bestellung und Zahlung"
 
 #. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "<i class=\"fa fa-file-pdf-o me-1\"/>Report"
+msgstr "<i class=\"fa fa-file-pdf-o me-1\"/>Bericht"
+
+#. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_form
 #: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
 msgid "<span class=\"o_bb_drei fw-bold\">Backup is current</span>"
@@ -229,21 +234,6 @@ msgstr "<span class=\"o_bb_drei\">Backup wurde getestet</span>"
 #: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
 msgid "<span class=\"o_bb_drei\">Backup worked</span>"
 msgstr "<span class=\"o_bb_drei\">Backup hat funktioniert</span>"
-
-#. module: biricon_backup
-#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
-msgid "<span>Backup is current</span>"
-msgstr "<span>Backup ist aktuell</span>"
-
-#. module: biricon_backup
-#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
-msgid "<span>Backup was tested</span>"
-msgstr "<span>Backup wurde getestet</span>"
-
-#. module: biricon_backup
-#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
-msgid "<span>Backup worked</span>"
-msgstr "<span>Backup hat funktioniert</span>"
 
 #. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
@@ -619,6 +609,11 @@ msgid "Available Memory Now (MiB)"
 msgstr "Jetzt verfügbarer Speicher (MiB)"
 
 #. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_list
+msgid "Average"
+msgstr "Durchschnitt"
+
+#. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
 msgid "Back Up Now"
 msgstr "Jetzt sichern"
@@ -629,6 +624,8 @@ msgid "Back up now"
 msgstr "Jetzt sichern"
 
 #. module: biricon_backup
+#. odoo-javascript
+#: code:addons/biricon_backup/static/src/systray/backup_systray.xml:0
 #: model:ir.module.category,name:biricon_backup.module_category_biricon_backup
 #: model:ir.ui.menu,name:biricon_backup.menu_root
 #: model:res.groups.privilege,name:biricon_backup.privilege_biricon_backup
@@ -640,6 +637,11 @@ msgstr "Backup"
 #: code:addons/biricon_backup/models/cloud_account.py:0
 msgid "Backup > Biricon Cloud"
 msgstr "Backup > Biricon Cloud"
+
+#. module: biricon_backup
+#: model:ir.actions.act_window,name:biricon_backup.action_plan
+msgid "Backup Dashboard"
+msgstr "Backup-Dashboard"
 
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__current_state
@@ -654,11 +656,6 @@ msgstr "Backup ist aktuell"
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_current_text
 msgid "Backup Is Current: Evidence"
 msgstr "Backup ist aktuell: Beleg"
-
-#. module: biricon_backup
-#: model:ir.actions.act_window,name:biricon_backup.action_plan
-msgid "Backup Overview"
-msgstr "Backup-Übersicht"
 
 #. module: biricon_backup
 #: model:ir.model,name:biricon_backup.model_biricon_backup_plan
@@ -720,6 +717,11 @@ msgid "Backup failed"
 msgstr "Backup fehlgeschlagen"
 
 #. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Backup is current"
+msgstr "Backup ist aktuell"
+
+#. module: biricon_backup
 #. odoo-python
 #: code:addons/biricon_backup/models/run.py:0
 msgid ""
@@ -748,6 +750,22 @@ msgid "Backup verification failed"
 msgstr "Backup-Prüfung fehlgeschlagen"
 
 #. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Backup was tested"
+msgstr "Backup wurde getestet"
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Backup worked"
+msgstr "Backup hat funktioniert"
+
+#. module: biricon_backup
+#. odoo-javascript
+#: code:addons/biricon_backup/static/src/systray/backup_systray.js:0
+msgid "Backup: %s"
+msgstr "Backup: %s"
+
+#. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_search
 msgid "Backups"
 msgstr "Sicherungen"
@@ -771,6 +789,18 @@ msgstr ""
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__second_site_state__rueckstand
 msgid "Behind"
 msgstr "Im Rückstand"
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
+msgid "Being tested"
+msgstr "Wird getestet"
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
+msgid "Being transferred"
+msgstr "Wird übertragen"
 
 #. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
@@ -1168,6 +1198,11 @@ msgid "Daily backup to %s"
 msgstr "Tägliche Sicherung nach %s"
 
 #. module: biricon_backup
+#: model:ir.ui.menu,name:biricon_backup.menu_overview
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__dpa_url
 msgid "Data Processing Agreement"
 msgstr "Auftragsverarbeitungsvertrag"
@@ -1294,6 +1329,12 @@ msgid "Done with Warnings"
 msgstr "Fertig mit Warnungen"
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
+msgid "Done with warnings"
+msgstr "Fertig mit Warnungen"
+
+#. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__last_duration
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__duration_min
 #: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
@@ -1408,12 +1449,19 @@ msgid "FTP / FTPS"
 msgstr "FTP / FTPS"
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__state__fehlgeschlagen
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__health__fehler
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__state__fehler
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_snapshot__verify_result__fehler
 msgid "Failed"
 msgstr "Fehlgeschlagen"
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_search
+msgid "Failed or Missed"
+msgstr "Fehlgeschlagen oder ausgefallen"
 
 #. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.destination_view_form
@@ -1626,10 +1674,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test_key_wizard__consent
 msgid ""
 "I allow Biricon to keep this recovery key, sealed for its test environment, "
-"and to restore backups of this repository there for testing. The report of a "
-"test contains screenshots with my business data; technicians of Biricon can "
-"read it to help me with questions, and I can switch that off in the customer "
-"portal. I can revoke this consent at any time."
+"and to restore backups of this repository there for testing. The report of a"
+" test contains screenshots with my business data; technicians of Biricon can"
+" read it to help me with questions, and I can switch that off in the "
+"customer portal. I can revoke this consent at any time."
 msgstr ""
 "Ich erlaube Biricon, diesen Wiederherstellungsschlüssel versiegelt für seine"
 " Testumgebung zu hinterlegen und Sicherungen dieses Repositorys dort "
@@ -2082,6 +2130,11 @@ msgid "Monitoring only"
 msgstr "Nur Überwachung"
 
 #. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_search
+msgid "Month"
+msgstr "Monat"
+
+#. module: biricon_backup
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_wizard_package__kind__quota_plus
 msgid "More storage"
 msgstr "Mehr Speicher"
@@ -2215,6 +2268,11 @@ msgid "No proof"
 msgstr "Kein Nachweis"
 
 #. module: biricon_backup
+#: model_terms:ir.actions.act_window,help:biricon_backup.action_cloud_test
+msgid "No restore test yet"
+msgstr "Noch kein Wiederherstellungstest"
+
+#. module: biricon_backup
 #: model:ir.model.fields,help:biricon_backup.field_biricon_backup_plan__suspended_until
 msgid "No run starts before this time (e.g. before a planned module update)."
 msgstr ""
@@ -2292,6 +2350,11 @@ msgid "Number of Actions"
 msgstr "Anzahl Aktionen"
 
 #. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_count
+msgid "Number of Restore Tests"
+msgstr "Anzahl Wiederherstellungstests"
+
+#. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__message_has_error_counter
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__message_has_error_counter
 msgid "Number of errors"
@@ -2310,10 +2373,18 @@ msgid "Number of messages with delivery error"
 msgstr "Anzahl Nachrichten mit Zustellungsfehler"
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__health__ok
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_snapshot__verify_result__ok
 msgid "OK"
-msgstr "In Ordnung"
+msgstr "OK"
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
+msgid "OK, tested"
+msgstr "OK, getestet"
 
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__core_files
@@ -2485,6 +2556,12 @@ msgid "Open Payment Link"
 msgstr "Zahlungslink öffnen"
 
 #. module: biricon_backup
+#. odoo-javascript
+#: code:addons/biricon_backup/static/src/systray/backup_systray.xml:0
+msgid "Open the backup dashboard"
+msgstr "Backup-Dashboard öffnen"
+
+#. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
 msgid ""
 "Open the link, log in to the Biricon portal and confirm with one click - or simply order\n"
@@ -2518,6 +2595,8 @@ msgid "Order with Obligation to Pay"
 msgstr "Zahlungspflichtig bestellen"
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__overdue
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_plan__health__ueberfaellig
 msgid "Overdue"
@@ -2532,11 +2611,6 @@ msgstr "Überfällig nach Stunden"
 #: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
 msgid "Overdue: no successful backup within the expected time."
 msgstr "Überfällig: keine erfolgreiche Sicherung in der erwarteten Zeit."
-
-#. module: biricon_backup
-#: model:ir.ui.menu,name:biricon_backup.menu_overview
-msgid "Overview"
-msgstr "Übersicht"
 
 #. module: biricon_backup
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__kind__pitr_basis
@@ -2595,6 +2669,7 @@ msgstr "Kopplung gültig bis"
 
 #. module: biricon_backup
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__state__bestanden
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_search
 msgid "Passed"
 msgstr "Bestanden"
 
@@ -3026,8 +3101,15 @@ msgstr "Replikations-Slot %(slot)s entfernt: %(ok)s"
 
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__pdf
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_list
 msgid "Report (PDF)"
 msgstr "Bericht (PDF)"
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__has_pdf
+msgid "Report Available"
+msgstr "Bericht vorhanden"
 
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__report_deleted
@@ -3091,6 +3173,7 @@ msgstr "Repositorys"
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__repository_id
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__repository_id
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__repository_id
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_search
 #: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
 #: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_search
 msgid "Repository"
@@ -3154,6 +3237,8 @@ msgid "Restore Command of a Backup"
 msgstr "Wiederherstellungsbefehl einer Sicherung"
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard_package__test_rhythm
 msgid "Restore Test"
 msgstr "Wiederherstellungstest"
@@ -3191,14 +3276,23 @@ msgid "Restore Test in the Biricon Cloud"
 msgstr "Wiederherstellungstest in der Biricon Cloud"
 
 #. module: biricon_backup
+#: model:ir.actions.act_window,name:biricon_backup.action_cloud_test
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_ids
+#: model:ir.ui.menu,name:biricon_backup.menu_tests
+#: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
 msgid "Restore Tests"
 msgstr "Wiederherstellungstests"
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_account_view_form
+msgid "Restore Tests and Reports"
+msgstr "Wiederherstellungstests und Berichte"
 
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__restore_display
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_restore_display
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_restore_display
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_graph
 msgid "Restore Time"
 msgstr "Wiederherstellungszeit"
 
@@ -3240,6 +3334,18 @@ msgstr ""
 "Befehl am Stand):"
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
+msgid "Restore test did not take place"
+msgstr "Wiederherstellungstest ausgefallen"
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
+msgid "Restore test failed"
+msgstr "Wiederherstellungstest fehlgeschlagen"
+
+#. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
 #: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
 msgid "Restore test in the Biricon Cloud"
@@ -3263,6 +3369,7 @@ msgstr "Wiederhergestellte Datenbank"
 
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__result
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_search
 #: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
 #: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_form
 msgid "Result"
@@ -3301,6 +3408,8 @@ msgstr ""
 "                                        immer so knapp ist; 0 schaltet die Prüfung ab."
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__run_ids
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__run_id
 msgid "Run"
@@ -3327,6 +3436,8 @@ msgstr ""
 "„%(code)s“. %(text)s"
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__running
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__state__laeuft
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__state__laeuft
@@ -3390,6 +3501,11 @@ msgstr "Stichprobe (%)"
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__state__geplant
 msgid "Scheduled"
 msgstr "Geplant"
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_search
+msgid "Scheduled or Running"
+msgstr "Geplant oder laufend"
 
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__photos
@@ -3526,6 +3642,11 @@ msgid ""
 "Signed confirmation of the Biricon Cloud that the snapshot is complete."
 msgstr ""
 "Signierte Bestätigung der Biricon Cloud, dass der Stand vollständig ist."
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Signed report of the latest restore test"
+msgstr "Signierter Bericht des letzten Wiederherstellungstests"
 
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__last_size_display
@@ -3828,6 +3949,11 @@ msgid "Test Finished"
 msgstr "Test beendet"
 
 #. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__test_has_pdf
+msgid "Test Has Pdf"
+msgstr "Bericht vorhanden"
+
+#. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_test__test_uid
 msgid "Test ID"
 msgstr "Test-ID"
@@ -3873,6 +3999,11 @@ msgstr "Test gestartet"
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__test_snapshot
 msgid "Tested Snapshot"
 msgstr "Getesteter Stand"
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_kanban
+msgid "Tests"
+msgstr "Tests"
 
 #. module: biricon_backup
 #. odoo-python
@@ -4196,6 +4327,16 @@ msgid "The remote path must be absolute."
 msgstr "Der entfernte Pfad muss absolut sein."
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
+msgid ""
+"The report contains screenshots with business data. Only backup managers may"
+" open it."
+msgstr ""
+"Der Bericht enthält Bildschirmfotos mit Geschäftsdaten. Nur Backup-Verwalter"
+" dürfen ihn öffnen."
+
+#. module: biricon_backup
 #: model:ir.model.constraint,message:biricon_backup.constraint_biricon_backup_repository_repo_uid_uniq
 msgid "The repository ID must be unique."
 msgstr "Die Repository-ID muss eindeutig sein."
@@ -4272,6 +4413,19 @@ msgid ""
 msgstr ""
 "Der Wiederherstellungstest ist eine Zusatzleistung der Biricon Cloud und für"
 " dieses Repository nicht gebucht."
+
+#. module: biricon_backup
+#: model_terms:ir.actions.act_window,help:biricon_backup.action_cloud_test
+msgid ""
+"The restore test is an extra of the Biricon Cloud: after a backup the "
+"snapshot is restored in the test environment of the provider, Odoo is "
+"started as a neutralised copy and checked. Every test is listed here with "
+"its signed report."
+msgstr ""
+"Der Wiederherstellungstest ist eine Zusatzleistung der Biricon Cloud: Nach "
+"einer Sicherung wird der Stand in der Test-Umgebung des Anbieters "
+"wiederhergestellt, Odoo als neutralisierte Kopie gestartet und geprüft. "
+"Jeder Test steht hier mit seinem signierten Bericht."
 
 #. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
@@ -4551,6 +4705,20 @@ msgstr "Es gibt keinen Kopplungslink."
 #: code:addons/biricon_backup/models/cloud_account.py:0
 msgid "There is no payment link."
 msgstr "Es gibt keinen Zahlungslink."
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
+msgid "There is no report for this test (yet)."
+msgstr "Für diesen Test gibt es (noch) keinen Bericht."
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
+msgid "There is no report of a restore test for this repository yet."
+msgstr ""
+"Für dieses Repository gibt es noch keinen Bericht eines "
+"Wiederherstellungstests."
 
 #. module: biricon_backup
 #. odoo-python
@@ -4944,6 +5112,11 @@ msgstr "Fenster von"
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__window_end
 msgid "Window until"
 msgstr "Fenster bis"
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_view_search
+msgid "With Report"
+msgstr "Mit Bericht"
 
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__command_data

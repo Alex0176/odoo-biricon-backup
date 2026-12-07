@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="biricon_backup.BackupSystray">
+        <Dropdown t-if="state.info" position="'bottom-end'">
+            <button class="o_bb_systray" t-att-title="title" t-att-aria-label="title">
+                <i t-attf-class="fa fa-lg fa-shield o_bb_systray_icon o_bb_#{state.info.state}" role="img"/>
+                <i t-if="isActive(state.info.state)" class="fa fa-circle-o-notch fa-spin o_bb_systray_spin"/>
+                <span t-else="" t-attf-class="o_bb_systray_dot o_bb_dot_#{state.info.state}"/>
+            </button>
+            <t t-set-slot="content">
+                <div class="o_bb_systray_menu">
+                    <div class="px-3 py-2 fw-bold border-bottom">Backup</div>
+                    <t t-foreach="state.info.items" t-as="item" t-key="item_index">
+                        <DropdownItem onSelected="() => this.open(item)">
+                            <div class="d-flex align-items-center gap-2">
+                                <i t-if="isActive(item.state)" class="fa fa-circle-o-notch fa-spin text-info"/>
+                                <span t-else="" t-attf-class="o_bb_systray_dot position-static o_bb_dot_#{item.state}"/>
+                                <span class="text-truncate" t-esc="item.name"/>
+                                <span class="ms-auto ps-3 text-muted text-nowrap" t-esc="item.text"/>
+                            </div>
+                        </DropdownItem>
+                    </t>
+                    <DropdownItem class="'border-top'" onSelected="() => this.openDashboard()">
+                        <span class="text-primary">Open the backup dashboard</span>
+                    </DropdownItem>
+                </div>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

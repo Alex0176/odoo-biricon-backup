@@ -547,6 +547,7 @@ class BackupPlan(models.Model):
                 _logger.warning("biricon_backup: plan %s not started: %s", plan.id, e)
             except Exception:
                 _logger.exception("biricon_backup: plan %s could not be started", plan.id)
+        self._tests_nachlesen()         # last: a slow server must not delay the start of a plan
         return True
 
     @api.model

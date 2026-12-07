@@ -3,7 +3,7 @@
     "name": "Biricon Backup",
     "summary": "Encrypted, deduplicated backups of database, filestore, addons and "
                "configuration that never block the running instance",
-    "version": "19.0.2.1.1",
+    "version": "19.0.2.2.0",
     "category": "Administration",
     "author": "Biricon IT Services GmbH",
     "website": "https://www.biricon.eu",
@@ -25,9 +25,15 @@
         "views/plan_views.xml",
         "views/run_views.xml",
         "views/snapshot_views.xml",
+        "views/cloud_test_views.xml",
         "views/cloud_views.xml",
         "views/menu.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "biricon_backup/static/src/systray/*",
+        ],
+    },
     "installable": True,
     "application": True,
 }

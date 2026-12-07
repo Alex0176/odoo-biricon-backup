@@ -46,6 +46,10 @@
                         <button name="action_open_snapshots" type="object" class="oe_stat_button" icon="fa-history">
                             <field name="snapshot_count" widget="statinfo" string="Snapshots"/>
                         </button>
+                        <button name="action_open_tests" type="object" class="oe_stat_button" icon="fa-check-square-o"
+                                invisible="not test_booked">
+                            <field name="test_count" widget="statinfo" string="Restore Tests"/>
+                        </button>
                     </div>
                     <div class="alert alert-danger" role="alert" invisible="recovery_confirmed">
                         The recovery key of this repository was not confirmed. No plan runs until it is.
@@ -160,6 +164,11 @@
         <field name="model">biricon.backup.cloud.test</field>
         <field name="arch" type="xml">
             <form create="0" edit="0" delete="0">
+                <header>
+                    <field name="has_pdf" invisible="1"/>
+                    <button name="action_report" type="object" string="Report (PDF)" class="btn-primary"
+                            invisible="not has_pdf" groups="biricon_backup.group_backup_manager"/>
+                </header>
                 <sheet>
                     <div>
                             <div class="o_row"><span class="o_bb_drei fw-bold">Backup worked</span> <field name="works_state" widget="badge" nolabel="1" decoration-success="works_state == 'ok'" decoration-warning="works_state == 'gelb'" decoration-danger="works_state == 'rot'"/> <field name="works_text" nolabel="1" class="ms-2"/></div>

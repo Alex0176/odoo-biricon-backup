@@ -69,6 +69,11 @@ blockieren.
 * **Im Einsatz:** Das Modul sichert fünf Odoo-19-Instanzen von 0,5 bis
   7,5 GB – erster Voll-Lauf 2 bis 8 Minuten, Folgeläufe übertragen wenige MB,
   die Antwortzeiten bleiben während der Läufe im üblichen Bereich.
+* **Dashboard und Status-Symbol.** Je Plan eine Karte, ein Symbol in der
+  Titelleiste von Odoo (läuft, wird übertragen, wird getestet, OK oder
+  Fehler – mit Link zum Lauf) und alle Wiederherstellungstests mit ihren
+  Berichten in einer Liste. Die Ansichten lassen sich in *Mein Dashboard*
+  von Odoo legen.
 * **Offenes Format** mit Testvektoren: [docs/FORMAT.md](docs/FORMAT.md).
 
 ## Unterstützte Umgebungen

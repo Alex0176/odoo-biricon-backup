@@ -5,7 +5,7 @@ Filestore, Addons und Konfiguration. Die Sicherung läuft als eigener Prozess,
 nie in einem Odoo-Worker, und weicht der laufenden Instanz aus, statt sie zu
 blockieren.
 
-Dieses Handbuch gilt für das Modul `biricon_backup` in der Version 19.0.2.1.1
+Dieses Handbuch gilt für das Modul `biricon_backup` in der Version 19.0.2.2.0
 (Stand Dezember 2026). Es gibt es auch als PDF:
 [Deutsch](Biricon-Backup-Handbuch-DE.pdf) · [English](Biricon-Backup-Manual-EN.pdf).
 
@@ -234,8 +234,15 @@ Anmeldeseite, die mit einem Fehler antwortet, wird als eigene Prüfung
 Systempakete werden zuverlässig erkannt. An der Datenbank ändert sich
 nichts, ein `-u` ist nicht nötig.
 
-Danach gibt es das Menü **Backup** mit *Übersicht*, *Läufe*, *Stände*,
-*Wiederherstellen*, *Biricon Cloud* und *Konfiguration* (*Repository
+**19.0.2.2.0** bringt das Dashboard, das Menü *Wiederherstellungstests* mit
+den Berichten und das Status-Symbol in der Titelleiste (Abschnitt 10). Die
+Ergebnisse eines Wiederherstellungstests kommen nicht mehr erst mit dem
+stündlichen Abgleich an, sondern innerhalb weniger Minuten. Dateien
+austauschen, `-u biricon_backup`, Odoo neu starten; es gibt keine
+Datenmigration.
+
+Danach gibt es das Menü **Backup** mit *Dashboard*, *Läufe*, *Stände*,
+*Wiederherstellungstests*, *Wiederherstellen*, *Biricon Cloud* und *Konfiguration* (*Repository
 einrichten*, *Ziele*, *Repositorys*).
 
 ## 4. Einrichtung Schritt für Schritt
@@ -935,9 +942,44 @@ vereinbarte Aufbewahrung an.
 
 ## 10. Überwachung und Benachrichtigung
 
-* **Übersicht.** *Backup → Übersicht* zeigt je Plan den Zustand, Zeitpunkt,
-  Dauer und Größe des letzten Laufs, die Deduplizierungsquote, die
-  Erfolgsquote, den Stand der 3-2-1-Regel und den nächsten geplanten Lauf.
+* **Dashboard.** *Backup → Dashboard* zeigt je Plan eine Karte: Zustand,
+  Zeitpunkt, Dauer und Größe des letzten Laufs, die Deduplizierungsquote,
+  die Erfolgsquote, den Stand der 3-2-1-Regel und den nächsten geplanten
+  Lauf. Ist der Wiederherstellungstest der Biricon Cloud gebucht, stehen
+  darunter die drei Aussagen des letzten Tests samt Wiederherstellungszeit;
+  *Bericht* lädt den signierten PDF-Bericht, *Tests* öffnet die Testreihe,
+  *Läufe* die Läufe des Plans.
+
+![Dashboard: Karte eines Plans mit letztem Lauf, den drei Aussagen des Wiederherstellungstests und den Schaltflächen Bericht, Tests und Läufe](img/dashboard-de.png)
+
+* **Symbol in der Titelleiste.** Neben dem Nachrichten- und dem
+  Aktivitäten-Symbol steht ein Schild mit dem Zustand der Sicherungen:
+  **Läuft**, **Wird übertragen** (mit Fortschritt), **Wird getestet**,
+  **OK** – oder ein roter Punkt bei einem Fehler. Ein Klick öffnet die Liste
+  der Pläne mit ihrem Zustand; ein Klick auf einen Plan führt zum
+  zugehörigen Lauf oder Test, bei einem Fehler also direkt zu dem Lauf, der
+  fehlgeschlagen ist. Das Symbol sehen nur Benutzer mit Zugriff auf die
+  Sicherungen, und erst, wenn ein Plan gelaufen ist.
+
+![Symbol in der Titelleiste in drei Zuständen: wird übertragen, wird getestet, OK und getestet](img/titelleiste-de.png)
+
+* **Wiederherstellungstests und Berichte.** *Backup →
+  Wiederherstellungstests* listet jeden Test der Biricon Cloud mit Ergebnis,
+  den drei Aussagen, Ende des Tests, Wiederherstellungszeit und Zahl der
+  Bildschirmfotos; *Bericht (PDF)* in der Zeile lädt den Bericht. Filter:
+  bestanden, fehlgeschlagen oder ausgefallen, geplant oder laufend, mit
+  Bericht; die Diagrammansicht zeigt die Wiederherstellungszeit im Verlauf.
+  Die Berichte enthalten Bildschirmfotos mit Geschäftsdaten und lassen sich
+  deshalb nur von Benutzern öffnen, die Backups verwalten dürfen.
+
+![Liste der Wiederherstellungstests mit Ergebnis, den drei Aussagen, Wiederherstellungszeit und Bericht als PDF](img/wiederherstellungstests-de.png)
+
+* **In das eigene Dashboard legen.** Das Dashboard, die Liste und das
+  Diagramm der Wiederherstellungstests sowie das Diagramm der Läufe lassen
+  sich in *Dashboards → Mein Dashboard* von Odoo aufnehmen: Ansicht öffnen,
+  Filter wählen, dann im Menü neben dem Suchfeld *Favoriten → Zu meinem
+  Dashboard hinzufügen*. Dafür muss in Odoo die App *Dashboards* (`board`)
+  installiert sein; das Modul selbst braucht sie nicht.
 * **Benachrichtigen.** Am Plan tragen Sie unter *Benachrichtigen* die
   Benutzer ein, die Meldungen bekommen. Meldungen sind interne Aktivitäten
   und Notizen am Plan; das Modul schreibt nie an Ihre Kunden.
@@ -1043,8 +1085,11 @@ enthält Bildschirmfotos mit Geschäftsdaten. Die Einwilligung ist widerrufbar.
    Protokoll. Ohne hinterlegten Schlüssel findet kein Test statt.
 3. **Widerrufen.** *Schlüssel für den Wiederherstellungstest widerrufen* am
    Repository löscht das Siegel auf dem Server sofort.
-4. **Berichte.** Mit dem stündlichen Abgleich (oder *Status aktualisieren*)
-   holt das Modul die Testreihe. Am Repository und in der Übersicht der Pläne
+4. **Berichte.** Solange nach einer Sicherung ein Testergebnis aussteht,
+   fragt das Modul alle fünf Minuten nach, sonst mit dem stündlichen
+   Abgleich (oder *Status aktualisieren*). Alle Tests mit ihren Berichten
+   stehen unter *Backup → Wiederherstellungstests*. Am Repository und im
+   Dashboard
    stehen drei Aussagen mit Status und Beleg – **Backup hat funktioniert**,
    **Backup wurde getestet**, **Backup ist aktuell** –, dazu Beginn und Ende
    des Tests, die Wiederherstellungszeit und die Gesamtdauer; darunter der

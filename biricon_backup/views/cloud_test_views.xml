@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cloud_test_view_list" model="ir.ui.view">
+        <field name="name">biricon.backup.cloud.test.list</field>
+        <field name="model">biricon.backup.cloud.test</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="state in ('fehlgeschlagen', 'ausgefallen')"
+                  decoration-muted="state == 'geplant'" decoration-info="state == 'laeuft'">
+                <field name="stand"/>
+                <field name="repository_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'bestanden'"
+                       decoration-danger="state in ('fehlgeschlagen', 'ausgefallen')"
+                       decoration-info="state == 'laeuft'"/>
+                <field name="works_state" widget="badge" decoration-success="works_state == 'ok'"
+                       decoration-warning="works_state == 'gelb'" decoration-danger="works_state == 'rot'" optional="show"/>
+                <field name="tested_state" widget="badge" decoration-success="tested_state == 'ok'"
+                       decoration-warning="tested_state == 'gelb'" decoration-danger="tested_state == 'rot'" optional="show"/>
+                <field name="current_state" widget="badge" decoration-success="current_state == 'ok'"
+                       decoration-warning="current_state == 'gelb'" decoration-danger="current_state == 'rot'" optional="show"/>
+                <field name="test_end"/>
+                <field name="restore_display"/>
+                <field name="restore_s" optional="hide" avg="Average"/>
+                <field name="photos" optional="show"/>
+                <field name="proof_state" optional="hide"/>
+                <field name="reason" optional="hide"/>
+                <field name="snapshot_uid" optional="hide"/>
+                <field name="has_pdf" column_invisible="1"/>
+                <button name="action_report" type="object" string="Report (PDF)" icon="fa-file-pdf-o"
+                        invisible="not has_pdf" groups="biricon_backup.group_backup_manager"/>
+            </list>
+        </field>
+    </record>
+    <record id="cloud_test_view_search" model="ir.ui.view">
+        <field name="name">biricon.backup.cloud.test.search</field>
+        <field name="model">biricon.backup.cloud.test</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="repository_id"/>
+                <field name="snapshot_uid"/>
+                <filter name="bestanden" string="Passed" domain="[('state', '=', 'bestanden')]"/>
+                <filter name="problem" string="Failed or Missed" domain="[('state', 'in', ('fehlgeschlagen', 'ausgefallen'))]"/>
+                <filter name="offen" string="Scheduled or Running" domain="[('state', 'in', ('geplant', 'laeuft'))]"/>
+                <separator/>
+                <filter name="mit_bericht" string="With Report" domain="[('pdf_name', '!=', False), ('report_deleted', '=', False)]"/>
+                <filter name="g_repo" string="Repository" context="{'group_by': 'repository_id'}"/>
+                <filter name="g_state" string="Result" context="{'group_by': 'state'}"/>
+                <filter name="g_monat" string="Month" context="{'group_by': 'stand:month'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="cloud_test_view_graph" model="ir.ui.view">
+        <field name="name">biricon.backup.cloud.test.graph</field>
+        <field name="model">biricon.backup.cloud.test</field>
+        <field name="arch" type="xml">
+            <graph string="Restore Time" type="line" sample="1">
+                <field name="stand" interval="day"/>
+                <field name="repository_id"/>
+                <field name="restore_s" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_cloud_test" model="ir.actions.act_window">
+        <field name="name">Restore Tests</field>
+        <field name="res_model">biricon.backup.cloud.test</field>
+        <field name="view_mode">list,graph,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No restore test yet</p>
+            <p>The restore test is an extra of the Biricon Cloud: after a backup the snapshot is restored in the test environment of the provider, Odoo is started as a neutralised copy and checked. Every test is listed here with its signed report.</p>
+        </field>
+    </record>
+</odoo>

@@ -5,3 +5,4 @@ from . import test_odoo
 from . import test_odoo_stufe2
 from . import test_odoo_v21
 from . import test_odoo_befehl
+from . import test_odoo_dashboard
