@@ -44,7 +44,7 @@
 set -Eeuo pipefail
 umask 077
 
-VERSION="19.0.2.1.0"
+VERSION="19.0.2.1.1"
 SELBST="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WURZEL="${RESTORE_ROOT:-}"
 TESTMODUS=0

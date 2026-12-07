@@ -3,7 +3,7 @@
     "name": "Biricon Backup",
     "summary": "Encrypted, deduplicated backups of database, filestore, addons and "
                "configuration that never block the running instance",
-    "version": "19.0.2.1.0",
+    "version": "19.0.2.1.1",
     "category": "Administration",
     "author": "Biricon IT Services GmbH",
     "website": "https://www.biricon.eu",

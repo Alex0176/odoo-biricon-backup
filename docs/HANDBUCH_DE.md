@@ -5,7 +5,7 @@ Filestore, Addons und Konfiguration. Die Sicherung läuft als eigener Prozess,
 nie in einem Odoo-Worker, und weicht der laufenden Instanz aus, statt sie zu
 blockieren.
 
-Dieses Handbuch gilt für das Modul `biricon_backup` in der Version 19.0.2.1.0
+Dieses Handbuch gilt für das Modul `biricon_backup` in der Version 19.0.2.1.1
 (Stand Dezember 2026). Es gibt es auch als PDF:
 [Deutsch](Biricon-Backup-Handbuch-DE.pdf) · [English](Biricon-Backup-Manual-EN.pdf).
 
@@ -224,6 +224,15 @@ Empfohlen ist, Odoo nach der Installation neu zu starten.
 starten. Es gibt keine Datenmigration; bestehende Pläne bekommen die Option
 *Alle Addons-Pfade der Konfiguration* eingeschaltet. Stände älterer Versionen
 bleiben lesbar und wiederherstellbar.
+
+**19.0.2.1.1** ändert nur die Wiederherstellung eines ganzen Servers
+(`restore_server.sh` und die Programme `biricon-restore`): Der Port des
+wiederhergestellten Dienstes kommt aus der gesicherten Dienst-Unit und der
+`odoo.conf` statt aus dem Prozess, der die Sicherung gestartet hat; eine
+Anmeldeseite, die mit einem Fehler antwortet, wird als eigene Prüfung
+(`login_page`) gemeldet statt als Dienst, der nicht antwortet; fehlende
+Systempakete werden zuverlässig erkannt. An der Datenbank ändert sich
+nichts, ein `-u` ist nicht nötig.
 
 Danach gibt es das Menü **Backup** mit *Übersicht*, *Läufe*, *Stände*,
 *Wiederherstellen*, *Biricon Cloud* und *Konfiguration* (*Repository

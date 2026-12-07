@@ -4,7 +4,7 @@ Encrypted, deduplicated backups of an Odoo 19 instance: database, filestore,
 addons and configuration. The backup runs as its own process, never inside
 an Odoo worker, and gives way to the running instance instead of blocking it.
 
-This manual covers the module `biricon_backup`, version 19.0.2.1.0 (as of
+This manual covers the module `biricon_backup`, version 19.0.2.1.1 (as of
 December 2026). It is also available as a PDF:
 [English](Biricon-Backup-Manual-EN.pdf) · [Deutsch](Biricon-Backup-Handbuch-DE.pdf).
 
@@ -217,6 +217,14 @@ Odoo after the installation is recommended.
 Odoo. There is no data migration; existing plans get the option *All Addons
 Paths of the Configuration* switched on. Snapshots of older versions stay
 readable and restorable.
+
+**19.0.2.1.1** changes the restore of a whole server only
+(`restore_server.sh` and the programs `biricon-restore`): the port of the
+restored service is taken from the stored service unit and `odoo.conf`
+instead of the process that ran the backup, a login page that answers with
+an error is reported as a check of its own (`login_page`) instead of as a
+service that does not answer, and missing system packages are recognised
+reliably. Nothing changes in the database; `-u` is not needed.
 
 ## 4. Setting up, step by step
 
