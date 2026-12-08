@@ -5,7 +5,7 @@ Filestore, Addons und Konfiguration. Die Sicherung läuft als eigener Prozess,
 nie in einem Odoo-Worker, und weicht der laufenden Instanz aus, statt sie zu
 blockieren.
 
-Dieses Handbuch gilt für das Modul `biricon_backup` in der Version 19.0.2.2.0
+Dieses Handbuch gilt für das Modul `biricon_backup` in der Version 19.0.2.3.0
 (Stand Dezember 2026). Es gibt es auch als PDF:
 [Deutsch](Biricon-Backup-Handbuch-DE.pdf) · [English](Biricon-Backup-Manual-EN.pdf).
 
@@ -240,6 +240,18 @@ Ergebnisse eines Wiederherstellungstests kommen nicht mehr erst mit dem
 stündlichen Abgleich an, sondern innerhalb weniger Minuten. Dateien
 austauschen, `-u biricon_backup`, Odoo neu starten; es gibt keine
 Datenmigration.
+
+**19.0.2.3.0** meldet Änderungen an einem Sicherungsplan (Intervall,
+Zeitfenster, Pause, Überwachung) innerhalb einer Minute an die Überwachung,
+sodass die Frist des Plans der Änderung folgt. Der Sicherungswächter kennt
+nun den Namen seines eigenen Dumps und kann nie mit einer leeren Namensliste
+fragen; seine Abfrage läuft in einem Sicherungspunkt, der den Schnappschuss
+des Dumps nicht mehr zerstören kann. Die Zeilenstichprobe des
+Wiederherstellungstests überspringt Tabellen, die Odoo beim Neutralisieren
+einer Kopie leert (z. B. Push-Geräte, wartende Mails); daran scheiterte eine
+korrekte Wiederherstellung an der Schlussprüfung. Dateien austauschen,
+`-u biricon_backup`, Odoo neu starten; es gibt keine Datenmigration.
+Laufende Sicherungen und Tests sind vom Update nicht betroffen.
 
 Danach gibt es das Menü **Backup** mit *Dashboard*, *Läufe*, *Stände*,
 *Wiederherstellungstests*, *Wiederherstellen*, *Biricon Cloud* und *Konfiguration* (*Repository

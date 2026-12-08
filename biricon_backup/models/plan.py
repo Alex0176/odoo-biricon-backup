@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+import hashlib
+import json
 import logging
 import os
+import time
 import uuid
 from datetime import timedelta
 
@@ -300,6 +303,35 @@ class BackupPlan(models.Model):
         self.ensure_one()
         return max(1, int(round(max(1, self.interval_number) * INTERVALL[self.interval_type])))
 
+    def _toleranz_stunden(self):
+        """Hours after one interval until the monitoring calls the plan overdue.
+
+        It follows the plan's own "overdue after" setting, but never less than the width of the time
+        window: a run at the start of the window on one day and at its end on the next is no delay."""
+        self.ensure_one()
+        intervall = self._intervall_stunden()
+        toleranz = self.overdue_hours - intervall if self.overdue_hours > intervall else max(1, intervall // 4)
+        a, b = self.window_start or 0.0, self.window_end or 24.0
+        if not ((a <= 0 and b >= 24) or a == b):
+            toleranz = max(toleranz, int(-(-((b - a) % 24) // 1)))
+        return max(1, min(24 * 366, toleranz))
+
+    def _naechster_start(self):
+        """When the plan can start next: the planned date, moved to the next moment inside the window."""
+        self.ensure_one()
+        if not self.next_run:
+            return False
+        zeit = max(self.next_run, fields.Datetime.now())
+        for _i in range(8 * 24 * 4):                       # quarter hours, a week and a bit
+            if self._im_fenster(zeit):
+                return zeit
+            zeit += timedelta(minutes=15)
+        return self.next_run
+
+    def _naechster_start_text(self):
+        start = self._naechster_start()
+        return P.zeit_text(start.timestamp()) if start else None
+
     def _im_fenster(self, jetzt):
         """``jetzt``: naive UTC datetime. The window is in the plan's time zone."""
         self.ensure_one()
@@ -352,8 +384,8 @@ class BackupPlan(models.Model):
         return {"senden": senden, "url": konto.server_url, "server_id": konto.server_id or None,
                 "instanz_id": konto.instance_uid or None,
                 "intervall_stunden": self._intervall_stunden(),
-                "toleranz_stunden": max(1, min(24, self._intervall_stunden() // 4)),
-                "naechster_lauf": P.zeit_text(self.next_run.timestamp()) if self.next_run else None,
+                "toleranz_stunden": self._toleranz_stunden(),
+                "naechster_lauf": self._naechster_start_text(),
                 "ueberwachung": bool(cloud or self.monitoring)}
 
     def _job(self, run, kind):
@@ -522,6 +554,83 @@ class BackupPlan(models.Model):
         return {"type": "ir.actions.act_window", "name": _("Runs"), "res_model": "biricon.backup.run",
                 "view_mode": "list,form", "domain": bereich}
 
+    # -- report of plan changes to the monitoring (protocol 7a)
+
+    PLAN_FELDER = ("name", "active", "interval_number", "interval_type", "window_start", "window_end",
+                   "tz", "overdue_hours", "suspended_until", "monitoring", "repository_id")
+
+    def write(self, vals):
+        res = super().write(vals)
+        if any(f in vals for f in self.PLAN_FELDER) and not self.env.context.get("bb_kein_planbericht"):
+            cron = self.env.ref("biricon_backup.cron_tick", raise_if_not_found=False)
+            if cron:
+                cron.sudo()._trigger()          # the change goes to the centre within a minute
+        return res
+
+    def _plan_nutzlast(self, konto):
+        self.ensure_one()
+        cloud = self.repository_id.destination_id.type == "cloud"
+        jetzt = fields.Datetime.now()
+        pausiert = bool(self.suspended_until and self.suspended_until > jetzt)
+        return {"plan_id": self.plan_uid, "plan_name": (self.name or "")[:64],
+                "intervall_stunden": self._intervall_stunden(), "toleranz_stunden": self._toleranz_stunden(),
+                "aktiv": bool(self.active and not pausiert), "ueberwachung": bool(cloud or self.monitoring),
+                "naechster_lauf": self._naechster_start_text()}
+
+    @api.model
+    def _plan_melden(self):
+        """Tell the monitoring about a changed plan, so that it does not keep the old schedule until the
+        next run. Never raises: the backup must not depend on this."""
+        konto = self.env["biricon.backup.cloud.account"].sudo()._konto()
+        if not (konto.instance_uid and konto.state == "aktiv" and konto.server_url):
+            return 0
+        param = self.env["ir.config_parameter"].sudo()
+        if param.get_param("biricon_backup.neutralisiert") == "1":
+            return 0
+        jetzt = time.time()
+        offen = []
+        for plan in self.sudo().with_context(active_test=False).search([("plan_uid", "!=", False)]):
+            cloud = plan.repository_id.destination_id.type == "cloud"
+            if not (plan.last_run_id and (cloud or plan.monitoring)):
+                continue
+            nutzlast = plan._plan_nutzlast(konto)
+            stand = {k: v for k, v in nutzlast.items() if k != "naechster_lauf"}
+            pruef = hashlib.sha1(json.dumps(stand, sort_keys=True).encode()).hexdigest()
+            schluessel = "biricon_backup.plan_gemeldet.%s" % plan.id
+            try:
+                alt = json.loads(param.get_param(schluessel) or "{}")
+            except ValueError:
+                alt = {}
+            if alt.get("h") == pruef or (alt.get("wieder") or 0) > jetzt:
+                continue
+            offen.append((schluessel, pruef, nutzlast))
+        if not offen:
+            return 0
+        gemeldet = 0
+        try:
+            client = konto._client(timeout=15, versuche=1)
+            try:
+                if not client.faehig("plan_aendern"):
+                    for schluessel, pruef, _n in offen:        # an older centre: ask again in a day
+                        param.set_param(schluessel, json.dumps({"wieder": jetzt + 86400}))
+                    return 0
+                for schluessel, pruef, nutzlast in offen:
+                    try:
+                        client.signiert("POST", "/plan", nutzlast)
+                        param.set_param(schluessel, json.dumps({"h": pruef}))
+                        gemeldet += 1
+                    except P.ServerFehler as e:
+                        if e.server_code == "plan_unbekannt":      # not reported to the centre yet
+                            param.set_param(schluessel, json.dumps({"wieder": jetzt + 3600}))
+                        else:
+                            param.set_param(schluessel, json.dumps({"wieder": jetzt + 1800}))
+                            _logger.warning("biricon_backup: plan change not reported: %s", e.server_code)
+            finally:
+                client.schliessen()
+        except (UserError, P.BackupFehler, OSError, ValueError) as e:
+            _logger.info("biricon_backup: plan change cannot be reported now (%s)", type(e).__name__)
+        return gemeldet
+
     # -- crons (short: start and read only)
 
     @api.model
@@ -548,6 +657,10 @@ class BackupPlan(models.Model):
             except Exception:
                 _logger.exception("biricon_backup: plan %s could not be started", plan.id)
         self._tests_nachlesen()         # last: a slow server must not delay the start of a plan
+        try:
+            self._plan_melden()
+        except Exception:               # noqa: BLE001 -- a report must never stop the cron
+            _logger.exception("biricon_backup: report of plan changes failed")
         return True
 
     @api.model

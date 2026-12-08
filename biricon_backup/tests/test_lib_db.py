@@ -349,6 +349,40 @@ class TestWaechter(DbFall):
         self.assertEqual(e2["status"], "ok", e2["log"])
         self.assertLess(e2["bericht"]["chunks_neu"], e2["bericht"]["chunks_gesamt"])
 
+    def test_waechter_kennt_den_namen_und_zerstoert_den_schnappschuss_nie(self):
+        """The guard may tick before pg_dump has started: the name of the dump is fixed with the run,
+        and even a failing guard query must leave the snapshot transaction alone."""
+        lauf = L.Lauf(self.job("voll"))
+        self.assertTrue(lauf.dump_name.startswith("bbackup-dump-") and len(lauf.dump_name) > 13)
+        s = Q.PgSitzung(self.db)
+        try:
+            s.schnappschuss()
+            self.assertEqual(s.wartende([lauf.dump_name]), 0)
+            with self.assertRaises(P.BackupFehler):
+                s.wartende([])                      # no name: refused, not guessed
+            echt = s.wert
+            s.wert = lambda sql: echt("SELECT no_such_column_xyz") if "pg_blocking_pids" in sql else echt(sql)
+            with self.assertRaises(P.BackupFehler):
+                s.wartende([lauf.dump_name])
+            s.wert = echt
+            self.assertEqual(s.wert("SELECT count(*) FROM klein"), "500", "the snapshot transaction survived")
+            self.assertEqual(s.wartende([lauf.dump_name]), 0)
+        finally:
+            s.schliessen()
+
+    def test_stichprobe_zaehlt_keine_tabellen_die_die_neutralisierung_leert(self):
+        """A neutralised test copy has no push devices: counting them would fail every restore test."""
+        psql(self.db, "CREATE TABLE mail_push_device (id serial PRIMARY KEY, v text); "
+                      "INSERT INTO mail_push_device (v) VALUES ('a'), ('b')")
+        s = Q.PgSitzung(self.db)
+        try:
+            s.schnappschuss()
+            namen = [e["t"] for e in Q.zeilen_stichprobe(s, (), hoechstens=200)]
+        finally:
+            s.schliessen()
+        self.assertTrue(namen)
+        self.assertNotIn("mail_push_device", namen)
+
     def test_a13_hoechstdauer(self):
         p, status, ergebnis = self.prozess(self.job("voll", bandbreite_kib_s=100, max_stunden=6.0 / 3600))
         self.assertEqual(p.wait(90), 3)

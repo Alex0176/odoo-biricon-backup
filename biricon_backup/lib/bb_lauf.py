@@ -273,6 +273,9 @@ class Lauf:
         self._ende = threading.Event()
         self._haupt = threading.current_thread()
         self.sitzung = self.dump = self.schreiber = self.ziel = self.drossel = None
+        # the name of our pg_dump is fixed with the run, long before pg_dump exists: the guard
+        # must always know whom it must not count as a foreign session
+        self.dump_name = "bbackup-dump-%s" % self.lauf_id[:8]
         self.prio = {}
         self.bericht_extra = {}
         self._swap = []
@@ -382,7 +385,7 @@ class Lauf:
                 if s is not None and getattr(s, "snapshot_id", None) \
                         and n % max(1, int(self.g["waechter_s"])) == 0 and not self.abbruch_code:
                     try:
-                        wartet = s.wartende([self.dump.anwendung] if self.dump else [])
+                        wartet = s.wartende([self.dump_name])
                     except P.BackupFehler:
                         wartet = 0
                     if wartet:
@@ -716,7 +719,7 @@ class Lauf:
                 del eintraege
             # 4 dump with exactly this snapshot
             self.phase_setzen("datenbank", 50)
-            self.dump = Q.DbStrom(db, s.snapshot_id, env, "bbackup-dump-%s" % self.lauf_id[:8],
+            self.dump = Q.DbStrom(db, s.snapshot_id, env, self.dump_name,
                                   q.get("ohne_daten") or (), int(self.g["lock_wait_s"]), self.takt)
             cids = w.strom(self.dump.chunks(repo.chunker))
             dump, self.dump = self.dump, None

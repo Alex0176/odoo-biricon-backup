@@ -23,7 +23,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_URL = "https://github.com/Alex0176/odoo-biricon-backup"
 BLOB = REPO_URL + "/blob/19.0/docs/"
-VERSION = "19.0.2.2.0"
+VERSION = "19.0.2.3.0"
 
 LANGS = {
     "de": {"src": "HANDBUCH_DE.md", "pdf": "Biricon-Backup-Handbuch-DE.pdf", "title": "Biricon Backup",

@@ -4,7 +4,7 @@ Encrypted, deduplicated backups of an Odoo 19 instance: database, filestore,
 addons and configuration. The backup runs as its own process, never inside
 an Odoo worker, and gives way to the running instance instead of blocking it.
 
-This manual covers the module `biricon_backup`, version 19.0.2.2.0 (as of
+This manual covers the module `biricon_backup`, version 19.0.2.3.0 (as of
 December 2026). It is also available as a PDF:
 [English](Biricon-Backup-Manual-EN.pdf) · [Deutsch](Biricon-Backup-Handbuch-DE.pdf).
 
@@ -231,6 +231,17 @@ reports and the status symbol in the title bar (section 10). The result of
 a restore test no longer arrives with the hourly sync only, but within a
 few minutes. Replace the files, `-u biricon_backup`, restart Odoo; there is
 no data migration.
+
+**19.0.2.3.0** reports changes of a backup plan (interval, window, pause,
+monitoring) to the monitoring within a minute, so the deadline of the plan
+follows the change. The backup guard now knows the name of its own dump, so
+it can never wait on an empty list of names, and its query runs in a
+savepoint that cannot destroy the snapshot of the dump. The row-count sample
+of the restore test skips tables that Odoo empties when a copy is
+neutralised (e.g. push devices, queued mails), which made a correct restore
+fail the final check. Replace the files, `-u biricon_backup`, restart Odoo;
+there is no data migration. Backups and restore tests running before the
+update are not affected.
 
 ## 4. Setting up, step by step
 

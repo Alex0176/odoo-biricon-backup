@@ -128,18 +128,27 @@ class PgSitzung:
         """Longest time (s) any session of this database has been waiting for a
         lock held by this session or by a session with one of the given
         application names (our pg_dump)."""
+        if not anwendungen:
+            raise P.Endgueltig("guard without the name of our dump", code="pg_dump_fehler")
         namen = ",".join("'%s'" % a.replace("'", "") for a in anwendungen)
         seit = ("(SELECT min(l.waitstart) FROM pg_locks l WHERE l.pid = a.pid AND NOT l.granted)"
                 if self.server_version >= 140000 else "a.query_start")
         # inside a transaction pg_stat_activity is frozen at its first use
         self.abfrage("SELECT pg_stat_clear_snapshot()")
-        v = self.wert(
-            "SELECT coalesce(max(extract(epoch from clock_timestamp() - coalesce(%s, a.query_start))), 0)::int "
-            "FROM pg_stat_activity a WHERE a.wait_event_type = 'Lock' "
-            "AND a.datname = current_database() AND EXISTS ("
-            " SELECT 1 FROM unnest(pg_blocking_pids(a.pid)) b(pid) "
-            " JOIN pg_stat_activity d ON d.pid = b.pid "
-            " WHERE d.pid = pg_backend_pid() OR d.application_name IN (%s))" % (seit, namen))
+        # a failing guard query must never end the snapshot transaction: the savepoint takes the error
+        self.abfrage("SAVEPOINT bb_waechter")
+        try:
+            v = self.wert(
+                "SELECT coalesce(max(extract(epoch from clock_timestamp() - coalesce(%s, a.query_start))), 0)::int "
+                "FROM pg_stat_activity a WHERE a.wait_event_type = 'Lock' "
+                "AND a.datname = current_database() AND EXISTS ("
+                " SELECT 1 FROM unnest(pg_blocking_pids(a.pid)) b(pid) "
+                " JOIN pg_stat_activity d ON d.pid = b.pid "
+                " WHERE d.pid = pg_backend_pid() OR d.application_name IN (%s))" % (seit, namen))
+        except P.BackupFehler:
+            self.abfrage("ROLLBACK TO SAVEPOINT bb_waechter")
+            raise
+        self.abfrage("RELEASE SAVEPOINT bb_waechter")
         return int(v or 0)
 
     def schliessen(self):
@@ -508,7 +517,9 @@ def python_pakete():
 KERN_TABELLEN = ("res_users", "res_partner", "res_company", "ir_module_module", "ir_model",
                  "ir_model_fields", "ir_attachment", "ir_ui_view", "res_groups", "ir_cron")
 # changed by a neutralisation or by Odoo itself between dump and count
-NIE_ZAEHLEN = ("ir_config_parameter", "ir_logging", "bus_bus", "ir_cron_trigger", "ir_cron_progress")
+NIE_ZAEHLEN = ("ir_config_parameter", "ir_logging", "bus_bus", "ir_cron_trigger", "ir_cron_progress",
+               # emptied by the neutralize.sql of Odoo: a neutralised test copy has none of them
+               "mail_push", "mail_push_device", "mail_mail", "certificate_certificate")
 
 
 def zeilen_stichprobe(sitzung, ohne_daten=(), hoechstens=12, zeilen_max=200000):

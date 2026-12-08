@@ -36,7 +36,7 @@ GRENZEN = {"chunk_max_bytes": 8388608, "has_max": 1000, "refs_max_bytes": 671088
 # protocol extensions (PROTOKOLL_v1_ERWEITERUNG.md) this fake can speak; a test
 # switches them on with FakeCloud(faehigkeiten=ERWEITERUNGEN)
 ERWEITERUNGEN = ["stapel_upload", "upload_dienst", "bandbreite_profil",
-                 "unveraenderlich", "zweitstandort", "repo_status"]
+                 "unveraenderlich", "zweitstandort", "repo_status", "plan_aendern"]
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 BEFUNDE_ROT = {"lauf_fehlgeschlagen", "lauf_abgebrochen", "pg_dump_fehler", "commit_fehlt",
                "pruefung_fehlgeschlagen", "wiederherstellung_fehlgeschlagen", "filestore_beschaedigt"}
@@ -58,6 +58,7 @@ class FakeCloud:
         self.daten_httpd = None
         self.unveraenderlich_tage = 0   # E8.2
         self.berichte_roh = {}          # lauf_id -> dict as received
+        self.plan_meldungen = []        # bodies of POST /plan, in the order received
         self.server_id = server_id
         self.seed = server_seed
         self.pub = P.pub_roh(server_seed)
@@ -463,6 +464,12 @@ class _Handler(BaseHTTPRequestHandler):
             return self._sitzung(inst, self._json(body))
         if (methode, pfad) == ("POST", "/bericht"):
             return self._bericht(inst, body)
+        if (methode, pfad) == ("POST", "/plan") and "plan_aendern" in self.c.faehigkeiten:
+            d = self._json(body)
+            if not P.RE_UUID.match(str(d.get("plan_id") or "")):
+                raise Antwort(400, "ungueltig", feld="plan_id")
+            self.c.plan_meldungen.append(d)
+            return self._senden(200, {"plan": "ok"})
         raise Antwort(404, "unbekannt")
 
     def _kopplung(self):

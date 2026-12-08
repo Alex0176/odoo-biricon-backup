@@ -430,3 +430,59 @@ class TestCloudStufe2(BackupFall):
         self.warte(restore2, 300)
         self.assertEqual(restore2.state, "fehler", restore2.log)
         self.assertEqual(datenbanken(name2), [])
+
+
+@tagged("post_install", "-at_install", "biricon_backup")
+class TestPlanMeldung(TestCloudStufe2):
+    # runs the tests of its parent once more; harmless and fast
+    """A changed plan reaches the monitoring at once; the next start respects the time window."""
+
+    def test_naechster_start_und_toleranz(self):
+        _konto, _repo, plan = self.cloud_einrichten()
+        plan.write({"tz": "UTC", "interval_number": 1, "interval_type": "days", "overdue_hours": 26,
+                    "window_start": 0.0, "window_end": 24.0})
+        self.assertEqual(plan._toleranz_stunden(), 2, "26 h minus 24 h")
+        plan.overdue_hours = 20
+        self.assertEqual(plan._toleranz_stunden(), 6, "without a usable setting: a quarter of the interval")
+        plan.overdue_hours = 26
+        jetzt = fields.Datetime.now()
+        anfang = float((jetzt.hour + 3) % 24)
+        plan.write({"window_start": anfang, "window_end": (anfang + 2.0) % 24 or 24.0,
+                    "next_run": jetzt - timedelta(hours=1)})
+        self.assertEqual(plan._toleranz_stunden(), 2, "never less than the width of the window")
+        plan.window_end = (anfang + 4.0) % 24 or 24.0
+        self.assertEqual(plan._toleranz_stunden(), 4)
+        start = plan._naechster_start()
+        self.assertTrue(plan._im_fenster(start) and jetzt < start <= jetzt + timedelta(hours=4), start)
+        bericht = plan._bericht_teil()
+        self.assertEqual(bericht["toleranz_stunden"], 4)
+        self.assertIsNotNone(bericht["naechster_lauf"])
+        plan.write({"window_start": 0.0, "window_end": 24.0})
+        self.assertLessEqual(plan._naechster_start(), fields.Datetime.now() + timedelta(seconds=2))
+
+    def test_planaenderung_wird_gemeldet(self):
+        konto, repo, plan = self.cloud_einrichten()
+        plan.write({"tz": "UTC", "window_start": 0.0, "window_end": 24.0})
+        self.assertEqual(plan._plan_melden(), 0, "a plan that never ran is not known to the centre")
+        plan.last_run_id = self.env["biricon.backup.run"].create({
+            "plan_id": plan.id, "repository_id": repo.id, "kind": "voll", "state": "fertig"})
+        self.srv.plan_meldungen.clear()
+        self.assertEqual(plan._plan_melden(), 1)
+        erste = self.srv.plan_meldungen[-1]
+        self.assertEqual((erste["plan_id"], erste["intervall_stunden"], erste["aktiv"], erste["ueberwachung"]),
+                         (plan.plan_uid, plan._intervall_stunden(), True, True))
+        self.assertEqual(plan._plan_melden(), 0, "unchanged: nothing is sent again")
+        plan.write({"window_start": 1.0, "window_end": 5.0})
+        self.assertEqual(plan._plan_melden(), 1)
+        self.assertEqual(self.srv.plan_meldungen[-1]["toleranz_stunden"], 4)
+        plan.write({"suspended_until": fields.Datetime.now() + timedelta(days=2)})
+        self.assertEqual(plan._plan_melden(), 1)
+        self.assertFalse(self.srv.plan_meldungen[-1]["aktiv"], "a paused plan is not watched")
+        plan.write({"suspended_until": False})
+        self.assertEqual(plan._plan_melden(), 1)
+        self.assertTrue(self.srv.plan_meldungen[-1]["aktiv"])
+        plan.write({"active": False})
+        self.assertEqual(plan._plan_melden(), 1)
+        self.assertFalse(self.srv.plan_meldungen[-1]["aktiv"])
+        cron = self.env.ref("biricon_backup.cron_tick")
+        self.assertTrue(cron.sudo().active)

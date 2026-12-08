@@ -5,8 +5,8 @@
 # Python).  Usage:
 #
 #   packaging/smoke_test.sh <expected version> <command> [words of the command ...]
-#   packaging/smoke_test.sh 19.0.2.2.0 dist/biricon-restore
-#   packaging/smoke_test.sh 19.0.2.2.0 python3 packaging/biricon_restore.py
+#   packaging/smoke_test.sh 19.0.2.3.0 dist/biricon-restore
+#   packaging/smoke_test.sh 19.0.2.3.0 python3 packaging/biricon_restore.py
 #
 # Environment:
 #   SMOKE_TMP         folder for the test data (default: a new temporary folder, removed at the end)
