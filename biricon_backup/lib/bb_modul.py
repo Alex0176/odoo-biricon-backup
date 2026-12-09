@@ -29,7 +29,7 @@ POSITIVLISTE = (
     "qr_zubehoer", "helpdesk_mgmt_link_documents", "biricon_crash_report", "bmd_sync",
     "account_invoice_sepa_qr", "partner_archive_users", "web_app_company_icon", "website_page_cache",
     "document_number_prefix_year", "sale_product_set_layout", "qr_zubehoer_helpdesk",
-    "account_statement_import_paypal_api", "account_statement_matcher")
+    "account_statement_import_paypal_api", "account_statement_matcher", "snmp_monitoring")
 
 MAX_ARCHIV = 50 * 1024 * 1024
 MAX_ENTPACKT = 200 * 1024 * 1024
