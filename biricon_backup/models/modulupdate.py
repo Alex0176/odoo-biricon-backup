@@ -6,6 +6,7 @@ check and unpack an archive into a staging folder on request of an administrator
 optionally put the folder in place.  What it never does: install, ``-u``, restart, or
 write into an addons path without the second confirmation.
 """
+import ast
 import logging
 import os
 import re
@@ -80,10 +81,46 @@ class BackupModulUpdate(models.Model):
         return os.path.join(tools.config["data_dir"], "bb_module_neu")
 
     @api.model
+    def _fremdes_modul(self, name):
+        """True if the code of this module lives in an addons folder that is not the folder
+        managed by the module distribution: Odoo itself, OCA, anything put there by hand.
+        Such a name is never accepted from the centre - a signed archive must not be able to
+        replace "sale".  Names on the old list are exempt in M.namen_ok (they came by git)."""
+        try:
+            from odoo.modules.module import get_module_path
+            pfad = get_module_path(name, display_warning=False)
+        except Exception:  # noqa: BLE001
+            return True
+        if not pfad:
+            return False
+        eltern = os.path.realpath(os.path.dirname(os.path.realpath(pfad)))
+        ziel = self._parameter("modul_zielordner")
+        if ziel and os.path.realpath(ziel) == eltern:
+            return False
+        # put there by hand from the staging folder (no target folder configured), or by git:
+        # our own modules name Biricon as author in the manifest that is already on this disk
+        try:
+            with open(os.path.join(pfad, "__manifest__.py"), encoding="utf-8") as f:
+                autor = str(ast.literal_eval(f.read()).get("author") or "")
+        except Exception:  # noqa: BLE001
+            return True
+        return "biricon" not in autor.lower()
+
+    @api.model
+    def _name_ok(self, name, version=None):
+        return M.namen_ok(name, version, fremd=self._fremdes_modul)
+
+    @api.model
+    def _gemeldete_namen(self):
+        """Names whose installed version goes to the centre: the old list and whatever the
+        centre itself has offered this instance.  Never the whole module list of the instance."""
+        return list(set(M.POSITIVLISTE) | set(self.sudo().search([]).mapped("name")))
+
+    @api.model
     def _installierte_versionen(self):
-        """{name: latest_version} of the installed modules on the list. Only these go to the centre."""
+        """{name: latest_version} of the installed modules the centre knows about. Only these go to the centre."""
         zeilen = self.env["ir.module.module"].sudo().search_read(
-            [("name", "in", list(M.POSITIVLISTE)), ("state", "in", ("installed", "to upgrade"))],
+            [("name", "in", self._gemeldete_namen()), ("state", "in", ("installed", "to upgrade"))],
             ["name", "latest_version", "installed_version"])
         return {z["name"]: (z["latest_version"] or z["installed_version"] or "") for z in zeilen
                 if z["latest_version"] or z["installed_version"]}
@@ -128,8 +165,8 @@ class BackupModulUpdate(models.Model):
             if not isinstance(e, dict):
                 continue
             name, version = e.get("name"), e.get("version")
-            if not M.namen_ok(name, version):
-                continue            # never a name outside the list, whatever the centre says
+            if not self._name_ok(name, version):
+                continue            # never the name of a foreign module, whatever the centre says
             if serie and not str(version).startswith(serie + "."):
                 continue            # only the series of this Odoo
             alt = inst.get(name, "")
@@ -235,8 +272,9 @@ class BackupModulUpdate(models.Model):
         except M.ModulFehler:
             r.fehler = _("No release key is built into this version of the module; archives are refused.")
             return self._meldung(r.fehler, "danger")
-        if not M.namen_ok(r.name, r.verfuegbar):
-            r.write({"status": "abgelehnt", "fehler": _("Module not on the list.")})
+        if not self._name_ok(r.name, r.verfuegbar):
+            r.write({"status": "abgelehnt", "fehler": _(
+                "This name belongs to a module from another addons folder and is not accepted.")})
             return self._meldung(r.fehler, "danger")
         konto = self.env["biricon.backup.cloud.account"].sudo().search([("instance_uid", "!=", False)], limit=1)
         if not konto:

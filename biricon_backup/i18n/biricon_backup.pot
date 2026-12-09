@@ -2159,7 +2159,7 @@ msgstr ""
 #. module: biricon_backup
 #. odoo-python
 #: code:addons/biricon_backup/models/modulupdate.py:0
-msgid "Module not on the list."
+msgid "This name belongs to a module from another addons folder and is not accepted."
 msgstr ""
 
 #. module: biricon_backup

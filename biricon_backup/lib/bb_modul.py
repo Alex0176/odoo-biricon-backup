@@ -3,7 +3,7 @@
 
 The centre offers signed archives of Biricon modules.  This file decides whether
 a downloaded archive may be unpacked: SHA-256, Ed25519 signature against the
-built-in release key, name list, archive rules.  Nothing here installs,
+built-in release key, name rules, archive rules.  Nothing here installs,
 updates or restarts anything, and nothing is ever unpacked into an addons path.
 """
 import ast
@@ -23,13 +23,29 @@ from . import bb_proto as P
 RELEASE_PUB = "Iy7lcCBsvqrDYnRCvMmZ5adhPZD2VMmyTv81c2kLVEQ"
 RELEASE_KEY_ID = "57f48f68d1ce12dd"
 
-# Names this client accepts, whatever the centre says (stricter than the centre).
+# Until 2.4.1 this was a closed list: nothing else was accepted.  New modules appear all the
+# time, and every one of them needed a new version of this client on every instance first.
+# Since 2.4.2 the name is free; what protects an instance is
+#   * the Ed25519 signature of the release key (the private half is not on the centre),
+#   * the centre offering a module only to instances it is assigned to,
+#   * the administrator loading and installing by hand, and
+#   * the rule that a name whose code already lives in a FOREIGN addons folder (Odoo itself,
+#     OCA, anything that is neither in the managed folder nor a Biricon module) is refused - so a signed archive can never replace
+#     "sale" or "base".  That rule needs the addons paths and is applied by the Odoo model;
+#     GESPERRT is the same rule for callers without Odoo.
+# The old list remains as the names that are accepted although their code lives in another
+# addons folder (instances that got these modules by git before the distribution existed),
+# and as the names always reported to the centre.
 POSITIVLISTE = (
     "biricon_backup", "biricon_hardware_bridge", "biricon_hwb_lieferschein", "web_rbl", "web_rbl_feed",
     "qr_zubehoer", "helpdesk_mgmt_link_documents", "biricon_crash_report", "bmd_sync",
     "account_invoice_sepa_qr", "partner_archive_users", "web_app_company_icon", "website_page_cache",
     "document_number_prefix_year", "sale_product_set_layout", "qr_zubehoer_helpdesk",
     "account_statement_import_paypal_api", "account_statement_matcher", "snmp_monitoring")
+GESPERRT = frozenset((
+    "base", "web", "bus", "mail", "portal", "website", "account", "sale", "sale_management", "stock",
+    "purchase", "crm", "project", "hr", "hr_timesheet", "mrp", "point_of_sale", "product", "contacts",
+    "calendar", "payment", "auth_signup", "base_setup", "web_editor", "html_editor", "digest"))
 
 MAX_ARCHIV = 50 * 1024 * 1024
 MAX_ENTPACKT = 200 * 1024 * 1024
@@ -58,8 +74,15 @@ def release_schluessel(testmodus=False, parameter=None):
     return roh
 
 
-def namen_ok(name, version=None):
-    if not (isinstance(name, str) and RE_MODUL.match(name) and name in POSITIVLISTE):
+def namen_ok(name, version=None, fremd=None):
+    """Is this a module name (and version) the client may take from the centre?
+
+    ``fremd``: optional callable name -> bool saying that the code of this name lives in an
+    addons folder that is not managed here.  Such a name is refused.
+    """
+    if not (isinstance(name, str) and RE_MODUL.match(name)) or name in GESPERRT:
+        return False
+    if fremd is not None and name not in POSITIVLISTE and fremd(name):
         return False
     return version is None or bool(isinstance(version, str) and RE_VERSION.match(version))
 

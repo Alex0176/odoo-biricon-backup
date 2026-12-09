@@ -158,6 +158,29 @@ class TestModulUpdate(BackupFall):
         self.Mod.sudo()._cron_modulupdates()
         self.assertEqual(self.env["biricon.backup.modulupdate"].sudo().search([]).mapped("name"), ["biricon_backup"])
 
+    def test_new_names_are_accepted_foreign_modules_never(self):
+        self._anbieten("biricon_brand_new")                       # unknown here: a new module
+        for fremd in ("utm", "base", "web"):                      # code of Odoo itself
+            self._anbieten(fremd, "19.0.99.0.0", daten=gut(fremd, "19.0.99.0.0"))
+        self.Mod.sudo()._cron_modulupdates()
+        zeilen = self.env["biricon.backup.modulupdate"].sudo().search([])
+        self.assertEqual(zeilen.mapped("name"), ["biricon_brand_new"])
+        self.assertTrue(self.Mod._fremdes_modul("utm"))
+        self.assertFalse(self.Mod._fremdes_modul("biricon_backup"))      # Biricon as author
+        self.assertFalse(self.Mod._fremdes_modul("biricon_brand_new"))   # no code here at all
+        # a row for a foreign name (older client, changed folders) is refused at download too
+        z = zeilen.with_user(self.admin)
+        z.sudo().name = "utm"
+        z.action_laden()
+        self.assertEqual(z.sudo().status, "abgelehnt")
+        self.assertEqual(self.zentrale.zaehler["modul"], 0)
+
+    def test_report_follows_what_the_centre_offered(self):
+        self.assertNotIn("utm", self.Mod._gemeldete_namen())
+        self._anbieten("biricon_brand_new")
+        self.Mod.sudo()._cron_modulupdates()
+        self.assertIn("biricon_brand_new", self.Mod._gemeldete_namen())
+
     def test_offline_centre_is_no_crash(self):
         self.env["biricon.backup.cloud.account"]._konto().server_url = "http://127.0.0.1:9"
         self.assertFalse(self.Mod.sudo()._cron_modulupdates())

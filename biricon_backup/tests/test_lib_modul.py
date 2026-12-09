@@ -91,6 +91,12 @@ class TestModul(unittest.TestCase):
         for n in ("base", "web_rbl/../x", "", None, "WEB_RBL", "web_rbl; rm"):
             self.assertFalse(M.namen_ok(n))
         self.assertFalse(M.namen_ok("web_rbl", "../1"))
+        # no closed list any more: a new name is fine, a blocked or foreign one is not
+        self.assertTrue(M.namen_ok("biricon_new_thing", "19.0.1.0.0"))
+        self.assertFalse(M.namen_ok("sale", "19.0.1.0.0"))
+        self.assertFalse(M.namen_ok("biricon_new_thing", "19.0.1.0.0", fremd=lambda n: True))
+        self.assertTrue(M.namen_ok("biricon_new_thing", "19.0.1.0.0", fremd=lambda n: False))
+        self.assertTrue(M.namen_ok("web_rbl", "19.0.1.0.0", fremd=lambda n: True))     # came by git
         self.assertEqual(self.code(M.archiv_pruefen, gut("base"), "base", "19.0.1.2.0"), "modul_unbekannt")
 
     def test_good_archive(self):
