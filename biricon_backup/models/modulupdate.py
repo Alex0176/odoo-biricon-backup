@@ -185,7 +185,7 @@ class BackupModulUpdate(models.Model):
             return False
 
     @api.model
-    def action_pruefen(self):
+    def action_pruefen(self, *_args):
         """Button: look at the centre now (administrators)."""
         self._nur_administrator()
         if not self._aktiv():
@@ -204,7 +204,7 @@ class BackupModulUpdate(models.Model):
         return self._meldung(_("%d module update(s) offered.", n), "info")
 
     @api.model
-    def action_umschalten(self):
+    def action_umschalten(self, *_args):
         self._nur_administrator()
         param = self.env["ir.config_parameter"].sudo()
         neu = "aus" if self._aktiv() else "an"

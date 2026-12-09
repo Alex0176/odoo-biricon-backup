@@ -164,6 +164,13 @@ class TestModulUpdate(BackupFall):
         res = self.Mod.action_pruefen()
         self.assertEqual(res["params"]["type"], "warning")
 
+    def test_buttons_accept_the_id_list_the_web_client_sends(self):
+        # call_button sends the selected ids as an extra positional argument (empty list in a list header)
+        self.env["biricon.backup.cloud.account"]._konto().server_url = "http://127.0.0.1:9"
+        res = self.Mod.action_pruefen([])
+        self.assertEqual(res["params"]["type"], "warning")
+        self.Mod.action_umschalten([])
+
     def test_no_work_for_a_neutralised_copy(self):
         self._anbieten()
         self.param.set_param("biricon_backup.neutralisiert", "1")
@@ -294,16 +301,20 @@ class TestModulUpdate(BackupFall):
         self._anbieten()
         z = self._zeile()
         self.param.set_param("biricon_backup.modul_release_pub", "")
-        z.action_laden()
+        with mock.patch.object(M, "RELEASE_PUB", ""):  # the built-in key is gone: nothing may be fetched
+            z.action_laden()
         self.assertEqual((z.status, self.zentrale.zaehler["modul"]), ("verfuegbar", 0))
         self.assertTrue(z.fehler)
 
     def test_parameter_key_is_ignored_outside_test_mode(self):
+        # outside test mode only the built-in key counts; the test key in the parameter must not help
         with mock.patch.dict(tools.config.options, {"test_enable": False}):
             self._anbieten()
             z = self._zeile()
             z.action_laden()
-        self.assertEqual((z.status, self.zentrale.zaehler["modul"]), ("verfuegbar", 0))
+        self.assertEqual(z.status, "abgelehnt")
+        self.assertTrue(z.fehler.startswith("signatur"))
+        self.assertFalse(os.path.exists(os.path.join(self.staging, "bb_module_neu")))
 
     def test_only_administrators(self):
         self._anbieten()
