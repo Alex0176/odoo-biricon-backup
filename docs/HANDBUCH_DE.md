@@ -5,7 +5,7 @@ Filestore, Addons und Konfiguration. Die Sicherung läuft als eigener Prozess,
 nie in einem Odoo-Worker, und weicht der laufenden Instanz aus, statt sie zu
 blockieren.
 
-Dieses Handbuch gilt für das Modul `biricon_backup` in der Version 19.0.2.3.0
+Dieses Handbuch gilt für das Modul `biricon_backup` in der Version 19.0.2.2.0
 (Stand Dezember 2026). Es gibt es auch als PDF:
 [Deutsch](Biricon-Backup-Handbuch-DE.pdf) · [English](Biricon-Backup-Manual-EN.pdf).
 
@@ -240,18 +240,6 @@ Ergebnisse eines Wiederherstellungstests kommen nicht mehr erst mit dem
 stündlichen Abgleich an, sondern innerhalb weniger Minuten. Dateien
 austauschen, `-u biricon_backup`, Odoo neu starten; es gibt keine
 Datenmigration.
-
-**19.0.2.3.0** meldet Änderungen an einem Sicherungsplan (Intervall,
-Zeitfenster, Pause, Überwachung) innerhalb einer Minute an die Überwachung,
-sodass die Frist des Plans der Änderung folgt. Der Sicherungswächter kennt
-nun den Namen seines eigenen Dumps und kann nie mit einer leeren Namensliste
-fragen; seine Abfrage läuft in einem Sicherungspunkt, der den Schnappschuss
-des Dumps nicht mehr zerstören kann. Die Zeilenstichprobe des
-Wiederherstellungstests überspringt Tabellen, die Odoo beim Neutralisieren
-einer Kopie leert (z. B. Push-Geräte, wartende Mails); daran scheiterte eine
-korrekte Wiederherstellung an der Schlussprüfung. Dateien austauschen,
-`-u biricon_backup`, Odoo neu starten; es gibt keine Datenmigration.
-Laufende Sicherungen und Tests sind vom Update nicht betroffen.
 
 Danach gibt es das Menü **Backup** mit *Dashboard*, *Läufe*, *Stände*,
 *Wiederherstellungstests*, *Wiederherstellen*, *Biricon Cloud* und *Konfiguration* (*Repository
@@ -1112,6 +1100,45 @@ enthält Bildschirmfotos mit Geschäftsdaten. Die Einwilligung ist widerrufbar.
    wie ein fehlgeschlagener Lauf. Die Berichte sehen nur Benutzer, die
    Backups verwalten dürfen.
 
+### 11.2 Modul-Updates aus der Backup-Zentrale
+
+Instanzen erreichen das Git-Repository oft nicht. Die Backup-Zentrale kann
+deshalb signierte Modul-Archive verteilen, **nur für Module, die ihr die
+Zentrale ausdrücklich zugewiesen hat** (Standard: keine). Das Modul holt sie
+ab, prüft sie und legt sie bereit. **Eingespielt wird nie von selbst:** kein
+Autoupdate, kein `-u`, kein Neustart durch das Modul.
+
+* **Einschalten:** *Backup > Modul-Updates > Ein-/Ausschalten* (Parameter
+  `biricon_backup.modul_updates`, Vorgabe `aus`). Nur wenn er `an` ist und die
+  Instanz gekoppelt ist, fragt ein täglicher Job die Liste ab (*Jetzt prüfen*
+  geht jederzeit).
+* **Datensparsamkeit:** Gesendet werden nur die Namen und Versionen der
+  installierten Biricon-Module aus einer festen Liste (Teil des Planberichts) –
+  keine anderen Module, keine Daten. Ein neues, noch nicht installiertes
+  zugewiesenes Modul erscheint als *Neuinstallation*.
+* **Herunterladen und prüfen** (nur Administratoren, nie per Job): SHA-256,
+  Ed25519-Signatur gegen den im Modul eingebauten Release-Schlüssel und
+  Archivregeln (genau ein Ordner `<modul>/`, keine `..`, keine absoluten Pfade,
+  keine Links oder Gerätedateien, Größengrenzen, Manifest-Version). Bei
+  jeder Abweichung wird nichts entpackt. Bis der Release-Schlüssel eingebaut
+  ist, lehnt das Modul alle Archive ab.
+* Bei Erfolg liegt der Ordner unter
+  `<data_dir>/bb_module_neu/<modul>-<version>/<modul>/`, nie in einem
+  Addons-Pfad. Ein Assistent zeigt die Schritte als kopierbaren Text:
+  Sicherung, Ordner austauschen, `odoo-bin … --workers=0 -u <modul>` (bei
+  Neuinstallation `-i`, mit den Abhängigkeiten aus dem Manifest; fehlende sind
+  deutlich markiert) zuerst an einer Kopie, dann produktiv, Neustart durch Sie.
+* **Optional** setzt `biricon_backup.modul_zielordner` (muss ein Addons-Pfad
+  sein) die Aktion *Ordner setzen* frei: nach einer zweiten Bestätigung mit
+  Diff-Zusammenfassung wird der alte Ordner als `<modul>.vorher-<version>`
+  beiseite gelegt (seine Manifestdatei wird zu `__manifest__.py.vorher`, damit
+  Odoo ihn nicht als zweites Modul sieht) und der neue Ordner gesetzt. Kein `-u`,
+  kein Neustart. Der Status wird erst *Installiert*, wenn die Version in der
+  Datenbank nach Ihrem `-u` passt.
+* Ein Hinweis „N Modul-Updates verfügbar“ erscheint im Menü des Symbols in der
+  Titelleiste (nur Administratoren, ohne zusätzliche Abfrage); kein Popup, keine
+  Mail.
+
 ## 12. Unterstützte Umgebungen
 
 | Bereich | Unterstützt |
@@ -1264,6 +1291,7 @@ Systemparameter (`biricon_backup.*`):
 | `max_pause_min` | `20` | Pause bei Last insgesamt, bevor der Lauf abbricht |
 | `pruef_stichprobe_prozent` | `2` | vorgegebene Stichprobe der Prüfung |
 | `systemd_run` | `auto` | `0` = `systemd-run` nie verwenden |
+| `modul_updates` | `aus` | `an` = täglich die Modulliste der Zentrale lesen (Abschnitt 11.2); `modul_zielordner`: Addons-Pfad für *Ordner setzen* |
 | `arbeitsverzeichnis` | – | Arbeitsordner für Indexdateien (Vorgabe unter dem Zustandsordner) |
 | `reserve_prozent`, `reserve_mb` | `10`, `2048` | ein lokales Ziel mit weniger freiem Platz bricht den Lauf ab |
 | `neutralisiert` | `0` | `1` auf neutralisierten Kopien: keine Sicherung, keine Cloud-Aufrufe |

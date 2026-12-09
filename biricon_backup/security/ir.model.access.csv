@@ -22,3 +22,6 @@ access_cloud_wizard_package,cloud wizard package,model_biricon_backup_cloud_wiza
 access_cloud_test_user,cloud test user,model_biricon_backup_cloud_test,group_backup_user,1,0,0,0
 access_cloud_test_system,cloud test system,model_biricon_backup_cloud_test,base.group_system,1,1,1,1
 access_cloud_test_key_wizard,cloud test key wizard,model_biricon_backup_cloud_test_key_wizard,base.group_system,1,1,1,1
+access_modulupdate_user,modulupdate user,model_biricon_backup_modulupdate,group_backup_user,1,0,0,0
+access_modulupdate_system,modulupdate system,model_biricon_backup_modulupdate,base.group_system,1,1,1,1
+access_modulupdate_wizard,modulupdate wizard,model_biricon_backup_modulupdate_wizard,base.group_system,1,1,1,1

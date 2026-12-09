@@ -32,4 +32,8 @@
         <field name="key">biricon_backup.programm_url</field>
         <field name="value">https://github.com/Alex0176/odoo-biricon-backup/releases/latest/download</field>
     </record>
+    <record id="param_modul_updates" model="ir.config_parameter">
+        <field name="key">biricon_backup.modul_updates</field>
+        <field name="value">aus</field>
+    </record>
 </odoo>

@@ -6,14 +6,39 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 07:44+0000\n"
-"PO-Revision-Date: 2026-12-07 07:44+0000\n"
+"POT-Creation-Date: 2026-12-09 13:24+0000\n"
+"PO-Revision-Date: 2026-12-09 13:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid ""
+"\n"
+"Old (will be set aside as %(n)s.vorher-<version>): %(od)d files, %(ob)s\n"
+"Changed: %(c)d, added: %(a)d, removed: %(r)d"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid ""
+"\n"
+"There is no old folder (new installation)."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid ""
+"   (keep the old folder, e.g. as %(n)s.vorher-%(v)s, outside the scan of "
+"Odoo)"
+msgstr ""
 
 #. module: biricon_backup
 #. odoo-python
@@ -70,6 +95,30 @@ msgid "%(used)s of %(quota)s"
 msgstr ""
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
+msgid "%d available"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "%d module update(s) offered."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "%s exists already; remove it first."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "%s exists already; remove or rename it first."
+msgstr ""
+
+#. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.snapshot_view_form
 msgid ""
 "&lt;SCHLUESSEL&gt; stands for the key of the repository. Administrators get the\n"
@@ -110,6 +159,14 @@ msgid "1. Connection"
 msgstr ""
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid ""
+"1. Make a backup (database and addons folder). Then test on a COPY of the "
+"database."
+msgstr ""
+
+#. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.notfallblatt
 msgid ""
 "1. Whole server onto an empty Linux machine (Debian 12/13, Ubuntu "
@@ -119,6 +176,12 @@ msgstr ""
 #. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
 msgid "2. Link to your customer account"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "2. Replace the module folder with the new one from:"
 msgstr ""
 
 #. module: biricon_backup
@@ -161,6 +224,19 @@ msgstr ""
 #. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
 msgid "3. Packages"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "3. Run on the copy (never on the productive database first):"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid ""
+"4. If that is clean, the same on %s, then restart the Odoo service yourself."
 msgstr ""
 
 #. module: biricon_backup
@@ -310,6 +386,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/biricon_backup/models/run.py:0
 msgid "A structure change was waiting for the backup; the backup gave way."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "ATTENTION - dependencies missing in this instance: %s"
 msgstr ""
 
 #. module: biricon_backup
@@ -525,6 +607,12 @@ msgid ""
 "that do not fit into a patch. Only a Community core at a public commit is "
 "noted by its commit (plus a patch of local changes). 'Always' backs the core"
 " up as files in every case."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__verfuegbar
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_modulupdate__status__verfuegbar
+msgid "Available"
 msgstr ""
 
 #. module: biricon_backup
@@ -750,6 +838,11 @@ msgid "Biricon Backup: overdue check"
 msgstr ""
 
 #. module: biricon_backup
+#: model:ir.actions.server,name:biricon_backup.cron_modulupdates_ir_actions_server
+msgid "Biricon Backup: read module updates of the centre"
+msgstr ""
+
+#. module: biricon_backup
 #: model:ir.actions.server,name:biricon_backup.cron_report_ir_actions_server
 msgid "Biricon Backup: send pending run reports"
 msgstr ""
@@ -830,6 +923,11 @@ msgid "Bytes Total"
 msgstr ""
 
 #. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate_wizard__kann_bereitstellen
+msgid "Can Place Folder"
+msgstr ""
+
+#. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_test_key_wizard_form
 #: model_terms:ir.ui.view,arch_db:biricon_backup.restore_wizard_view_form
 msgid "Cancel"
@@ -848,6 +946,11 @@ msgstr ""
 #. module: biricon_backup
 #: model:ir.model,name:biricon_backup.model_biricon_backup_key_wizard
 msgid "Check Keys of a Backup Repository"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_view_list
+msgid "Check Now"
 msgstr ""
 
 #. module: biricon_backup
@@ -920,6 +1023,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:biricon_backup.cloud_wizard_view_form
 #: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
 #: model_terms:ir.ui.view,arch_db:biricon_backup.key_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_wizard_view_form
 #: model_terms:ir.ui.view,arch_db:biricon_backup.setup_wizard_view_form
 msgid "Close"
 msgstr ""
@@ -950,6 +1054,11 @@ msgstr ""
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__b_company
 msgid "Company"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate_wizard__vergleich
+msgid "Comparison"
 msgstr ""
 
 #. module: biricon_backup
@@ -1046,6 +1155,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__create_uid
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__create_uid
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__create_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate_wizard__create_uid
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__create_uid
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__create_uid
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__create_uid
@@ -1064,6 +1175,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__create_date
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__create_date
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__create_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate_wizard__create_date
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__create_date
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__create_date
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__create_date
@@ -1147,6 +1260,17 @@ msgid "Deleted"
 msgstr ""
 
 #. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__abhaengigkeiten
+msgid "Dependencies"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "Dependencies (all installed): %s"
+msgstr ""
+
+#. module: biricon_backup
 #. odoo-python
 #: code:addons/biricon_backup/models/cloud_test.py:0
 #: model_terms:ir.ui.view,arch_db:biricon_backup.repository_view_form
@@ -1195,6 +1319,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__display_name
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__display_name
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__display_name
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate_wizard__display_name
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__display_name
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__display_name
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__display_name
@@ -1219,6 +1345,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/biricon_backup/models/dashboard.py:0
 msgid "Done with warnings"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_view_list
+msgid "Download and Check"
 msgstr ""
 
 #. module: biricon_backup
@@ -1256,6 +1388,7 @@ msgid "Enterprise"
 msgstr ""
 
 #. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__fehler
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_destination__state__fehler
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__second_site_state__fehler
 msgid "Error"
@@ -1377,6 +1510,17 @@ msgstr ""
 msgid ""
 "First line: fetch the program. Second line: restore. Add --dry-run to see "
 "the plan first."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__bereitgestellt
+msgid "Folder Replaced"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "Folder placed: %s. Odoo was not restarted and nothing was updated."
 msgstr ""
 
 #. module: biricon_backup
@@ -1549,6 +1693,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__id
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__id
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__id
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate_wizard__id
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__id
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__id
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__id
@@ -1605,6 +1751,19 @@ msgstr ""
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_cloud_wizard__test_included
 msgid "Included in the Package"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+#: model:ir.model,name:biricon_backup.model_biricon_backup_modulupdate_wizard
+msgid "Install Module Update"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__installiert
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_modulupdate__status__installiert
+msgid "Installed"
 msgstr ""
 
 #. module: biricon_backup
@@ -1817,6 +1976,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__write_uid
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__write_uid
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__write_uid
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate_wizard__write_uid
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__write_uid
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__write_uid
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__write_uid
@@ -1835,6 +1996,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__write_date
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_destination__write_date
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__write_date
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate_wizard__write_date
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__write_date
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__write_date
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__write_date
@@ -1872,6 +2035,16 @@ msgstr ""
 #. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
 msgid "Limits"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_modulupdate__status__geladen
+msgid "Loaded"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__geladen_am
+msgid "Loaded on"
 msgstr ""
 
 #. module: biricon_backup
@@ -1938,6 +2111,11 @@ msgid "Minutes"
 msgstr ""
 
 #. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__fehlende_abhaengigkeiten
+msgid "Missing Dependencies"
+msgstr ""
+
+#. module: biricon_backup
 #. odoo-python
 #: code:addons/biricon_backup/models/run.py:0
 msgid "Missing permissions."
@@ -1947,6 +2125,75 @@ msgstr ""
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_key_wizard__mode
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__mode
 msgid "Mode"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__name
+msgid "Module"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid ""
+"Module %(n)s %(v)s is ready for you. Nothing was installed and nothing was "
+"restarted."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate_wizard__update_id
+msgid "Module Update"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model,name:biricon_backup.model_biricon_backup_modulupdate
+msgid "Module Update from the Backup Centre"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.actions.act_window,name:biricon_backup.action_modulupdate
+#: model:ir.ui.menu,name:biricon_backup.menu_modulupdate
+msgid "Module Updates"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "Module not on the list."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/dashboard.py:0
+msgid "Module updates"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "Module updates are now OFF."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid ""
+"Module updates are now ON. The names and versions of installed Biricon "
+"modules go to the centre with the plan report."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "Module updates are switched off. Switch them on first."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid ""
+"Modules marked \"code missing\" must be supplied first; the others are "
+"installed together with -i."
 msgstr ""
 
 #. module: biricon_backup
@@ -2020,6 +2267,11 @@ msgstr ""
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__pitr_base_days
 msgid "New Base Backup Every (days)"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__neu
+msgid "New Installation"
 msgstr ""
 
 #. module: biricon_backup
@@ -2102,8 +2354,21 @@ msgid "No backup plan yet"
 msgstr ""
 
 #. module: biricon_backup
+#: model_terms:ir.actions.act_window,help:biricon_backup.action_modulupdate
+msgid "No module update offered"
+msgstr ""
+
+#. module: biricon_backup
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_cloud_test__proof_state__keiner
 msgid "No proof"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid ""
+"No release key is built into this version of the module; archives are "
+"refused."
 msgstr ""
 
 #. module: biricon_backup
@@ -2166,6 +2431,17 @@ msgstr ""
 #. module: biricon_backup
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_run__report_state__nicht_noetig
 msgid "Not required"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__hinweise
+msgid "Notes"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "Notes of the release:"
 msgstr ""
 
 #. module: biricon_backup
@@ -2305,6 +2581,12 @@ msgstr ""
 
 #. module: biricon_backup
 #. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "Only administrators may do this."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
 #: code:addons/biricon_backup/controllers/main.py:0
 msgid "Only administrators may download the emergency kit."
 msgstr ""
@@ -2350,6 +2632,11 @@ msgstr ""
 #. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.command_wizard_view_form
 msgid "Only the data"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_view_search
+msgid "Open"
 msgstr ""
 
 #. module: biricon_backup
@@ -2571,6 +2858,22 @@ msgid "Phone"
 msgstr ""
 
 #. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_wizard_view_form
+msgid "Place Folder"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_wizard_view_form
+msgid "Place the folder now"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "Placing the folder failed (%s). The old folder is in place."
+msgstr ""
+
+#. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_command_wizard__plan_id
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__plan_ids
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__plan_id
@@ -2767,6 +3070,7 @@ msgid ""
 msgstr ""
 
 #. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_modulupdate__status__bereit
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_repository__state__bereit
 msgid "Ready"
 msgstr ""
@@ -2849,6 +3153,11 @@ msgstr ""
 msgid ""
 "Registering sends the public key of this instance, the company name, the Odoo version and\n"
 "                    your email address to the server. No data of your database is sent."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_modulupdate__status__abgelehnt
+msgid "Rejected"
 msgstr ""
 
 #. module: biricon_backup
@@ -3259,6 +3568,11 @@ msgid "SFTP is not available: the Python package 'paramiko' is not installed."
 msgstr ""
 
 #. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__sha256
+msgid "SHA-256"
+msgstr ""
+
+#. module: biricon_backup
 #: model:ir.model.fields.selection,name:biricon_backup.selection__biricon_backup_destination__type__smb
 msgid "SMB share (direct)"
 msgstr ""
@@ -3311,8 +3625,24 @@ msgid "Secret is a Private Key"
 msgstr ""
 
 #. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_view_search
+msgid "Security"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__sicherheit
+msgid "Security Update"
+msgstr ""
+
+#. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_restore_wizard__select_by
 msgid "Select By"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "Select one module update."
 msgstr ""
 
 #. module: biricon_backup
@@ -3360,6 +3690,13 @@ msgstr ""
 #: model:ir.actions.act_window,name:biricon_backup.action_setup_wizard
 #: model:ir.model,name:biricon_backup.model_biricon_backup_setup_wizard
 msgid "Set Up a Backup Repository"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_wizard_view_form
+msgid ""
+"Set the old module folder aside and put the new one in place? No update and "
+"no restart is done."
 msgstr ""
 
 #. module: biricon_backup
@@ -3426,6 +3763,7 @@ msgid "Size"
 msgstr ""
 
 #. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__groesse
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__bytes_logical
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_snapshot__bytes_logical
 msgid "Size (bytes)"
@@ -3478,6 +3816,11 @@ msgid "Space Info"
 msgstr ""
 
 #. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__bereit_pfad
+msgid "Staging Folder"
+msgstr ""
+
+#. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_run__started
 msgid "Started"
 msgstr ""
@@ -3518,6 +3861,7 @@ msgid "State of"
 msgstr ""
 
 #. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate__status
 #: model_terms:ir.ui.view,arch_db:biricon_backup.run_view_search
 msgid "Status"
 msgstr ""
@@ -3539,6 +3883,24 @@ msgstr ""
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_setup_wizard__step
 msgid "Step"
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_modulupdate_wizard__anleitung
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_view_form
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_view_list
+msgid "Steps"
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_wizard_view_form
+msgid "Steps (copy the text)"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "Steps:"
 msgstr ""
 
 #. module: biricon_backup
@@ -3629,6 +3991,11 @@ msgid "Suspended Until"
 msgstr ""
 
 #. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_view_list
+msgid "Switch On/Off"
+msgstr ""
+
+#. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_plan__exclude_table_data
 msgid "Tables without Data"
 msgstr ""
@@ -3656,6 +4023,14 @@ msgstr ""
 #. module: biricon_backup
 #: model:ir.model.fields,field_description:biricon_backup.field_biricon_backup_repository__destination_type
 msgid "Target Type"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid ""
+"Target: %(z)s/%(n)s\n"
+"New: %(nd)d files, %(nb)s"
 msgstr ""
 
 #. module: biricon_backup
@@ -3774,6 +4149,13 @@ msgid "That is not a recovery key (11 groups of 5 characters)."
 msgstr ""
 
 #. module: biricon_backup
+#: model_terms:ir.actions.act_window,help:biricon_backup.action_modulupdate
+msgid ""
+"The Biricon Backup centre offers only modules that were assigned to this "
+"instance. Switch the check on and press \"Check Now\"."
+msgstr ""
+
+#. module: biricon_backup
 #. odoo-python
 #: code:addons/biricon_backup/models/cloud_account.py:0
 #: code:addons/biricon_backup/models/cloud_test.py:0
@@ -3800,6 +4182,12 @@ msgid "The VAT number is not valid."
 msgstr ""
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "The archive was rejected (%s). Nothing was unpacked."
+msgstr ""
+
+#. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
 msgid ""
 "The backup never locks tables and gives way to module updates. Do not start a module\n"
@@ -3820,6 +4208,30 @@ msgid ""
 " pause in total the run gives up and is repeated later. 0 switches the check"
 " off. On a server with little memory a value that is too high means the "
 "backup never runs: compare it with the free memory shown here."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.fields,help:biricon_backup.field_biricon_backup_modulupdate__neu
+msgid ""
+"The centre assigned this module to the instance and it is not installed yet."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "The centre is not reachable right now: %s"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "The centre refused the download: %s"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "The centre refused the request: %s"
 msgstr ""
 
 #. module: biricon_backup
@@ -3884,6 +4296,14 @@ msgstr ""
 msgid ""
 "The database user may not create databases. Backups work, but a restore into a new\n"
 "                        database from this screen will not."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid ""
+"The folder in biricon_backup.modul_zielordner must exist and be one of the "
+"addons paths of this instance."
 msgstr ""
 
 #. module: biricon_backup
@@ -3963,6 +4383,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/biricon_backup/models/run.py:0
 msgid "The memory limit of the backup process was reached."
+msgstr ""
+
+#. module: biricon_backup
+#: model_terms:ir.ui.view,arch_db:biricon_backup.modulupdate_wizard_view_form
+msgid ""
+"The old folder is set aside; Odoo is NOT restarted and no update is run. "
+"Only click if you have a backup."
 msgstr ""
 
 #. module: biricon_backup
@@ -4209,8 +4636,21 @@ msgid "The snapshot list could not be read: %s"
 msgstr ""
 
 #. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "The staging folder is missing. Load the archive again."
+msgstr ""
+
+#. module: biricon_backup
 #: model_terms:ir.ui.view,arch_db:biricon_backup.plan_view_form
 msgid "The state of a run is read every few minutes. This reads it now."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid ""
+"The status turns to \"Installed\" when the version in the database matches."
 msgstr ""
 
 #. module: biricon_backup
@@ -4303,6 +4743,12 @@ msgstr ""
 
 #. module: biricon_backup
 #. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "The update is not ready."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
 #: code:addons/biricon_backup/models/run.py:0
 msgid "The verification failed."
 msgstr ""
@@ -4368,6 +4814,7 @@ msgstr ""
 #. module: biricon_backup
 #. odoo-python
 #: code:addons/biricon_backup/models/cloud_account.py:0
+#: code:addons/biricon_backup/models/modulupdate.py:0
 msgid "This database is a neutralised copy and does not talk to the cloud."
 msgstr ""
 
@@ -4399,6 +4846,12 @@ msgstr ""
 msgid ""
 "This instance is not linked to a customer account yet. Next step: Backup > "
 "Biricon Cloud, link it with the pairing code."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "This instance is not linked to the Biricon Cloud."
 msgstr ""
 
 #. module: biricon_backup
@@ -4474,6 +4927,17 @@ msgstr ""
 #. odoo-python
 #: code:addons/biricon_backup/wizards/command_wizard.py:0
 msgid "This snapshot does not belong to the repository."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "This update was loaded already."
+msgstr ""
+
+#. module: biricon_backup
+#: model:ir.model.constraint,message:biricon_backup.constraint_biricon_backup_modulupdate_name_version_uniq
+msgid "This version is already listed."
 msgstr ""
 
 #. module: biricon_backup
@@ -4809,6 +5273,24 @@ msgstr ""
 
 #. module: biricon_backup
 #. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "biricon_backup.modul_zielordner is not set: follow the steps by hand."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "code missing in this instance"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "copy of %s"
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
 #: code:addons/biricon_backup/wizards/cloud_wizard.py:0
 msgid "last %(l)s, daily %(d)s, weekly %(w)s, monthly %(m)s, yearly %(y)s"
 msgstr ""
@@ -4902,6 +5384,12 @@ msgstr ""
 msgid ""
 "restore_server.sh: brings a whole server back onto an empty Debian or Ubuntu"
 " machine. It is also part of the emergency kit."
+msgstr ""
+
+#. module: biricon_backup
+#. odoo-python
+#: code:addons/biricon_backup/models/modulupdate.py:0
+msgid "staging folder"
 msgstr ""
 
 #. module: biricon_backup

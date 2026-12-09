@@ -4,7 +4,7 @@ Encrypted, deduplicated backups of an Odoo 19 instance: database, filestore,
 addons and configuration. The backup runs as its own process, never inside
 an Odoo worker, and gives way to the running instance instead of blocking it.
 
-This manual covers the module `biricon_backup`, version 19.0.2.3.0 (as of
+This manual covers the module `biricon_backup`, version 19.0.2.2.0 (as of
 December 2026). It is also available as a PDF:
 [English](Biricon-Backup-Manual-EN.pdf) · [Deutsch](Biricon-Backup-Handbuch-DE.pdf).
 
@@ -231,17 +231,6 @@ reports and the status symbol in the title bar (section 10). The result of
 a restore test no longer arrives with the hourly sync only, but within a
 few minutes. Replace the files, `-u biricon_backup`, restart Odoo; there is
 no data migration.
-
-**19.0.2.3.0** reports changes of a backup plan (interval, window, pause,
-monitoring) to the monitoring within a minute, so the deadline of the plan
-follows the change. The backup guard now knows the name of its own dump, so
-it can never wait on an empty list of names, and its query runs in a
-savepoint that cannot destroy the snapshot of the dump. The row-count sample
-of the restore test skips tables that Odoo empties when a copy is
-neutralised (e.g. push devices, queued mails), which made a correct restore
-fail the final check. Replace the files, `-u biricon_backup`, restart Odoo;
-there is no data migration. Backups and restore tests running before the
-update are not affected.
 
 ## 4. Setting up, step by step
 
@@ -1050,6 +1039,44 @@ with business data. The consent can be revoked.
    test raises the same internal alarm as a failed run. Only users who may
    manage backups see the reports.
 
+### 11.2 Module updates from the backup centre
+
+Instances often cannot reach the Git repository. The backup centre can
+therefore distribute signed module archives, **only for modules the centre
+has explicitly assigned to your instance** (default: none). The module fetches
+them, checks them and puts them aside. **Nothing is ever installed by itself:**
+no auto-update, no `-u`, no restart by the module.
+
+* **Switch on:** *Backup > Module Updates > Switch On/Off* (parameter
+  `biricon_backup.modul_updates`, default `aus` = off). Only when it is `an` (on)
+  and the instance is linked does a daily job read the list (*Check Now*
+  works at any time).
+* **Data economy:** only the names and versions of the installed Biricon
+  modules from a fixed list are sent (as part of the plan report) - no other
+  modules, no data. An assigned module that is not installed yet appears as a
+  *New Installation*.
+* **Download and Check** (administrators only, never from a job): SHA-256,
+  Ed25519 signature against the release key built into the module, and archive
+  rules (exactly one folder `<module>/`, no `..`, no absolute paths, no links
+  or device files, size limits, manifest version). On any deviation nothing is
+  unpacked. As long as no release key is built in, the module refuses every
+  archive.
+* On success the folder lies under
+  `<data_dir>/bb_module_neu/<module>-<version>/<module>/`, never in an addons
+  path. A dialog shows the steps as copyable text: backup, replace the folder,
+  `odoo-bin ... --workers=0 -u <module>` (`-i` for a new installation, with the
+  dependencies of the manifest; missing ones are clearly marked) first on a
+  copy, then productive, restart by you.
+* **Optionally** `biricon_backup.modul_zielordner` (must be an addons path)
+  enables *Place Folder*: after a second confirmation with a difference
+  summary the old folder is set aside as `<module>.vorher-<version>` (its
+  manifest becomes `__manifest__.py.vorher` so that Odoo does not see a second
+  module) and the new folder is put in place. No `-u`, no restart. The status
+  becomes *Installed* only when the version in the database matches after your
+  `-u`.
+* A line "N module updates available" appears in the menu of the title bar
+  symbol (administrators only, no extra request); no popup, no mail.
+
 ## 12. Supported environments
 
 | Area | Supported |
@@ -1198,6 +1225,7 @@ System parameters (`biricon_backup.*`):
 | `max_pause_min` | `20` | total pause under load before the run aborts |
 | `pruef_stichprobe_prozent` | `2` | default sample of the verification |
 | `systemd_run` | `auto` | `0` = never use `systemd-run` |
+| `modul_updates` | `aus` | `an` = read the module list of the centre daily (section 11.2); `modul_zielordner`: addons path for *Place Folder* |
 | `arbeitsverzeichnis` | – | working folder for index files (default below the state folder) |
 | `reserve_prozent`, `reserve_mb` | `10`, `2048` | a local target with less free space aborts the run |
 | `neutralisiert` | `0` | `1` on neutralised copies: no backup, no cloud calls |

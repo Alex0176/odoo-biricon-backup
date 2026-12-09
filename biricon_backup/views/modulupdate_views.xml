@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="modulupdate_view_list" model="ir.ui.view">
+        <field name="name">biricon.backup.modulupdate.list</field>
+        <field name="model">biricon.backup.modulupdate</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="sicherheit and status != 'installiert'"
+                  decoration-muted="status == 'installiert'">
+                <header>
+                    <button name="action_pruefen" type="object" string="Check Now" class="btn-primary"
+                            groups="base.group_system" display="always"/>
+                    <button name="action_umschalten" type="object" string="Switch On/Off"
+                            groups="base.group_system" display="always"/>
+                </header>
+                <field name="name"/>
+                <field name="installiert"/>
+                <field name="verfuegbar"/>
+                <field name="neu" widget="boolean" optional="show"/>
+                <field name="sicherheit" widget="boolean"/>
+                <field name="status" widget="badge" decoration-success="status in ('bereit', 'installiert')"
+                       decoration-danger="status == 'abgelehnt'" decoration-info="status == 'verfuegbar'"/>
+                <field name="fehlende_abhaengigkeiten" optional="show"/>
+                <field name="hinweise" optional="show"/>
+                <field name="fehler" optional="show"/>
+                <field name="groesse" optional="hide"/>
+                <field name="geladen_am" optional="hide"/>
+                <button name="action_laden" type="object" string="Download and Check" icon="fa-download"
+                        invisible="status not in ('verfuegbar', 'abgelehnt')" groups="base.group_system"/>
+                <button name="action_anleitung" type="object" string="Steps" icon="fa-list-ol"
+                        invisible="status != 'bereit'" groups="base.group_system"/>
+            </list>
+        </field>
+    </record>
+    <record id="modulupdate_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.modulupdate.form</field>
+        <field name="model">biricon.backup.modulupdate</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_laden" type="object" string="Download and Check" class="btn-primary"
+                            invisible="status not in ('verfuegbar', 'abgelehnt')" groups="base.group_system"/>
+                    <button name="action_anleitung" type="object" string="Steps"
+                            invisible="status != 'bereit'" groups="base.group_system"/>
+                    <field name="status" widget="statusbar" statusbar_visible="verfuegbar,bereit,installiert"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="installiert"/>
+                            <field name="verfuegbar"/>
+                            <field name="neu"/>
+                            <field name="sicherheit"/>
+                        </group>
+                        <group>
+                            <field name="groesse"/>
+                            <field name="sha256"/>
+                            <field name="geladen_am"/>
+                            <field name="abhaengigkeiten"/>
+                            <field name="fehlende_abhaengigkeiten"/>
+                            <field name="bereit_pfad"/>
+                            <field name="bereitgestellt"/>
+                            <field name="fehler"/>
+                        </group>
+                    </group>
+                    <field name="hinweise"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="modulupdate_view_search" model="ir.ui.view">
+        <field name="name">biricon.backup.modulupdate.search</field>
+        <field name="model">biricon.backup.modulupdate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="offen" string="Open" domain="[('status', 'in', ('verfuegbar', 'geladen', 'bereit'))]"/>
+                <filter name="sicherheit" string="Security" domain="[('sicherheit', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="modulupdate_wizard_view_form" model="ir.ui.view">
+        <field name="name">biricon.backup.modulupdate.wizard.form</field>
+        <field name="model">biricon.backup.modulupdate.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="update_id" invisible="1"/>
+                <field name="kann_bereitstellen" invisible="1"/>
+                <group string="Steps (copy the text)">
+                    <field name="anleitung" nolabel="1" colspan="2"/>
+                </group>
+                <group string="Place the folder now" invisible="not kann_bereitstellen">
+                    <field name="vergleich" nolabel="1" colspan="2"/>
+                    <div class="alert alert-warning" colspan="2" role="alert">
+                        The old folder is set aside; Odoo is NOT restarted and no update is run. Only click if you have a backup.
+                    </div>
+                </group>
+                <footer>
+                    <button name="action_bereitstellen" type="object" string="Place Folder"
+                            class="btn-primary" invisible="not kann_bereitstellen"
+                            confirm="Set the old module folder aside and put the new one in place? No update and no restart is done."/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_modulupdate" model="ir.actions.act_window">
+        <field name="name">Module Updates</field>
+        <field name="res_model">biricon.backup.modulupdate</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_offen': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No module update offered</p>
+            <p>The Biricon Backup centre offers only modules that were assigned to this instance. Switch the check on and press "Check Now".</p>
+        </field>
+    </record>
+</odoo>

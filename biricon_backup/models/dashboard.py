@@ -182,6 +182,14 @@ class BackupPlan(models.Model):
             if not zeilen:
                 return False
             oben = max(zeilen, key=lambda z: RANG.get(z["state"], 0))
+            # module updates: a line for administrators only, no extra request, never changes the symbol
+            if self.env.user.has_group("base.group_system"):
+                n = self.env["biricon.backup.modulupdate"].sudo().search_count(
+                    [("status", "in", ("verfuegbar", "geladen", "bereit"))])
+                if n:
+                    zeilen = zeilen + [{
+                        "name": _("Module updates"), "state": "ok", "text": _("%d available", n),
+                        "action": self.env["ir.actions.act_window"]._for_xml_id("biricon_backup.action_modulupdate")}]
             return {"state": oben["state"], "text": oben["text"], "items": zeilen,
                     "dashboard": self.env["ir.actions.act_window"]._for_xml_id("biricon_backup.action_plan")}
         except Exception:  # noqa: BLE001 - a status symbol must never break the web client

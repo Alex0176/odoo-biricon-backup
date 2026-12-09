@@ -56,7 +56,7 @@ class _Http:
             self._lokal.c = c
         return c
 
-    def anfrage(self, methode, pfad, body=b"", kopf=None, timeout=None):
+    def anfrage(self, methode, pfad, body=b"", kopf=None, timeout=None, max_bytes=None):
         """Returns (status, headers dict lower-case, body bytes).
         Network errors raise Voruebergehend."""
         k = {"User-Agent": UA, "Accept": "application/json"}
@@ -71,7 +71,13 @@ class _Http:
                         c.sock.settimeout(timeout)
                 c.request(methode, pfad, body=body or None, headers=k)
                 r = c.getresponse()
-                daten = r.read()
+                if max_bytes:
+                    daten = r.read(max_bytes + 1)
+                    if len(daten) > max_bytes:
+                        self._verbindung(neu=True)
+                        raise P.Endgueltig("answer larger than allowed", code="antwort_zu_gross")
+                else:
+                    daten = r.read()
                 return r.status, {a.lower(): b for a, b in r.getheaders()}, daten
             except (http.client.RemoteDisconnected, http.client.CannotSendRequest,
                     BrokenPipeError, ConnectionResetError) as e:
@@ -152,7 +158,7 @@ class CloudClient:
         return wiederholen(tun, self.warten, self.versuche)
 
     def signiert(self, methode, pfad, body=None, neu=False, roh=None, typ="application/json",
-                 antwort_roh=False):
+                 antwort_roh=False, max_bytes=None, mit_kopf=False):
         if not self.seed:
             raise P.Anmeldung("instance key missing", code="schluessel_fehlt")
         if not self.server_id:
@@ -167,7 +173,9 @@ class CloudClient:
             if b:
                 kopf["Content-Type"] = typ
             try:
-                return _auswerten(*self.http.anfrage(methode, voll, b, kopf), roh=antwort_roh)
+                status, kopf_antwort, daten = self.http.anfrage(methode, voll, b, kopf, max_bytes=max_bytes)
+                erg = _auswerten(status, kopf_antwort, daten, roh=antwort_roh)
+                return (erg, kopf_antwort) if mit_kopf else erg
             except P.ServerFehler as e:
                 if e.status == 401 and e.server_code == "zeit" and not zeit_korrigiert[0]:
                     zeit_korrigiert[0] = True
@@ -263,6 +271,16 @@ class CloudClient:
         if standort:
             body["standort"] = standort
         return self.offen("POST", "/wiederherstellung/sitzung", body)
+
+    # -- module distribution (SPEC Modulverteilung)
+
+    def modul_liste(self):
+        return self.signiert("GET", "/module")
+
+    def modul_laden(self, name, version, max_bytes):
+        """Archive bytes and the answer headers (lower case). Name and version must have been checked."""
+        return self.signiert("GET", "/modul/%s/%s" % (name, version), antwort_roh=True,
+                             max_bytes=max_bytes, mit_kopf=True)
 
     def schliessen(self):
         self.http.schliessen()

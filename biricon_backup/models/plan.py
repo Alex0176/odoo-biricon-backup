@@ -589,11 +589,14 @@ class BackupPlan(models.Model):
             return 0
         jetzt = time.time()
         offen = []
+        module = self.env["biricon.backup.modulupdate"]._meldung_module()
         for plan in self.sudo().with_context(active_test=False).search([("plan_uid", "!=", False)]):
             cloud = plan.repository_id.destination_id.type == "cloud"
             if not (plan.last_run_id and (cloud or plan.monitoring)):
                 continue
             nutzlast = plan._plan_nutzlast(konto)
+            if module:
+                nutzlast["module"] = module
             stand = {k: v for k, v in nutzlast.items() if k != "naechster_lauf"}
             pruef = hashlib.sha1(json.dumps(stand, sort_keys=True).encode()).hexdigest()
             schluessel = "biricon_backup.plan_gemeldet.%s" % plan.id
@@ -616,6 +619,9 @@ class BackupPlan(models.Model):
                     return 0
                 for schluessel, pruef, nutzlast in offen:
                     try:
+                        if not (client.faehig("module")
+                                or param.get_param("biricon_backup.modul_zentrale") == "1"):   # an older centre does not know the field
+                            nutzlast = {k: v for k, v in nutzlast.items() if k != "module"}
                         client.signiert("POST", "/plan", nutzlast)
                         param.set_param(schluessel, json.dumps({"h": pruef}))
                         gemeldet += 1

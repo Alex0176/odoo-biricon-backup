@@ -61,4 +61,14 @@
         <field name="interval_type">days</field>
         <field name="nextcall" eval="(DateTime.now() + timedelta(minutes=16)).strftime('%Y-%m-%d %H:%M:%S')"/>
     </record>
+    <record id="cron_modulupdates" model="ir.cron">
+        <field name="name">Biricon Backup: read module updates of the centre</field>
+        <field name="model_id" ref="model_biricon_backup_modulupdate"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_modulupdates()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(hours=3, minutes=17)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
 </odoo>

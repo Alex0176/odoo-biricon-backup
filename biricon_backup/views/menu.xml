@@ -10,6 +10,8 @@
               groups="base.group_system"/>
     <menuitem id="menu_cloud" name="Biricon Cloud" parent="menu_root" sequence="50" action="action_cloud_account"
               groups="base.group_system"/>
+    <menuitem id="menu_modulupdate" name="Module Updates" parent="menu_root" sequence="60"
+              action="action_modulupdate" groups="base.group_system"/>
     <menuitem id="menu_config" name="Configuration" parent="menu_root" sequence="90" groups="group_backup_manager"/>
     <menuitem id="menu_setup" name="Set Up Repository" parent="menu_config" sequence="5" action="action_setup_wizard"
               groups="base.group_system"/>

@@ -20,10 +20,24 @@ export class BackupSystray extends Component {
         this.state = useState({ info: false });
         onWillStart(() => this.load());
         this.timer = setInterval(() => this.load(), 60000);
-        onWillUnmount(() => clearInterval(this.timer));
+        // a hidden tab asks nothing; coming back to it refreshes at once
+        this.onVisible = () => {
+            if (!document.hidden) {
+                this.load();
+            }
+        };
+        document.addEventListener("visibilitychange", this.onVisible);
+        onWillUnmount(() => {
+            clearInterval(this.timer);
+            clearTimeout(this.fast);
+            document.removeEventListener("visibilitychange", this.onVisible);
+        });
     }
 
     async load() {
+        if (document.hidden) {
+            return;
+        }
         try {
             this.state.info = await this.orm.silent.call("biricon.backup.plan", "backup_systray", []);
         } catch {

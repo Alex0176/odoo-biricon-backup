@@ -9,3 +9,4 @@ from . import cloud_account
 from . import cloud_test
 from . import restore_command
 from . import dashboard
+from . import modulupdate
