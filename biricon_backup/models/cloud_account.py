@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 import logging
 
+import psycopg2.errors
+
 from odoo import _, api, fields, models, release, tools
 from odoo.exceptions import UserError
 
@@ -10,6 +12,9 @@ from ..lib.ziele.cloud import CloudClient
 from . import common
 
 _logger = logging.getLogger(__name__)
+
+GLEICHZEITIG = (psycopg2.errors.SerializationFailure, psycopg2.errors.DeadlockDetected,
+                psycopg2.errors.LockNotAvailable)
 
 
 class BackupCloudAccount(models.Model):
@@ -308,12 +313,18 @@ class BackupCloudAccount(models.Model):
                              instanz_id=konto.instance_uid, server_id=konto.server_id or None,
                              timeout=3, versuche=1, warten=lambda s: None)
         try:
-            konto._uebernehmen(client.instanz())
-            if konto.order_ref:
-                konto._bestellung_uebernehmen(client.bestellung_status(konto.order_ref))
-            konto._tests_abrufen(client=client)
+            # the savepoint writes at its end; a run that changes the same rows meanwhile wins,
+            # and this status is read again in an hour
+            with self.env.cr.savepoint():
+                konto._uebernehmen(client.instanz())
+                if konto.order_ref:
+                    konto._bestellung_uebernehmen(client.bestellung_status(konto.order_ref))
+                konto._tests_abrufen(client=client)
         except P.BackupFehler as e:
             konto.last_error = L.bereinigen(e)
+        except GLEICHZEITIG:
+            self.env.invalidate_all()
+            _logger.info("biricon_backup: cloud status skipped, the rows were changed meanwhile")
         finally:
             client.schliessen()
         return True

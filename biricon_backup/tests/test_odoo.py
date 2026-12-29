@@ -11,6 +11,9 @@ import tempfile
 import time
 import zipfile
 from datetime import timedelta
+from unittest.mock import patch
+
+import psycopg2.errors
 
 from odoo import fields, tools
 from odoo.exceptions import AccessError, UserError
@@ -624,6 +627,10 @@ class TestCloud(BackupFall):
             konto.action_sync()
         self.srv.server_id = "bbs-test-0001"
         self.env["biricon.backup.cloud.account"]._cron_cloud_sync()
+        self.assertFalse(konto.last_error)
+        # a run changes the same rows meanwhile: the hourly status gives way and does not fail
+        with patch.object(type(konto), "_uebernehmen", side_effect=psycopg2.errors.SerializationFailure()):
+            self.assertTrue(self.env["biricon.backup.cloud.account"]._cron_cloud_sync())
         self.assertFalse(konto.last_error)
 
 
