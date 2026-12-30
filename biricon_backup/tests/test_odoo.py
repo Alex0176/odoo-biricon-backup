@@ -632,6 +632,12 @@ class TestCloud(BackupFall):
         with patch.object(type(konto), "_uebernehmen", side_effect=psycopg2.errors.SerializationFailure()):
             self.assertTrue(self.env["biricon.backup.cloud.account"]._cron_cloud_sync())
         self.assertFalse(konto.last_error)
+        # the tests cannot be read: the error is noted and the status taken over before it stays
+        konto.package_code = False
+        with patch.object(type(konto), "_tests_abrufen", side_effect=P.BackupFehler("unreachable")):
+            self.env["biricon.backup.cloud.account"]._cron_cloud_sync()
+        self.assertTrue(konto.last_error)
+        self.assertTrue(konto.package_code)
 
 
 @tagged("post_install", "-at_install", "biricon_backup")

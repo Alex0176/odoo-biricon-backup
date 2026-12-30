@@ -316,12 +316,13 @@ class BackupCloudAccount(models.Model):
             # the savepoint writes at its end; a run that changes the same rows meanwhile wins,
             # and this status is read again in an hour
             with self.env.cr.savepoint():
-                konto._uebernehmen(client.instanz())
-                if konto.order_ref:
-                    konto._bestellung_uebernehmen(client.bestellung_status(konto.order_ref))
-                konto._tests_abrufen(client=client)
-        except P.BackupFehler as e:
-            konto.last_error = L.bereinigen(e)
+                try:
+                    konto._uebernehmen(client.instanz())
+                    if konto.order_ref:
+                        konto._bestellung_uebernehmen(client.bestellung_status(konto.order_ref))
+                    konto._tests_abrufen(client=client)
+                except P.BackupFehler as e:     # inside: what was taken over before the error stays
+                    konto.last_error = L.bereinigen(e)
         except GLEICHZEITIG:
             self.env.invalidate_all()
             _logger.info("biricon_backup: cloud status skipped, the rows were changed meanwhile")
